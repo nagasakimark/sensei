@@ -88,7 +88,10 @@ export function makeChar(s){
   if(s.hat)hat(s.hat,(g,c,...a)=>hp.push(paint(g,c,...a)));
   const hm=new T.Mesh(merge(hp),VMAT);hm.castShadow=true;head.add(hm);
   const face=new T.Mesh(faceGeo,faceMat('normal'));face.renderOrder=2;head.add(face);
-  const st={g,body,head,aL,aR,s,mood:'normal',pose:'sit',ph:Math.random()*9,blink:Math.random()*4,hop:0,shake:0,
+  // the newest sticker, worn on the shirt
+  let bm=null;function badge(em,col){const cv=document.createElement('canvas');cv.width=cv.height=96;const x=cv.getContext('2d');x.fillStyle='#fff';x.beginPath();x.arc(48,48,46,0,7);x.fill();x.lineWidth=6;x.strokeStyle=col;x.beginPath();x.arc(48,48,39,0,7);x.stroke();x.font='50px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(em,48,52);
+    const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;if(!bm){bm=new T.Mesh(new T.PlaneGeometry(.15,.15),new T.MeshLambertMaterial({transparent:true}));bm.position.set(.05,th-.075,bw*.8);bm.rotation.set(-.12,.3,0);body.add(bm)}bm.material.map?.dispose();bm.material.map=t;bm.material.needsUpdate=true}
+  const st={g,body,head,aL,aR,s,mood:'normal',pose:'sit',ph:Math.random()*9,blink:Math.random()*4,hop:0,shake:0,badge,
     face(k){st.mood=k;face.material=faceMat(k)},
     setPose(p){st.pose=p;sit.visible=p==='sit'||p==='raise'||p==='write';stand.visible=!sit.visible;body.position.y=sit.visible?.46:LL+.09},
     update(t,dt){

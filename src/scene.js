@@ -108,6 +108,8 @@ export function build(canvas){
   const views={
     cls:d=>{hideFor=[];look(V(0,2.35,4.75+(wide()-1)*2),V(0,.86,-1.7),d)},
     student:(c,d)=>{const[x,z]=[c.g.position.x,c.g.position.z];hideFor=students.filter(o=>Math.abs(o.g.position.x-x)<.5&&o.g.position.z>z+.5);look(V(x*.93,1.5,z+2.2),V(x,1.17,z),d)},
+    gift:(c,d)=>{const[x,z]=[c.g.position.x,c.g.position.z];hideFor=students.filter(o=>Math.abs(o.g.position.x-x)<1&&o.g.position.z>z+.5||o!==c&&o.g.position.x>x&&Math.abs(o.g.position.z-z)<.5);look(V(x+.62,1.68,z+1.95),V(x+.42,1.03,z),d)},
+    deskLow:d=>{hideFor=[];look(V(.95,1.62,4.35),V(.95,.62,1.5),d)},
     desk:d=>{hideFor=[];look(V(.95,1.62,4.35),V(.95,1.02,1.5),d)},
     lineup:d=>{hideFor=[];look(V(0,1.55,5.05),V(0,1.08,2),d)},
     hall:d=>{hideFor=[];look(V(HX+.15,1.45,2.75),V(HX,1.12,-2),d)},

@@ -1,15 +1,18 @@
 import {build,V} from './scene.js';
-import {GRADES,DAYS,parse,plain,fixed,named} from './data.js';
+import {GRADES,DAYS,EVENTS,parse,plain,fixed,named} from './data.js';
 import {DECOR,OUTFITS} from './decor.js';
 import {makeExtras} from './extras.js';
 import {makeStickers} from './stickers.js';
+import {kind} from './habits.js';
+import {makeEvents} from './events.js';
+import {makeClass} from './klass.js';
 import {makeJobs} from './jobs.js';
 import {unlock,setMute,sfx,babble,music} from './audio.js';
 const $=s=>document.querySelector(s),ui=$('#ui'),fx=$('#fx');
 const ADDR=location.search+location.hash,TEACH=/teacher/.test(ADDR),OPEN=TEACH||/open/.test(ADDR);
-let J,EX,SK,W,sess=0,followers=[],slow=false,cam3=null;
+let J,EX,SK,KL,EV,W,sess=0,followers=[],slow=false,cam3=null;
 const store={get(){try{return JSON.parse(localStorage.getItem('eigo-sensei-sim'))||{}}catch{return{}}},set(o){try{localStorage.setItem('eigo-sensei-sim',JSON.stringify(o))}catch{}}};
-const save=Object.assign({teacher:0,yen:0,stars:{},plays:{},mute:false,visits:{},cards:{},own:[],off:[],outfit:'',taught:0,ended:false,seals:{},book:{}},store.get());
+const save=Object.assign({teacher:0,yen:0,stars:{},plays:{},mute:false,visits:{},cards:{},own:[],off:[],outfit:'',taught:0,ended:false,seals:{},book:{},habit:{},facts:{}},store.get());
 for(const k of['stars','plays'])for(const[a,b]of[['lt1-5','g3-5'],['nh5-3','g5-3']])if(save[k][a]!==undefined){save[k][b]=save[k][a];delete save[k][a]} // saves from the first sample
 const el=(cls,html='',p=ui,tag='div')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;p.appendChild(e);return e};
 const never=new Promise(()=>{});
@@ -34,7 +37,7 @@ const others=(me,m,hop)=>W.students.forEach(c=>{if(c!==me){c.face(m);if(hop)c.ho
 
 // ---------- title / menus ----------
 async function title(){
-  clear();seat();music(false);W.parents(false);W.setStage(false);W.setGrade(EX.now());W.teachers.forEach(t=>t.g.visible=false);W.views.cls(1);
+  clear();EV.dress(null);W.field(false);W.hunt(false);W.hide([]);seat();music(false);W.parents(false);W.setStage(false);W.setGrade(EX.now());W.teachers.forEach(t=>t.g.visible=false);W.views.cls(1);
   W.students.forEach((c,i)=>{if(i%3==1){c.setPose('raise');c.face('happy')}});
   el('logo','<h1>Eigo <i>Sensei</i> Simulator</h1><p>きょうから きみが 英語の <ruby>先生<rt>せんせい</rt></ruby>！</p>');
   await once([el('big start',Object.keys(save.stars).length?'つづきから':'はじめる',ui,'button')]);unlock();sfx.bell();
@@ -53,36 +56,51 @@ const menu=()=>EX.menu();
 
 // ---------- one school day ----------
 let run;
+// jobs that belong to one special day
+const SPECIAL={race:'リレーで おうえんする',map:'バスで あんないする',show:'ショーの やくを きめる',treat:'おかしを くばる',gift:'プレゼントを あてる',eggs:'たまごを さがす'};
 const TASKS={
+  make:{ja:'テストを つくる',go:D=>J.makeTest(D)},
   ask:{ja:'みんなに しつもんする',go:D=>askTask(D)},
   pen:{ja:'テストの まるつけを する',go:D=>paperTask(D)},
   hall:{ja:'ろうかで しつもんに こたえる',go:D=>J.questionTime(D)},
   who:{ja:'なまえが ない プリントの もちぬしを さがす',go:D=>J.whoTask(D)},
   board:{ja:'こくばんに 英語の 文を かく',go:D=>J.boardTask(D)},
+  chat:{ja:'みんなと 話す',go:D=>J.chat(D)},
   rest:{ja:'えんぴつけずり',go:()=>J.pencils()},
 };
 // Every day has Ask the Class or Red Pen. The next unit, or the same unit again, starts one step along.
-const ROTA=[['ask','who','pen'],['hall','pen','board'],['ask','board','who'],['pen','hall','ask'],['who','ask','board'],['board','pen','hall']];
-const jobs=D=>ROTA[(DAYS.indexOf(D)+(save.plays[D.id]||0))%ROTA.length];
+const ROTA=[['ask','who','pen'],['hall','pen','make'],['ask','board','who'],['pen','make','ask'],['who','ask','board'],['make','hall','pen'],['ask','board','who'],['pen','hall','make']];
+const jobs=D=>ROTA[(DAYS.indexOf(D)+(save.plays[D.id]||0))%ROTA.length].map(t=>t==='make'&&J.testable(D).length<2?'board':t);
 const newRun=D=>({D,got:0,total:0,missed:[],fixed:[],spoiled:0,bonus:0});
 const note=s=>{if(!run.fixed.includes(s))run.fixed.push(s)};
 async function day(D){
-  run=newRun(D);const T=D.visit?['ask','hall','board','pen']:jobs(D);music(false);W.setGrade(D.grade);W.parents(!!D.visit);if(D.visit)EX.crowd();clear();seat();W.tdesk.visible=true;W.teachers.forEach(t=>t.g.visible=false);W.views.cls(.9);sfx.bell();
-  const b=el('intro',`<small>${D.book}　${D.unit}</small><h2 class="${D.visit?'':'en'}">${D.title}</h2>${D.visit?'<p style="font-size:1.3rem;margin:.2rem 0">おうちの 人と 校長先生が 見に 来たよ！</p>':''}<ol>${T.map(t=>`<li>${TASKS[t].ja}</li>`).join('')}</ol><br>`);
+  run=newRun(D);const T=D.tasks||(D.visit?['ask','hall','board','pen']:jobs(D));EV.dress(D.event);music(false);W.setGrade(D.grade);W.parents(!!D.visit);if(D.visit)EX.crowd();clear();seat();W.tdesk.visible=true;W.teachers.forEach(t=>t.g.visible=false);W.views.cls(.9);sfx.bell();
+  const b=el('intro',`<small>${D.book}　${D.unit}</small><h2 class="${D.visit?'':'en'}">${D.title}</h2>${D.visit?'<p style="font-size:1.3rem;margin:.2rem 0">おうちの 人と 校長先生が 見に 来たよ！</p>':''}<ol>${T.map(t=>`<li>${SPECIAL[t]||TASKS[t].ja}</li>`).join('')}</ol><br>`);
   await once([el('big','じゅぎょう スタート',b,'button')]);sfx.tap();
-  for(let i=0;i<T.length;i++){if(i){await comeback();if(i===2&&!D.visit)await J.pencils();await title2(i,T[i])}await TASKS[T[i]].go(D)}
+  for(let i=0;i<T.length;i++){if(i){if(!await comeback()&&!run.review&&!D.visit&&!D.event)await review(D);if(i===2&&!D.visit&&!D.event)await rest(D);await title2(i,T[i])}await(SPECIAL[T[i]]?EV[T[i]](D):TASKS[T[i]].go(D))}
   if(run.missed.length)await extra();const first=!save.stars[D.id];save.plays[D.id]=(save.plays[D.id]||0)+1;await result(D);W.parents(false);await EX.after(D,first);menu();
 }
-async function title2(i,t){if(t==='pen')return;clear();const e=el('intro',`<small>${i+1}じかんめ</small><h2 style="margin:.4rem 0">${TASKS[t].ja}</h2>`);sfx.bell2();await wait(1500);e.remove()}
+async function title2(i,t){if(t==='pen')return;clear();const e=el('intro',`<small>${i+1}じかんめ</small><h2 style="margin:.4rem 0">${SPECIAL[t]||TASKS[t].ja}</h2>`);sfx.bell2();await wait(1500);e.remove()}
 async function one(D,t){run=newRun(D);music(false);W.setGrade(D.grade);clear();seat();W.tdesk.visible=true;await TASKS[t].go(D);if(run.missed.length)await extra();if(run.total)await result(D,true);menu()}
 // A student who was taught badly says it again before the next task: a second chance to notice.
 async function comeback(){
-  const m=run.missed.find(m=>!m.back);if(!m)return;m.back=true;clear();seat();W.tdesk.visible=true;hosBadge();const c=m.c;
+  const m=run.missed.find(m=>!m.back);if(!m)return false;m.back=true;await tell(m);return true;
+}
+async function tell(m,ok){
+  clear();seat();W.tdesk.visible=true;hosBadge();const c=m.c;
   if(m.q||m.pic)el('q',`<b class="en">${m.pic?m.pic+' ':''}${m.q||''}</b>`);
   c.setPose('stand');c.face('happy');W.views.student(c,.7);const s0=el('bubble','先生！ 聞いて！');follow(s0,c,.36,12.2);babble('sensei',c.s.pit);await wait(1100);s0.remove();
-  c.face('talk');const u=fit(el('bubble en',plain(m.bad.s)),.82);follow(u,c,.36,12.2);await wait(babble(m.bad.s,c.s.pit)+150);c.face('normal');window.__t=m.bad;const yes=await judge(false);u.remove();
-  if(yes){c.face('happy');others(c,'confused');sfx.bad();el('tip',`${c.s.n} さんは まだ まちがえて おぼえて いるよ…`);await wait(1900);return}
+  c.face('talk');const said=ok?fixed(m.bad.s,m.bad.cards[0]):plain(m.bad.s),u=fit(el('bubble en',said),.82);follow(u,c,.36,12.2);await wait(babble(said,c.s.pit)+150);c.face('normal');window.__t=ok?null:m.bad;const yes=await judge(false);u.remove();
+  if(m.old){run.total++;if(ok){if(yes){run.got++;sfx.good();c.face('happy');c.setPose('cheer');others(c,'happy',1);const r=fit(el('right low',`<b class="en">${said}</b><small>まえに ならった 英語、おぼえて いたね！</small>`),.8);await wait(1700);r.remove()}else{run.spoiled++;c.face('sad');sfx.bad();el('tip','あれ？　これは <b style="color:var(--ok)">あって いるよ</b>！');await wait(1900)}return}if(yes)run.missed.push({...m,old:0,back:true})}
+  if(yes){c.face('happy');others(c,'confused');sfx.bad();el('tip',`${c.s.n} さんは まだ まちがえて おぼえて いるよ…`);await wait(1900);KL.slip(m.bad,c);return}
   run.got=Math.min(run.total,run.got+1);sfx.good();run.missed=run.missed.filter(x=>x!==m);hosBadge();c.face('think');const t=run.total,g=run.got;await fixIt(m.bad,c);run.total=t;run.got=g;(await chorus(m.bad,c)).remove();
+}
+// Once a day somebody brings back a mistake from an earlier unit. Sometimes they have remembered it correctly.
+async function review(D){
+  const m=KL.old(D);if(!m)return;run.review=true;clear();const e=el('intro',`<small>ふくしゅう</small><h2>${m.u.grade}年生 ${m.u.unit}</h2><p class="en" style="font-size:2rem;margin:.2rem 0 .4rem">${m.u.title}</p>`);sfx.bell2();await wait(1500);e.remove();await tell({...m,old:1},Math.random()<.3);
+}
+async function rest(D){
+  clear();seat();W.tdesk.visible=true;W.views.cls(.7);const b=el('intro',`<small>やすみじかん</small><h2>なにを する？</h2>`),bx=el('yn','',b),i=await once([el('big talk','💬 みんなと 話す',bx,'button'),el('big','✏️ えんぴつけずり',bx,'button')]);sfx.tap();await(i?J.pencils():J.chat(D));
 }
 const progress=(name,n,k)=>`<span>${name}</span><span>${Array.from({length:n},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</span>`;
 function hosBadge(){document.querySelectorAll('.hos').forEach(e=>e.remove());if(run.missed.length)el('hos','ほしゅう：'+run.missed.length+'人')}
@@ -100,7 +118,7 @@ async function askTask(D){
     hands.forEach((c,i)=>setTimeout(()=>{c.setPose('raise');c.face('happy')},i*110));sfx.hands();await wait(480);
     for(let k=0;k<seq.length;k++){
       const c=await callOn(hands,n===0&&k===0);hands=hands.filter(h=>h!==c);pool=pool.filter(h=>h!==c);
-      const bad=seq[k]==='W'?forKid(takeHabit(ws,c),c):null,s=bad?bad.s:named(rs[0],c.s.n);
+      const bad=seq[k]==='W'?forKid(KL.personal(Q.q,KL.take(ws,c),c),c):null,s=bad?bad.s:named(KL.answer(Q.q,rs,c),c.s.n);
       c.setPose('stand');c.face('talk');W.views.student(c,.75);await wait(560);
       const b=fit(el('bubble en',plain(s)),.82);follow(b,c,.36,12.2);await wait(babble(s,c.s.pit)+120);c.face('normal');
       window.__t=bad;const yes=await judge(n===0&&k===0);b.remove();run.total++;
@@ -110,7 +128,7 @@ async function askTask(D){
       if(bad&&!yes){run.got++;sfx.tap();c.face('think');const gb=el('gag',bad.gag);follow(gb,c,.4,12.4);await wait(250);sfx.pop();await fixIt(bad,c,b);gb.remove();
         const r=await chorus(bad,c);r.remove()}
       else if(bad){ // believed the teacher, so the mistake will come back
-        run.missed.push({c,bad,q:Q.q});c.face('happy');others(c,'confused');sfx.bad();burst(['❓'],px.x,px.y,10);hosBadge();
+        KL.slip(bad,c);run.missed.push({c,bad,q:Q.q});c.face('happy');others(c,'confused');sfx.bad();burst(['❓'],px.x,px.y,10);hosBadge();
         el('tip',`みんな ふしぎそう… ${c.s.n} さんは まちがえて おぼえちゃった！`);await wait(2400);break}
       if(k<seq.length-1){c.setPose('sit');c.face('normal');others(null,'normal');hands.forEach(h=>{h.setPose('raise');h.face('happy')});W.views.cls(.7);sfx.hands();await wait(650)}
     }
@@ -118,8 +136,6 @@ async function askTask(D){
 }
 // Each student has a favourite kind of mistake, so players can learn who does what.
 const forKid=(b,c)=>b&&{...b,s:named(b.s,c.s.n),cards:b.cards.map(x=>named(x,c.s.n))};
-const kind=w=>/\*am\*/.test(w.s)?'am':/\*(do|don't|not|like|cook|ride)\*/.test(w.s)?'do':'mix';
-const takeHabit=(ws,c)=>{const i=ws.findIndex(w=>kind(w)===c.s.habit);return ws.splice(i<0?0:i,1)[0]};
 function callOn(hands,first){
   const as=hands.map(c=>{const a=el('arrow','',ui,'button');a.setAttribute('aria-label',c.s.n);follow(a,c,.42);return a});
   const tip=el('tip','手を あげている 人を タッチ！');if(!first)tip.classList.add('hide');
@@ -148,7 +164,7 @@ const mk=(bad)=>{const t=parse(bad.s);return t.map(x=>x.bad?`<u>${bad.cards[0]}<
 async function chorus(bad,c){
   const s=fixed(bad.s,bad.cards[0]);if(!run.fixed.includes(s))run.fixed.push(s);
   c.face('happy');c.hop=1;others(c,'happy',1);const r=fit(el('right low',`<b class="en">${mk(bad)}</b><small>${bad.why||'その ちょうし！'}</small>`),.8);
-  sfx.good();await wait(250);[.8,1,1.25].forEach(p=>babble(s,p));await wait(2100);return r;
+  sfx.good();await wait(250);[.8,1,1.25].forEach(p=>babble(s,p));const l=KL.learn(bad,c);await wait(2100);await l;return r;
 }
 
 // ---------- marking ----------
@@ -180,7 +196,7 @@ function makePapers(D){
 async function paperTask(D){
   clear();seat();W.views.cls(.6);const b=el('intro',`<small>まるつけ</small><h2>テストの まるつけ</h2><p style="font-size:1.4rem;margin:.3rem 0 1.1rem;line-height:1.6">絵と 英語は あっているかな？<br>正しい → ○　　まちがい → ✕ を かいて、なおそう</p>`);
   await once([el('big','はじめる',b,'button')]);sfx.tap();clear();W.views.desk(.8);
-  const papers=makePapers(D),NP=papers.length,kids=pickN(W.students,NP);papers.forEach((p,i)=>p.forEach(r=>{const n=kids[i].s.n;r.s=named(r.s,n);if(r.wrong)r.wrong=forKid(r.wrong,kids[i])}));
+  const papers=makePapers(D),NP=papers.length,kids=[];papers.forEach(p=>{const ws=p.filter(r=>r.wrong).map(r=>r.wrong),pool=shuffle(W.students).filter(c=>!kids.includes(c)),sc=c=>ws.reduce((a,w)=>a+(kind(w)===KL.cur(c)?2:KL.knows(c,kind(w))?-3:0),0);pool.sort((a,b)=>sc(b)-sc(a));kids.push(pool[0])});papers.forEach((p,i)=>p.forEach(r=>{const n=kids[i].s.n;r.s=named(r.s,n);if(r.wrong)r.wrong=forKid(r.wrong,kids[i])}));
   for(let n=0;n<NP;n++){
     const c=kids[n],rows=papers[n];clear();seat();el('prog',progress('テスト',NP,n));hosBadge();
     c.setPose('stand');c.g.position.set(-1.9,0,1.75);c.face('happy');c.hop=1;await wait(120);
@@ -193,8 +209,8 @@ async function paperTask(D){
       const r=rows[i],li=L[i],box=li.querySelector('.box');li.classList.add('on');
       window.__t=r.wrong;const yes=await markRow(P,li,box,n===0&&i===0);run.total++;const bad=r.wrong;
       if(!bad){right++;box.innerHTML=O;if(yes){run.got++;c.face('happy');sfx.tap()}else{clean=false;run.spoiled++;sfx.bad();c.face('sad');const s=el('say',`先生、これは <b style="color:var(--ok)">あって いるよ</b>！`);await wait(1700);s.remove()}}
-      else if(yes){box.innerHTML=O;right++;clean=false;run.missed.push({c,bad,pic:r.pic,q:r.q});c.face('confused');sfx.tap();}
-      else{box.innerHTML=X;run.got++;sfx.tap();c.face('think');await fixRow(li,bad);c.face('happy')}
+      else if(yes){box.innerHTML=O;right++;clean=false;KL.slip(bad,c);run.missed.push({c,bad,pic:r.pic,q:r.q});c.face('confused');sfx.tap();}
+      else{box.innerHTML=X;run.got++;sfx.tap();c.face('think');await fixRow(li,bad,c);c.face('happy')}
       li.classList.remove('on');li.classList.add('end');await wait(260);
     }
     const sc=el('score',`${right}/${rows.length}`,P);sfx.stamp();await wait(450);hosBadge();
@@ -213,11 +229,11 @@ function markRow(P,li,box,first){
     strokes(pad,box,done,()=>{tip?.remove();tip=el('say','○ か ✕ を 大きく かいてね')});
   }));
 }
-async function fixRow(li,bad){
+async function fixRow(li,bad,c){
   const an=li.querySelector('.an');an.classList.add('ask');const tip=el('say','どの ことばが へん？<br>タッチしよう');const tk=parse(bad.s),wi=tk.findIndex(t=>t.bad),ws=[...an.querySelectorAll('.w')];let miss=0;
   await live(new Promise(r=>ws.forEach((w,i)=>w.onclick=()=>{if(i===wi)return r();miss++;sfx.bad();w.classList.remove('no');void w.offsetWidth;w.classList.add('no');if(miss>1)ws[wi].classList.add('hint')})));
   ws.forEach(w=>w.onclick=null);an.classList.remove('ask');ws[wi].className='w cut';sfx.pen();tip.innerHTML='正しい ことばを えらぼう';
-  miss+=await cards(ui,bad.cards,'pcards');el('',bad.cards[0],ws[wi],'em');run.total++;if(!miss)run.got++;const s=fixed(bad.s,bad.cards[0]);if(!run.fixed.includes(s))run.fixed.push(s);babble(s,1);tip.remove();await wait(850);
+  miss+=await cards(ui,bad.cards,'pcards');el('',bad.cards[0],ws[wi],'em');run.total++;if(!miss)run.got++;const s=fixed(bad.s,bad.cards[0]);if(!run.fixed.includes(s))run.fixed.push(s);babble(s,1);tip.remove();await wait(850);await KL.learn(bad,c);
 }
 
 // ---------- extra lesson: mistakes that got through come back ----------
@@ -247,9 +263,9 @@ $('#full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():doc
 $('#home').onclick=()=>{sess++;music(false);slow=false;fx.innerHTML='';W.tdesk.visible=true;W.hide([]);title()};
 (async()=>{
   try{await Promise.all([document.fonts.load('40px Pook','A'),document.fonts.load("700 40px 'Zen Maru'",'友'),document.fonts.load("900 40px 'Zen Maru'",'海')])}catch{}
-  W=build($('#c'));SK=makeStickers({get W(){return W},el,fx,once,wait,live,sfx,babble,music,follow,clear,seat,burst,fit,save,store,rem});SK.wear();EX=makeExtras({SK,get W(){return W},get run(){return run},el,ui,fx,once,wait,live,sfx,babble,music,shuffle,pickN,follow,clear,seat,burst,fit,save,store,choose,day,one,TASKS,TEACH,OPEN,set fast(v){slow=v}});
+  W=build($('#c'));const X={get W(){return W},get run(){return run},get SK(){return SK},el,ui,fx,once,wait,live,sfx,babble,music,shuffle,pickN,follow,clear,seat,burst,fit,save,store,rem,now:()=>OPEN?6:EX.now()};KL=makeClass(X);SK=makeStickers({get W(){return W},el,fx,once,wait,live,sfx,babble,music,follow,clear,seat,burst,fit,save,store,rem});SK.wear();EV=makeEvents({KL,note,cheer,progress,badge:hosBadge,...Object.fromEntries(Object.entries(Object.getOwnPropertyDescriptors(X)).filter(([,d])=>!d.get).map(([k,d])=>[k,d.value])),get W(){return W},get run(){return run}});EX=makeExtras({testable:D=>J.testable(D),SK,KL,EV,get W(){return W},get run(){return run},el,ui,fx,once,wait,live,sfx,babble,music,shuffle,pickN,follow,clear,seat,burst,fit,save,store,choose,day,one,TASKS,TEACH,OPEN,set fast(v){slow=v}});
   save.own.forEach(id=>DECOR.some(d=>d.id===id)&&!save.off.includes(id)&&W.decorate(id,true));if(save.outfit)W.dress(save.teacher,save.outfit);
-  window.__EX=EX;window.__SK=SK;window.__save=save;J=makeJobs({fit,cheer,get W(){return W},get run(){return run},el,ui,once,wait,live,sfx,babble,shuffle,pickN,follow,clear,seat,burst,progress,badge:hosBadge,rem,note});setMute(save.mute);$('#mute').textContent=save.mute?'🔇':'🔊';window.__W=W;window.__run=()=>run;window.__classify=classify;window.__DAYS=DAYS;
+  window.__EX=EX;EX.__one=(u,t)=>{sess++;fx.innerHTML='';slow=false;W.field(false);W.hunt(false);W.setStage(false);W.hide([]);EV.dress(null);seat();const D=DAYS.find(d=>d.id===u)||{...EVENTS.find(d=>d.id===u),grade:5};run=newRun(D);if(D.event)EV.dress(D.event);if(SPECIAL[t])return EV[t](D);return t==='review'?review(D):TASKS[t].go(D)};window.__SK=SK;window.__KL=KL;window.__EV=EV;window.__EVENTS=EVENTS;window.__save=save;J=makeJobs({KL,fx,save,store,fit,cheer,get W(){return W},get run(){return run},el,ui,once,wait,live,sfx,babble,shuffle,pickN,follow,clear,seat,burst,progress,badge:hosBadge,rem,note});setMute(save.mute);$('#mute').textContent=save.mute?'🔇':'🔊';window.__W=W;window.__run=()=>run;window.__classify=classify;window.__DAYS=DAYS;
   let last=performance.now(),acc=0,cnt=0,lvl=0,t=0,skip=0,warm=0;
   function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000;if(slow&&++skip%3){return}last=now;const dt=Math.min(.05,raw);t+=dt;W.frame(t,dt);followers=followers.filter(f=>f.e.isConnected);followers.forEach(place);
     if(!slow&&raw<.5&&!document.hidden){if(++warm<30)return;acc+=raw;if(++cnt===60){const ms=acc/60*1000;acc=cnt=0;if(ms>30&&lvl<3){lvl++;if(lvl===1)W.quality(.75);if(lvl===2)W.shadows(false);if(lvl===3)W.quality(.55)}}}}

@@ -91,7 +91,8 @@ export function makeChar(s){
   // the newest sticker, worn on the shirt
   let bm=null;function badge(em,col){const cv=document.createElement('canvas');cv.width=cv.height=96;const x=cv.getContext('2d');x.fillStyle='#fff';x.beginPath();x.arc(48,48,46,0,7);x.fill();x.lineWidth=6;x.strokeStyle=col;x.beginPath();x.arc(48,48,39,0,7);x.stroke();x.font='50px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(em,48,52);
     const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;if(!bm){bm=new T.Mesh(new T.PlaneGeometry(.15,.15),new T.MeshLambertMaterial({transparent:true}));bm.position.set(.05,th-.075,bw*.8);bm.rotation.set(-.12,.3,0);body.add(bm)}bm.material.map?.dispose();bm.material.map=t;bm.material.needsUpdate=true}
-  const st={g,body,head,aL,aR,s,mood:'normal',pose:'sit',ph:Math.random()*9,blink:Math.random()*4,hop:0,shake:0,badge,
+  const st={g,body,head,aL,aR,s,mood:'normal',pose:'sit',ph:Math.random()*9,blink:Math.random()*4,hop:0,shake:0,badge,hat:null,
+    wear(id){if(st.hat===id)return;st.hat=id;if(st.hm){head.remove(st.hm);st.hm.geometry.dispose();st.hm=null}if(!id)return;const l=[];hat(id,(g,c,...a)=>l.push(paint(g,c,...a)));st.hm=new T.Mesh(merge(l),VMAT);st.hm.scale.setScalar(1.075);st.hm.position.y=.005;st.hm.castShadow=true;head.add(st.hm)},
     face(k){st.mood=k;face.material=faceMat(k)},
     setPose(p){st.pose=p;sit.visible=p==='sit'||p==='raise'||p==='write';stand.visible=!sit.visible;body.position.y=sit.visible?.46:LL+.09},
     update(t,dt){
@@ -102,6 +103,7 @@ export function makeChar(s){
       if(f==='stand'){lx=.05;lz=.16+s1*.02;rx=.05;rz=-.16-s1*.02}
       if(f==='cheer'){lx=-2.85+Math.sin(t*9)*.15;rx=-2.85-Math.sin(t*9)*.15;lz=.35;rz=-.35;hz=Math.sin(t*9)*.07}
       if(f==='wave'){lx=.05;lz=.16;rx=-2.75;rz=-.45+Math.sin(t*9)*.3}
+      if(f==='run'){lx=Math.sin(t*16)*1.1;rx=-lx;lz=.2;rz=-.2;hx=.06}
       if(f==='think'){lx=.05;lz=.16;rx=-2.25;rz=.5;hz=.12}
       if(f==='offer'){lx=-1.35;rx=-1.35;lz=-.12;rz=.12}
       const up=(o,r)=>{o.scale.y+=((r<-2.6?1.75:1)-o.scale.y)*e};up(aL,lx);up(aR,rx);L(aL,'x',lx);L(aL,'z',lz);L(aR,'x',rx);L(aR,'z',rz);

@@ -1,5 +1,5 @@
 // Everything around the lessons: timetable, open class days, thank-you cards, shop and graduation.
-import {GRADES,DAYS} from './data.js';
+import {GRADES,DAYS,EVENTS} from './data.js';
 import {DECOR,OUTFITS} from './decor.js';
 import {SHEETS,sheetView,PER} from './stickers.js';
 export function makeExtras(h){
@@ -17,29 +17,30 @@ export function makeExtras(h){
   }
 
   async function menu(){
-    clear();seat();h.fast=false;music(true);W().parents(false);W().setStage(false);W().tdesk.visible=true;W().teachers.forEach(t=>t.g.visible=false);
+    clear();h.EV.dress(null);W().field(false);W().hunt(false);W().hide([]);seat();h.fast=false;music(true);W().parents(false);W().setStage(false);W().tdesk.visible=true;W().teachers.forEach(t=>t.g.visible=false);
     if(tab===null)tab=now();
     for(;;){
-      clear();const g=GRADES[tab-3],sh=el('sheet menu');W().setGrade(tab);
-      const hd=el('tabs','',sh),tb=GRADES.map(x=>{const b=el('tab'+(x===g?' on':'')+(openGrade(x)?'':' lock'),`${x.grade}年生<small>${x.book}</small>`,hd,'button');b.style.setProperty('--c',x.color);return b});
+      clear();const g=GRADES[tab-3],sh=el('sheet menu');W().setGrade(g?tab:now());
+      const hd=el('tabs','',sh),tb=GRADES.map(x=>{const b=el('tab'+(x===g?' on':'')+(openGrade(x)?'':' lock'),`${x.grade}年生<small>${x.book}</small>`,hd,'button');b.style.setProperty('--c',x.color);return b});{const b=el('tab ev'+(g?'':' on'),'🎉 イベント<small>とくべつな 日</small>',hd,'button');tb.push(b)}
       el('purse',`¥${save.yen.toLocaleString()}`,sh);
-      const gr=el('grid',"",sh),acts=[],bs=[];gr.style.setProperty('--c',g.color);
-      if(!openGrade(g)){el('wall',`<b>🔒</b>${g.grade-1}年生の じゅぎょうさんかんが おわったら ひらくよ`,gr)}
+      const gr=el('grid',"",sh),acts=[],bs=[];gr.style.setProperty('--c',g?.color);
+      if(!g){gr.classList.add('evs');const all=DAYS.filter(done).length,mon=new Date().getMonth()+1;EVENTS.forEach(D=>{const ok=OPEN||all>=D.need,b=el('unit event'+(ok?'':' lock'),`${D.month.includes(mon)&&ok?'<u>いまの きせつ！</u>':''}<i>${ok?D.icon:'🔒'}</i><span><b class="en">${D.title}</b><em>${ok?D.ja:`あと ${D.need-all} Unitで ひらく`}</em><span class="st">${stars(D.id)}${save.stars[D.id]?' 🏆':''}</span></span>`,gr,'button');b.style.setProperty('--c',D.color);bs.push(b);acts.push(()=>day({...D,grade:now()}))})}
+      else if(!openGrade(g)){el('wall',`<b>🔒</b>${g.grade-1}年生の じゅぎょうさんかんが おわったら ひらくよ`,gr)}
       else{
         g.units.forEach(u=>{const b=el('unit',`<small>${u.unit}</small><b class="en">${u.title}</b><em>${u.ja}</em><span class="st">${stars(u.id)}</span>`,gr,'button');bs.push(b);acts.push(()=>TEACH?pickJob(u):day(u))});
         const ok=openVisit(g),v=el('unit visit'+(ok?'':' lock'),`<small>${ok?'おうちの 人が 来る！':`あと ${NEED-count(g)}つで ひらく`}</small><b>じゅぎょう<br>さんかん</b><span class="st">${stars('visit'+g.grade)}</span>`,gr,'button');bs.push(v);acts.push(()=>ok?day(visitDay(g)):null);
       }
-      const ft=el('foot','',sh),n=Object.keys(save.cards).length,f=[['🛍️ おみせ',shop],[`💌 てがみ ${n}/${DAYS.length}`,letters],['🌟 シールちょう',()=>SK.books(menu,()=>shop(2))],['🧑‍🏫 先生を かえる',async()=>{await choose();return menu()}]];if(save.ended)f.push(['🎓 そつぎょうしき',ending]);
+      const ft=el('foot','',sh),n=Object.keys(save.cards).length,f=[['🛍️ おみせ',shop],[`💌 てがみ ${n}/${DAYS.length}`,letters],['👧 クラスの みんな',()=>h.KL.chart(menu,()=>shop(2))],['🧑‍🏫 先生を かえる',async()=>{await choose();return menu()}]];if(save.ended)f.push(['🎓 そつぎょうしき',ending]);
       const fb=f.map(([t])=>el('btn',t,ft,'button'));
       const i=await once([...tb,...bs,...fb]);sfx.tap();
-      if(i<4){tab=i+3;continue}
-      if(i<4+bs.length){const a=acts[i-4];if(a){const v=bs[i-4];if(v.classList.contains('lock')){sfx.bad();continue}music(false);return a()}}
-      else return f[i-4-bs.length][1]();
+      if(i<5){tab=i+3;continue}
+      if(i<5+bs.length){const a=acts[i-5];if(a){const v=bs[i-5];if(v.classList.contains('lock')){sfx.bad();continue}music(false);return a()}}
+      else return f[i-5-bs.length][1]();
     }
   }
   const W=()=>h.W;
   async function pickJob(u){
-    const s=el('over'),b=el('intro',`<small>${u.book}　${u.unit}</small><h2 class="en">${u.title}</h2>`,s),box=el('joblist','',b),ks=Object.keys(TASKS);
+    const s=el('over'),b=el('intro',`<small>${u.book}　${u.unit}</small><h2 class="en">${u.title}</h2>`,s),box=el('joblist','',b),ks=Object.keys(TASKS).filter(k=>k!=='make'||h.testable(u).length>1);
     const bs=[el('btn hot','1日 ぜんぶ',box,'button'),...ks.map(k=>el('btn',TASKS[k].ja,box,'button')),el('btn','もどる',box,'button')];const i=await once(bs);sfx.tap();
     if(i===0)return day(u);if(i<=ks.length)return one(u,ks[i-1]);return menu();
   }
@@ -53,6 +54,7 @@ export function makeExtras(h){
   // ---------- after a day ----------
   async function after(D,first){
     if(D.visit){const was=save.visits[D.grade];save.visits[D.grade]=1;store.set(save);if(!was)await certificate(D);if(D.grade===6&&!save.ended)return ending();if(!was)tab=Math.min(6,D.grade+1);return}
+    if(D.event){await h.EV.prize(D,first);return}
     if(!save.cards[D.id]){save.cards[D.id]=1;store.set(save);await letter(D,true)}
     const g=GRADES[D.grade-3];if(first&&count(g)===NEED&&!save.visits[g.grade]){clear();const b=el('intro',`<small>おしらせ</small><h2>じゅぎょうさんかんが できるよ！</h2><p>おうちの 人が じゅぎょうを 見に 来るよ。<br>まだの Unit は あとからでも できるよ。</p>`);sfx.fan();await once([el('big','わかった！',b,'button')]);sfx.tap()}
   }
@@ -78,7 +80,7 @@ export function makeExtras(h){
   async function shop(t=0){
     music(true);W().tdesk.visible=true;
     for(;;){
-      clear();const seal=t===2,list=[DECOR,OUTFITS,SHEETS][t],own=x=>!seal&&save.own.includes(x.id+(t?'!':'')),wear=x=>!seal&&(t?save.outfit===x.id:own(x)&&!save.off.includes(x.id));seat();
+      clear();const seal=t===2,list=[DECOR,OUTFITS,SHEETS.filter(s=>!s.ev)][t],own=x=>!seal&&save.own.includes(x.id+(t?'!':'')),wear=x=>!seal&&(t?save.outfit===x.id:own(x)&&!save.off.includes(x.id));seat();
       const me=()=>W().teachers[save.teacher],show=()=>{W().teachers.forEach(c=>c.g.visible=false);if(t===1){me().g.visible=true;me().g.position.set(-2.35,.14,3.9);me().setPose('stand')}};W().board('Shop','おみせ');show();t===1?W().views.shopT(.01):W().views.shopD(.01);W().tdesk.visible=t!==1;
       const sh=el('shop',`<div class="tabs2"></div><div class="goods${seal?' four4':''}"></div><p class="msg">${['きょうしつを かざろう','先生の ふくを かえよう','テストに はったり、みんなに あげたり できるよ'][t]}</p>`),tb=['きょうしつ','先生の ふく','シール'].map((n,i)=>el('btn'+(i===t?' hot':''),n,sh.querySelector('.tabs2'),'button'));el('purse in',`¥${save.yen.toLocaleString()}`,sh.querySelector('.tabs2'));
       const gs=list.map(x=>el('good'+(own(x)?' own':'')+(wear(x)?' on':''),`<i>${seal?x.d.slice(0,2).map(d=>d[0]).join(''):x.icon}</i><span>${x.ja}</span><b>${own(x)?(wear(x)?(t?'きて いる':'かざって いる'):(t?'きる':'かざる')):'¥'+x.yen.toLocaleString()}</b>${seal?`<small>もって いる　${SK.left(x.id)}まい</small>`:''}`,sh.querySelector('.goods'),'button'));

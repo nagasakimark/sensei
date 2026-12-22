@@ -16,6 +16,7 @@ export const sfx={
   bell2(){[784,659].forEach((f,i)=>tone(f,i*.22,.7,'sine',.28))},
   clap(){for(let i=0;i<16;i++)noise(Math.random()*.75,.05,1100+Math.random()*1500,.22)},
   fan(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.26))},
+  tune(p=1){[0,4,7,12,7].forEach((n,i)=>tone(523*2**(n/12)*(p>1.2?1.12:1),i*.13,.25,'triangle',.2))},
   wow(){for(let i=0;i<5;i++)tone(420+i*60,i*.03,.5,'triangle',.07,760+i*70)}
 };
 // made-up babble, one blip per syllable; never real words

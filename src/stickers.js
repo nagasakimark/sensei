@@ -8,12 +8,19 @@ export const SHEETS=[
  {id:'sport',ja:'スポーツ',like:'sports',c:'#3aa655',yen:1500,d:[['⚽','Nice work!','いい かんじ！'],['🏀','Great effort!','どりょくが すごい！'],['⚾','Nice try!','いい ちょうせん！'],['🎾','Way to go!','その ちょうし！']]},
  {id:'space',ja:'うちゅう',like:'space',c:'#6a5bd0',yen:1500,d:[['🚀','Fantastic!','すばらしい！'],['🌟','You\'re a star!','きみは スター！'],['🪐','Wow!','わあ！'],['🌙','Good thinking!','よく かんがえたね！']]},
  {id:'dino',ja:'きょうりゅう',like:'dinosaurs',c:'#5b9a2f',yen:1500,d:[['🦖','Awesome!','すごすぎる！'],['🦕','You did it!','できたね！'],['🥚','Good try!','よく やってみたね！'],['🌋','So strong!','とても つよい！']]},
+ // from the special days, never in the shop
+ {id:'sports',ev:1,ja:'うんどうかい',c:'#e2473c',d:[['🏃','So fast!','とても はやい！'],['🚩','Go, go, go!','がんばれ！'],['👟','Nice run!','いい 走り！'],['🏅','We did it!','やったね！']]},
+ {id:'trip',ev:1,ja:'しゅうがく旅行',c:'#2f9fd0',d:[['🚌','Great trip!','さいこうの 旅！'],['🗺️','Good guide!','いい ガイド！'],['📷','Nice picture!','いい 写真！'],['🍱','Yummy!','おいしい！']]},
+ {id:'festival',ev:1,ja:'がくげい会',c:'#8d5bd0',d:[['🎭','Great show!','すごい ショー！'],['🎤','Superstar!','スーパースター！'],['🎹','Nice music!','いい 音楽！'],['👏','Bravo!','ブラボー！']]},
+ {id:'halloween',ev:1,ja:'ハロウィン',c:'#f07d1a',d:[['🎃','Boo!','ばあ！'],['👻','Scary good!','こわいほど すごい！'],['🦇','Happy Halloween!','ハッピーハロウィン！'],['🍬','Sweet!','いいね！']]},
+ {id:'christmas',ev:1,ja:'クリスマス',c:'#c62f3a',d:[['🎅','Ho, ho, ho!','ホッホッホー！'],['🎄','Merry Christmas!','メリークリスマス！'],['⛄','So cool!','とても かっこいい！'],['🌟','Shining star!','かがやく 星！']]},
+ {id:'easter',ev:1,ja:'イースター',c:'#e889b5',d:[['🐰','Hop, hop!','ぴょん ぴょん！'],['🐣','Happy Easter!','ハッピーイースター！'],['🥚','You found it!','見つけたね！'],['🌷','So pretty!','とても きれい！']]},
  {id:'gold',ja:'キラキラ',like:'',c:'#e0a100',yen:3000,gold:1,d:[['👑','Perfect!','かんぺき！'],['🏆','No. 1!','いちばん！'],['💎','Brilliant!','かがやいて いるよ！'],['🥇','Excellent!','とても すばらしい！']]}];
 export const PER=12;
 // one favourite for each of the 12 students, in the order of students.js
-const FAVE=['sweet','space','dino','animal','sport','sea','sport','flower','animal','dino','sweet','space'];
+export const FAVE=['sweet','space','dino','animal','sport','sea','sport','flower','animal','dino','sweet','space'];
 const sheet=id=>SHEETS.find(s=>s.id===id);
-export const sticker=(s,k,cls='')=>`<span class="sk ${cls}${s.gold?' gold':''}" style="--c:${s.c}"><i>${s.d[k][0]}</i><b class="en">${s.d[k][1]}</b></span>`;
+export const sticker=(s,k,cls='')=>`<span class="sk ${cls}${s.gold?' gold':''}" style="--c:${s.c}"><i>${s.d[k][0]}</i><b class="en${s.d[k][1].length>12?' lg':''}">${s.d[k][1]}</b></span>`;
 export const sheetView=s=>`<div class="sheetview" style="--c:${s.c}"><h3>${s.ja} シール<small>${PER}まい</small></h3><div>${Array.from({length:PER},(_,i)=>sticker(s,i%4)).join('')}</div></div>`;
 
 export function makeStickers(h){
@@ -25,8 +32,8 @@ export function makeStickers(h){
   // hand one over: stock goes down, the student's book fills up, and the student answers in English
   function give(c,s,k){
     save.seals[s.id][k]--;const b=book(c);b.n++;b.l.push([s.id,k]);if(b.l.length>18)b.l.shift();store.set(save);
-    const f=sheet(FAVE[c.i]),love=s===f||s.gold;c.badge(s.d[k][0],s.c);c.face('happy');c.hop=1;c.setPose(love?'cheer':'wave');sfx.stamp();if(love)sfx.fan();else sfx.good();
-    const t=s.gold?'Wow! Thank you, Sensei!':love?`Wow! I love ${f.like}!`:`Thank you! I like ${f.like}.`;babble(t,c.s.pit);return{t,love};
+    const f=sheet(FAVE[c.i]),love=s===f||s.gold||s.ev;c.badge(s.d[k][0],s.c);c.face('happy');c.hop=1;c.setPose(love?'cheer':'wave');sfx.stamp();if(love)sfx.fan();else sfx.good();
+    const t=s.gold||s.ev?'Wow! Thank you, Sensei!':love?`Wow! I love ${f.like}!`:`Thank you! I like ${f.like}.`;babble(t,c.s.pit);return{t,love};
   }
   // the tray: sheets along the top, four stickers below. pick(s,k,event) runs on pointer down
   let last=null;
@@ -67,22 +74,10 @@ export function makeStickers(h){
       clear();c.setPose('stand');c.face('happy');w.views.gift(c,.7);await wait(600);
       const box=el('seals wide',`<p><b class="en">${c.s.n}</b> さんに どの シールを あげる？</p>`),msg=box.firstChild;let bub=null,busy=false;
       const draw=tray(box,async(s,k,e,b)=>{if(busy)return;busy=true;bub?.remove();const r=b.getBoundingClientRect(),p=w.headPos(c,-.48),g=el('ghost go',sticker(s,k),fx);g.style.left=r.left+r.width/2+'px';g.style.top=r.top+r.height/3+'px';sfx.pop();await wait(30);g.style.left=p.x+'px';g.style.top=p.y+'px';await wait(430);g.remove();
-        const a=give(c,s,k);burst(a.love?['💛','💖','✨']:['✨','⭐'],p.x,p.y,a.love?20:9);bub=fit(el('bubble en',a.t),.8);follow(bub,c,.36,5);msg.innerHTML=s.gold?'とても うれしそう！':a.love?'<b>いちばん すきな シール</b>だったみたい！':`${s.d[k][1]}　＝　${s.d[k][2]}`;draw();busy=false});
+        const a=give(c,s,k);burst(a.love?['💛','💖','✨']:['✨','⭐'],p.x,p.y,a.love?20:9);bub=fit(el('bubble en',a.t),.8);follow(bub,c,.36,5);msg.innerHTML=s.gold||s.ev?'とても うれしそう！':a.love?'<b>いちばん すきな シール</b>だったみたい！':`${s.d[k][1]}　＝　${s.d[k][2]}`;draw();busy=false});
       const yn=el('yn','',box),bs=[el('btn',only?'もどる':'ほかの 人に あげる',yn,'button'),...(only?[]:[el('btn hot done','おわり',yn,'button')])];const i=await once(bs);sfx.tap();if(only||i){clear();seat();return}
     }
   }
 
-  // ---------- sticker book ----------
-  async function bookPage(c){
-    const b=save.book[c.i]||{n:0,l:[]},f=sheet(FAVE[c.i]),s=el('over'),p=el('page',`<img alt="" src="${W().photo(c.i)}"><div><h2 class="en">${c.s.n}</h2><p>${b.n?`<b class="en">I like ${f.like}.</b> ${f.d[0][0]}`:'すきな シールは なにかな？<br>1まい あげると わかるよ'}</p><small>もらった シール　<b>${b.n}</b>まい</small></div><section>${Array.from({length:18},(_,i)=>{const l=b.l[i],q=l&&sheet(l[0]);return q?sticker(q,l[1]):'<span class="gap"></span>'}).join('')}</section>`,s);
-    p.style.setProperty('--c',c.s.top);const yn=el('yn','',s),bs=[el('btn','とじる',yn,'button'),el('btn hot',any()?'シールを あげる':'おみせで シールを 買う',yn,'button')];const i=await once(bs);sfx.tap();s.remove();return i;
-  }
-  async function books(menu,shop){
-    for(;;){
-      clear();h.music(true);const sh=el('sheet books','<h2>シールちょう</h2>'),gr=el('kids','',sh),bs=W().students.map(c=>{const b=save.book[c.i],l=b?.l.at(-1),q=l&&sheet(l[0]);return el('kidcard',`<img alt="" src="${W().photo(c.i)}"><b class="en">${c.s.n}</b><small>${b?b.n:0}まい</small>${q?sticker(q,l[1]):''}`,gr,'button')});
-      const back=el('btn','← もどる',sh,'button'),i=await once([...bs,back]);sfx.tap();if(i===bs.length)return menu();
-      if(await bookPage(W().students[i])){if(!any())return shop();h.music(false);await reward(W().students[i])}
-    }
-  }
-  return{any,left,buy,onPaper,reward,books,wear};
+  return{any,left,buy,onPaper,reward,wear};
 }

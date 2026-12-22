@@ -15,3 +15,5 @@ c message                                                                       
 
 *stars* go round the one mistake, and the FIRST card is always the right one (the game shuffles them).
 Join words with _ to keep them together.   {n} = the student's name.   {N} = the name spelled out: M-O-C-H-I.
+
+special-days.txt holds Sports Day, the school trip, the festival, Halloween, Christmas and Easter. Its  g  lines feed the game that only that day has.

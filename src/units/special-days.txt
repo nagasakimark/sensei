@@ -1,0 +1,169 @@
+// Special days. Same format as the units, plus  g  lines for the game that only this day has (each day says what they mean).
+@ Special | 0 | 4 | #8d5bd0
+
+# sports | Sports Day | うんどうかい
+? Are you ready? | じゅんびは いい？ | Yes, I am. / Yes!
+x Yes, I *do*. | am / can / like | 🙋 | Are you ～? には am で こたえるよ
+x Yes, I *ready*. | am / do / run | 🏃 | Yes, I am. と こたえるよ
+? Can you run fast? | はやく 走れる？ | Yes, I can. / No, I can't.
+x Yes, I *am*. | can / like / run | 💨 | Can you ～? には can で こたえるよ
+x No, I *don't*. | can't / am / like | 🐢 | Can you ～? には can't で こたえるよ
+? What sport do you like? | どんな スポーツが すき？ | I like soccer. / I like tennis.
+x I *am* soccer. | like / can / go | ⚽ | 「わたしは サッカーです」に なっちゃう！
+x I like *pizza*. | soccer / Monday / red | 🍕 | 「スポーツ」を きいて いるよ
+? What team are you? | なに組？ | I'm on the red team. / I'm on the white team.
+x I'm on the red *tea*. | team / ten / tree | 🍵 | tea は 「お茶」！
+x *It's* on the red team. | I'm / Can / Do | 👉 | じぶんの ことは I'm ～.
+? How was the race? | かけっこは どうだった？ | It was fun! / It was exciting!
+x It was *soccer*! | fun / red / ten | ⚽ | 「どうだったか」を きいて いるよ
+x It *am* fun! | was / are / do | 🎉 | おわった ことは It was ～.
+b Let's do our best! | みんなで がんばろう！
+b Run to the red flag. | 赤い はたまで 走ろう。 | jump
+b I can run very fast. | わたしは とても はやく 走れます。 | am
+b Are you ready to run? | 走る じゅんびは いいですか。 | do
+b We are the red team. | わたしたちは 赤組です。 | is
+// g picture | command | Japanese
+g 🚧 | Jump! | とびこえよう！
+g 🥖 | Eat the bread! | パンを 食べよう！
+g ⚽ | Kick the ball! | ボールを けろう！
+g 🧺 | Throw the ball! | 玉を なげて 入れよう！
+g 🥄 | Walk slowly! | たまごを おとさないように ゆっくり 歩こう！
+g 🚩 | Turn around! | はたの まわりで ひとまわり！
+g ✋ | Stop! | とまれ！
+g 🥁 | Dance! | おどろう！
+
+# trip | School Trip | しゅうがく旅行
+h 🚌 | Where do we go first? | さいしょは どこへ 行くの？ | We go to the zoo. / I like the zoo. / It's a lion. | 行く ところを こたえよう
+h 🍱 | Is it lunch time? | おひるごはん？ | Yes, it is. / Yes, I do. / Yes, I can. | Is it ～? には it is
+h 🚻 | Where is the restroom? | トイレは どこ？ | It's over there. / It's 12:00. / It's delicious. | over there = あそこ
+h 📷 | Can I take a picture? | 写真を とっても いい？ | Sure! / Good night. / You're welcome. | Sure! =「もちろん、いいよ」
+h 🍜 | What did you eat? | なにを 食べたの？ | I ate champon. / I am champon. / I like Monday. | 食べた = ate
+h 🛍️ | How much is this? | これは いくら？ | It's 500 yen. / It's 5:00. / It's Friday. | 「ねだん」を きいて いるよ
+h 😄 | How was the trip? | 旅行は どうだった？ | It was great! / It's a bus. / Yes, I am. | おわった ことは It was ～.
+= 🦁 [行った] | I went to the zoo. | I *go* to the zoo. > went / want / wet
+= 🐼 [見た] | I saw pandas. | I *see* pandas. > saw / sea / so
+= 🍜 [食べた] | I ate ramen. | I *eat* ramen. > ate / eight / art
+= 😋 [おいしかった] | It was delicious. | It *is* delicious. > was / were / wash
+= 🛍️ [楽しんだ] | I enjoyed shopping. | I enjoyed *shouting*. > shopping / sleeping / shooting
+= 🚌 | We went by bus. | We went by *bath*. > bus / box / ball
+= 🏯 [見た] | I saw a castle. | I saw a *candle*. > castle / camera / carrot
+= 😄 [楽しかった] | It was fun. | It was *fan*. > fun / fin / five
+= ♨️ [楽しんだ] | I enjoyed the hot spring. | I enjoyed the hot *string*. > spring / swing / singer
+= 🐬 [見た] | I saw dolphins. | I saw *doctors*. > dolphins / donuts / dogs
+// g picture | place | what the student says | Japanese     (the bus goes there)
+g 🦁 | the zoo | I want to see lions. | ライオンが 見たいな
+g 🏯 | the castle | I want to see an old castle. | 古い おしろが 見たいな
+g 🍜 | the restaurant | I'm hungry. I want to eat ramen. | おなかが すいた。 ラーメンが 食べたいな
+g 🐬 | the aquarium | I want to see dolphins. | イルカが 見たいな
+g ♨️ | the hot spring | I'm tired. I want to take a bath. | つかれた。 おふろに 入りたいな
+g 🎁 | the gift shop | I want to buy a present for my mother. | お母さんに プレゼントを 買いたいな
+g 🏖️ | the beach | I want to swim in the sea. | 海で およぎたいな
+g 🎡 | the amusement park | I want to ride a roller coaster. | ジェットコースターに のりたいな
+
+# festival | Culture Festival | がくげい会
+s I can {w}. | 🎹=ピアノ play_the_piano ; 💃=ダンス dance_well ; 🎤=歌 sing_well ; 🎩=手品 do_magic ; 🥁=たいこ play_the_drums
+s I'm the {w}. | 🦁=ライオン lion ; 👑=王さま king ; 🧙=まほう wizard ; 🐸=カエル frog ; 🌳=木 tree
+s My hat is {w}. | 🔴=赤 red ; 🔵=青 blue ; 🟢=みどり green ; 🟡=黄色 yellow ; 🟣=むらさき purple
+b Welcome to our show! | わたしたちの ショーへ ようこそ！
+b We can sing and dance. | わたしたちは 歌と ダンスが できます。 | are
+b Please enjoy the music. | 音楽を 楽しんで ください。 | is
+b This is my friend, Mochi. | こちらは 友だちの Mochiです。 | are
+b I'm good at singing. | わたしは 歌うのが とくいです。 | sing
+// g picture | part | says yes | says no
+g 🎹 | Piano | I can play the piano. | I can't play the piano.
+g 🎤 | Singer | I'm good at singing. | I'm not good at singing.
+g 💃 | Dancer | I can dance well. | I can't dance well.
+g 🎩 | Magician | I can do magic. | I can't do magic.
+g 🥁 | Drummer | I can play the drums. | I can't play the drums.
+g 🎨 | Artist | I'm good at drawing. | I'm not good at drawing.
+g 🎸 | Guitar | I can play the guitar. | I can't play the guitar.
+g 🌍 | Announcer | I can speak English well. | I can't speak English well.
+
+# halloween | Halloween | ハロウィン
+? Trick or treat! | おかしを くれないと いたずらするよ！ | Happy Halloween! / Here you are!
+x Happy *birthday*! | Halloween / Monday / Christmas | 🎂 | きょうは ハロウィンだよ
+x *Merry* Halloween! | Happy / Sorry / Many | 🎄 | Merry は クリスマスに つかうよ
+? What are you? 👻 | なんの かそう？ | I'm a ghost! / I'm a witch!
+x I'm a *watch*! | witch / water / white | ⌚ | witch = まじょ、 watch = うで時計
+x *You're* a ghost! | I'm / It's / Can | 👉 | じぶんの ことは I'm ～.
+? Are you a ghost? | きみは おばけ？ | Yes, I am. / No, I'm not.
+x Yes, I *do*. | am / can / like | 👻 | Are you ～? には am で こたえるよ
+x Yes, I *ghost*. | am / do / go | 👻 | Yes, I am. と こたえるよ
+? What color is the pumpkin? | かぼちゃは 何色？ | It's orange.
+x *I'm* orange. | It's / You're / Can | 🍊 | かぼちゃの ことは It's ～.
+x It's *pizza*. | orange / ten / happy | 🍕 | 「色」を きいて いるよ
+? When is Halloween? | ハロウィンは いつ？ | It's October 31st.
+x It's *December* 31st. | October / July / Friday | 🎍 | ハロウィンは 10月！
+x It's October *13th*. | 31st / 3rd / 1st | 🔢 | 10月の さいごの 日だよ
+= 🎃 | It's a pumpkin. | It's a *penguin*. > pumpkin / pudding / pencil
+= 👻 | I'm a ghost. | I'm a *goat*. > ghost / guitar / gold
+= 🧙 | I'm a witch. | I'm a *watch*. > witch / water / white
+= 🦇🦇 | I see two bats. | I see two *bat*. > bats / cats / boxes
+= 🍬🍬🍬 | Three candies, please. | Three *candles*, please. > candies / cookies / cats
+= 🕷️ | It's a spider. | It's a *spoon*. > spider / star / sports
+= 🍫 [+すき] | I like chocolate. | I *am* chocolate. > like / can / go
+= 🐱 [黒] | It's a black cat. | It's a *back* cat. > black / blue / bike
+= 🌕 | The moon is yellow. | The *room* is yellow. > moon / morning / mouse
+= 🍪 [ください] | I want a cookie. | I want a *cook*. > cookie / cup / cake
+// g picture | one | two or more
+g 🍬 | candy | candies
+g 🍪 | cookie | cookies
+g 🍩 | donut | donuts
+g 🍎 | apple | apples
+g 🍌 | banana | bananas
+g 🍭 | lollipop | lollipops
+
+# christmas | Christmas | クリスマス
+h 🎄 | Merry Christmas! | メリークリスマス！ | Merry Christmas! / Happy birthday! / Good night! | 同じ あいさつを かえそう
+h 🎅 | When is Christmas? | クリスマスは いつ？ | It's December 25th. / It's December 5th. / It's October 25th. | 12月 = December
+h 🎁 | What do you want for Christmas? | クリスマスに なにが ほしい？ | I want a new bag. / I am a new bag. / It's a tree. | ほしい ものは I want ～.
+h 🌟 | What color is the star? | 星は 何色？ | It's yellow. / I'm yellow. / It's Sunday. | 星の ことは It's ～.
+h 🎁 | This is for you! | これ どうぞ！ | Thank you! / I'm sorry. / See you! | もらったら Thank you!
+h 🍰 | Do you like cake? | ケーキは すき？ | Yes, I do. / Yes, I am. / Yes, I can. | Do you ～? には do
+h ⛄ | Can you make a snowman? | 雪だるまを つくれる？ | Yes, I can. / Yes, I do. / Yes, it is. | Can you ～? には can
+b Merry Christmas to you! | あなたに メリークリスマス！
+b This present is for you. | この プレゼントは あなたに。 | are
+b I want a bike for Christmas. | クリスマスに 自転車が ほしいです。 | am
+b Let's make a big snowman. | 大きい 雪だるまを つくろう。 | do
+b What do you want for Christmas? | クリスマスに なにが ほしいですか。 | is
+// g picture | present | hint 1 | hint 2 | hint 3 (the easiest)
+g ⚽ | a soccer ball | It's black and white. | You can play with it. | You can kick it.
+g 🧸 | a teddy bear | It's brown. | It's very soft. | It's a toy animal.
+g 🎸 | a guitar | It's big. | It's for music. | You can play songs with it.
+g 📕 | a book | It's red. | You can open it. | You can read it.
+g ⌚ | a watch | It's small. | You can see numbers on it. | What time is it? You can see!
+g 🧣 | a scarf | It's red. | It's long. | You wear it in winter.
+g 🚲 | a bike | It's big. | It's fast. | You can ride it to school.
+g 📷 | a camera | It's black. | It's small. | You can take pictures with it.
+g ☂️ | an umbrella | It's long. | You can open it. | You use it on rainy days.
+g 🍫 | chocolate | It's brown. | It's sweet. | You can eat it.
+
+# easter | Easter | イースター
+? Where is the egg? | たまごは どこ？ | It's under the desk. / It's in the box.
+x It's under the *dog*. | desk / day / door | 🐶 | 犬の 下に たまご？！
+x *I'm* in the box. | It's / You're / Can | 📦 | 「わたしは はこの 中」に なっちゃう！
+? How many eggs? 🥚🥚🥚 | たまごは いくつ？ | Three eggs. / Three.
+x Three *egg*. | eggs / apples / legs | 🥚 | 2つ いじょうは s が つくよ
+x *Two* eggs. | Three / Five / Ten | 2️⃣ | 1つずつ かぞえて みよう
+? What color is your egg? | きみの たまごは 何色？ | It's blue. / It's pink and yellow.
+x *I'm* blue. | It's / You're / Can | 🔵 | たまごの ことは It's ～.
+x It's *soccer*. | blue / Monday / ten | ⚽ | 「色」を きいて いるよ
+? Do you like chocolate? | チョコレートは すき？ | Yes, I do. / No, I don't.
+x Yes, I *am*. | do / can / like | 🍫 | 「わたしは チョコです」みたい！
+x Yes, I *chocolate*. | do / am / go | 🍫 | Yes, I do. と こたえるよ
+? Can you find the egg? | たまごを 見つけられる？ | Yes, I can.
+x Yes, I *egg*. | can / am / do | 🥚 | Can you ～? には can で こたえるよ
+x Yes, I *am*. | can / do / like | 🔍 | Can you ～? には can で こたえるよ
+w I have {w}. | I don't have {w}. | ある | ない | 🔴 a_red_egg, 🔵 a_blue_egg, 🟡 a_yellow_egg, 🐰 a_rabbit, 🧺 a_basket, 🍫 chocolate, 🌷 a_flower, 🐣 a_chick, 🎀 a_ribbon
+// g spot (do not change) | clue | Japanese
+g box_in | The egg is in the red box. | 中
+g box_by | The egg is by the red box. | そば
+g chair_on | The egg is on the blue chair. | 上
+g chair_under | The egg is under the blue chair. | 下
+g chair_by | The egg is by the blue chair. | そば
+g table_on | The egg is on the yellow table. | 上
+g table_under | The egg is under the yellow table. | 下
+g table_by | The egg is by the yellow table. | そば
+g window | The egg is by the window. | まどの そば
+g door | The egg is by the door. | ドアの そば
+g fish | The egg is by the fish. | 魚の そば

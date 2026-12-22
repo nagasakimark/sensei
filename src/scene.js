@@ -95,6 +95,18 @@ export function build(canvas){
   let guests=null,stage=false,scale=1;
   function parents(on){if(on&&!guests){guests=[...PARENTS.map((p,i)=>{const c=makeChar(p);c.g.position.set(-3+i*1.2,0,-4.25);return c}),makeChar(PRINCIPAL)];guests[6].g.position.set(-3.75,0,-2.2);guests[6].g.rotation.y=.55;guests.forEach(c=>S.add(c.g))}
     (guests||[]).forEach(c=>{c.g.visible=on;c.setPose('stand');c.face('normal')});R.shadowMap.needsUpdate=true;return guests}
+  // the sports ground, a long way from the school building; made the first time it is needed
+  let ground=null,marks=[];const emo={};
+  function field(on){if(on&&!ground){const l=[],X=66;l.push(paint(new T.BoxGeometry(60,.1,26),'#8ccf6e',X,-.06,-2),paint(new T.BoxGeometry(60,.1,3.1),'#dfa06a',X,-.04,.35));for(const z of[-1.15,-.0-.0+.33,1.85])l.push(paint(new T.BoxGeometry(60,.012,.06),'#ffffff',X,.016,z));
+      l.push(paint(rbox(26,4.6,2,.05),'#fff3dc',X+1,2.3,-9.5),paint(rbox(26.6,.4,2.6,.05),'#c9624b',X+1,4.75,-9.5));for(let i=0;i<12;i++)for(const y of[1.3,3.3])l.push(paint(rbox(1.5,1.1,.1,.03),'#9ed8f2',X-11+i*2.15,y,-8.46));
+      for(let i=0;i<8;i++){const x=X-14+i*4.2;l.push(paint(new T.CylinderGeometry(.14,.18,1.2,8),'#8a5a34',x,.6,-6.4),paint(new T.SphereGeometry(.95,12,9),'#4fae5a',x,1.9,-6.4),paint(new T.SphereGeometry(.65,10,8),'#5fbf66',x+.5,2.4,-6.2))}
+      const c=['#e2473c','#ffd23f','#3a86d8','#2f9e6e','#ffffff','#ff9a2e'];for(let i=0;i<60;i++)l.push(paint(rbox(.34,.24,.02,.005),c[i%6],X-15+i*.5,3.0-Math.abs(Math.sin(i*.31))*.4,-3.6));for(let i=0;i<7;i++)l.push(paint(new T.CylinderGeometry(.04,.04,3.1,8),'#f4f4ef',X-15+i*5.05,1.55,-3.6));
+      ground=new T.Mesh(merge(l),VMAT);S.add(ground)}if(ground)ground.visible=on;if(!on)props([])}
+  function props(l){marks.forEach(m=>S.remove(m));marks=l.map(([e,x])=>{const m=emo[e]||(emo[e]=new T.SpriteMaterial({map:tex(128,128,g=>{g.font='96px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(e,64,70)})}));const p=new T.Sprite(m);p.scale.setScalar(.95);p.position.set(x+.15,.5,1.05);S.add(p);return p})}
+  const track=x=>{hideFor=[];cur.p.set(x,1.75,6.1);cur.l.set(x,1.0,0);to.p.copy(cur.p);to.l.copy(cur.l);k=1};
+  const hunt=on=>decorate('hunt',on);
+  const SPOTS={box_in:V(-1.6,.5,2.1),box_by:V(-.82,.16,2.2),chair_on:V(0,.7,2.15),chair_under:V(0,.24,2.2),chair_by:V(.66,.16,2.2),table_on:V(1.6,.8,2.1),table_under:V(1.6,.28,2.2),table_by:V(2.5,.16,2.1),window:V(4.1,1.3,.1),door:V(-4.1,.5,-3.6),fish:V(1.7,1.3,-4.8)};
+  const project=p=>{const v=p.clone().project(cam);return{x:(v.x*.5+.5)*innerWidth,y:(.5-v.y*.5)*innerHeight}};
   // buy a decoration / wear an outfit
   const deco={};const decorate=(id,on)=>{if(on&&!deco[id])S.add(deco[id]=decor(id));if(deco[id])deco[id].visible=on;R.shadowMap.needsUpdate=true};
   function dress(i,id){const o=OUTFITS.find(o=>o.id===id),old=teachers[i];const c=makeChar({...TEACHERS[i],...(o?{hat:o.id,top:o.top,tie:o.tie}:{})});c.g.rotation.y=Math.PI;c.g.visible=old.g.visible;c.g.position.copy(old.g.position);S.remove(old.g);S.add(c.g);teachers[i]=c;return c}
@@ -109,10 +121,12 @@ export function build(canvas){
     cls:d=>{hideFor=[];look(V(0,2.35,4.75+(wide()-1)*2),V(0,.86,-1.7),d)},
     student:(c,d)=>{const[x,z]=[c.g.position.x,c.g.position.z];hideFor=students.filter(o=>Math.abs(o.g.position.x-x)<.5&&o.g.position.z>z+.5);look(V(x*.93,1.5,z+2.2),V(x,1.17,z),d)},
     gift:(c,d)=>{const[x,z]=[c.g.position.x,c.g.position.z];hideFor=students.filter(o=>Math.abs(o.g.position.x-x)<1&&o.g.position.z>z+.5||o!==c&&o.g.position.x>x&&Math.abs(o.g.position.z-z)<.5);look(V(x+.62,1.68,z+1.95),V(x+.42,1.03,z),d)},
+    hunt:d=>look(V(0,2.0,5.3),V(0,.78,.6),d),
     deskLow:d=>{hideFor=[];look(V(.95,1.62,4.35),V(.95,.62,1.5),d)},
     desk:d=>{hideFor=[];look(V(.95,1.62,4.35),V(.95,1.02,1.5),d)},
     lineup:d=>{hideFor=[];look(V(0,1.55,5.05),V(0,1.08,2),d)},
     hall:d=>{hideFor=[];look(V(HX+.15,1.45,2.75),V(HX,1.12,-2),d)},
+    hallLow:d=>{hideFor=[];look(V(HX+.1,1.5,2.75),V(HX,.86,-1.2),d)},
     wall:d=>look(V(0,1.72,2.05),V(0,1.66,5.3),d),
     stage:d=>{hideFor=[];look(V(0,1.95,-.9),V(0,1.3,5),d)},
     shopT:d=>look(V(-.85,1.75,1.1),V(-.85,1.42,5),d),
@@ -126,11 +140,11 @@ export function build(canvas){
   const headPos=(c,dy=.42)=>{c.head.getWorldPosition(v3);v3.y+=dy;v3.project(cam);return{x:(v3.x*.5+.5)*innerWidth,y:(-v3.y*.5+.5)*innerHeight}};
   function frame(t,dt,dry){size();if(k<1){k=Math.min(1,k+dt/dur);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cur.p.lerpVectors(from.p,to.p,e);cur.l.lerpVectors(from.l,to.l,e)}
     cam.position.copy(cur.p);cam.lookAt(cur.l);const front=cur.l.z>3&&cur.l.x>-20&&!stage;
-    for(const c of students){c.g.visible=!front&&!hideFor.includes(c);if(c.g.visible)c.update(t,dt)}students.forEach((c,i)=>{const h=shades[i],on=c.g.position.x<-20;h.visible=on;if(on)h.position.set(c.g.position.x,.02,c.g.position.z)});for(const c of teachers)if(c.g.visible)c.update(t,dt);if(guests&&guests[0].g.visible&&!front)for(const c of guests)c.update(t,dt);cam.updateMatrixWorld();if(!dry)R.render(S,cam)}
+    for(const c of students){c.g.visible=!front&&!hideFor.includes(c);if(c.g.visible)c.update(t,dt)}students.forEach((c,i)=>{const h=shades[i],on=Math.abs(c.g.position.x)>20;h.visible=on;if(on)h.position.set(c.g.position.x,.02,c.g.position.z)});for(const c of teachers)if(c.g.visible)c.update(t,dt);if(guests&&guests[0].g.visible&&!front)for(const c of guests)c.update(t,dt);cam.updateMatrixWorld();if(!dry)R.render(S,cam)}
   // a little photo of one student, for thank-you cards
   const photos={};function photo(i){if(photos[i])return photos[i];const c=students[i],m=c.mood,p=c.pose,vis=students.map(o=>o.g.visible),pos=c.g.position.clone(),A=cam.aspect;students.forEach(o=>o.g.visible=o===c);if(guests)guests.forEach(o=>o.g.visible=false);
     c.g.position.set(c.home[0],0,c.home[1]);c.setPose('stand');c.face('happy');c.head.rotation.set(0,.12,.06);const y=1.18*scale;cam.position.set(c.home[0]+.1,y+.12,c.home[1]+1.25);cam.lookAt(c.home[0],y,c.home[1]);cam.updateMatrixWorld();R.render(S,cam);
     const e=document.createElement('canvas');e.width=e.height=220;const w=R.domElement.width,h=R.domElement.height,s=Math.min(w,h);e.getContext('2d').drawImage(R.domElement,(w-s)/2,(h-s)/2,s,s,0,0,220,220);students.forEach((o,k)=>o.g.visible=vis[k]);c.setPose(p);c.face(m);c.g.position.copy(pos);return photos[i]=e.toDataURL('image/jpeg',.85)}
   R.shadowMap.needsUpdate=true;
-  return{parents,decorate,dress,setGrade,photo,setStage:v=>{stage=v},R,S,cam,students,teachers,views,frame,headPos,hide:l=>{hideFor=l},board,doodles,boardXY,quality,shadows:v=>{R.shadowMap.enabled=v;sun.castShadow=v;S.traverse(o=>{if(o.material)o.material.needsUpdate=true})},tdesk};
+  return{field,props,track,hunt,SPOTS,project,parents,decorate,dress,setGrade,photo,setStage:v=>{stage=v},R,S,cam,students,teachers,views,frame,headPos,hide:l=>{hideFor=l},board,doodles,boardXY,quality,shadows:v=>{R.shadowMap.enabled=v;sun.castShadow=v;S.traverse(o=>{if(o.material)o.material.needsUpdate=true})},tdesk};
 }

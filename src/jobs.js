@@ -1,6 +1,8 @@
 // The other school jobs: Question Time, Who Is It?, Board Work and the pencil break.
 import {HX} from './hall.js';
-import {parse,named} from './data.js';
+import {parse,named,plain} from './data.js';
+import {FACTS,own,says} from './facts.js';
+import {kindOf} from './habits.js';
 export function makeJobs(h){
   const {el,ui,once,wait,live,sfx,babble,shuffle,pickN,follow,clear,seat,burst,progress,badge,fit,cheer}=h;
 
@@ -31,7 +33,7 @@ export function makeJobs(h){
   async function whoTask(D){
     const W=h.W,plan=[[3,2],[4,3],[5,3]];
     for(let n=0;n<plan.length;n++){
-      let [kn,fn]=plan[n];clear();seat();el('prog',progress('プリント',plan.length,n));badge();
+      let [kn,fn]=plan[n];clear();seat();el('prog',progress('プリント',plan.length,n));badge();if(n===2&&await friends())continue;
       const slots=shuffle(D.slots),pairs=shuffle(D.pairs),groups=[...slots,...pairs],G=groups.slice(0,fn),spare=slots.length?[]:pairs.slice(fn,fn+3);
       const target=G.map((g,i)=>D.pairs.includes(g)?g[i===0?0:i===1?1:Math.random()*2|0]:g[Math.random()*g.length|0]),seen=new Set([key(target)]),sets=[target];
       if(kn===5&&G.some(g=>g.some(f=>f.tag.length>5)))kn=4;
@@ -57,7 +59,33 @@ export function makeJobs(h){
     W.hide([]);
   }
 
+  // The class quiz: no clues, only what the player has found out by talking.
+  async function friends(){
+    const W=h.W,K=h.KL,know=c=>FACTS.filter(f=>K.known(c).includes(f.k)),ks=shuffle(W.students.filter(c=>know(c).length>1));if(ks.length<3)return false;
+    const val=(f,c)=>own(f,c.i)[1];let pick=null;for(const c of ks){const fs=pickN(know(c),2),kids=[c,...ks.filter(o=>o!==c&&fs.some(f=>val(f,o)!==val(f,c)))].slice(0,4);if(kids.length>2){pick={c,fs,kids:shuffle(kids)};break}}if(!pick)return false;
+    const{c,fs,kids}=pick;W.views.lineup(.5);W.hide(W.students.filter(s=>!kids.includes(s)));kids.forEach((k,i)=>{k.setPose('stand');k.g.position.set((i-(kids.length-1)/2)*1.14,0,2);k.hop=1});
+    const P=el('slip',`<div>なまえ <u>？</u></div><p class="en">${fs.map(f=>`<span>${says(f,val(f,c))}</span>`).join('')}<b>Who am I?</b></p>`);fit(P,.94);sfx.paper();const tip=el('tip top','ヒントなし！ みんなと 話した ことを 思い出そう');
+    const bs=kids.map(k=>{const b=el('think',`<div class="nm en">${k.s.n}</div>`,ui,'button');follow(b,k,.4,9);return b});let miss=0;h.run.total++;const w=window.__t=kids.indexOf(c);
+    await live(new Promise(r=>bs.forEach((b,i)=>b.onclick=()=>{if(b.classList.contains('no'))return;if(i===w)return r();miss++;sfx.bad();b.classList.add('no');kids[i].shake=.6;bs.forEach((b,j)=>b.innerHTML='<div>'+fs.map(f=>{const o=own(f,kids[j].i),k=K.known(kids[j]).includes(f.k);return`<span class="chip y s"><i>${k?o[0].length>4?f.icon:o[0]:'？'}</i>${k?o[1].split(' ').slice(-1)[0]:''}</span>`}).join('')+'</div>');tip.textContent='ノートを 見て みよう'})));
+    if(!miss){h.run.got++;h.run.bonus+=300;cheer()}tip.remove();P.querySelector('u').innerHTML=`<em class="en">${c.s.n}</em>`;bs.forEach(b=>b.remove());c.setPose('cheer');c.face('happy');c.hop=1;sfx.good();const p=W.headPos(c,0);burst(['💛','✨'],p.x,p.y,14);const t=el('bubble en','You know me!');follow(t,c,.4,7);babble('you know me',c.s.pit);await wait(1900);t.remove();return true;
+  }
+
   // ---------- Board Work ----------
+  // put the word cards in order; the answer comes back as the number of misses
+  async function order(B,sl,words,extra,first){
+    const bank=el('bank'),deck=shuffle([...words,...(extra?[extra]:[])]);if(deck.slice(0,words.length).join()===words.join())deck.reverse();
+    const cs=deck.map(w=>el('card',w,bank,'button'));if(words.length>6)B.classList.add('many'),bank.classList.add('many');fit(bank,.96);const at=words.map(()=>null);const tip=first&&el('tip','カードを じゅんばんに タッチ！');let miss=0;h.run.total++;window.__t=words;
+    await live(new Promise(r=>{
+      const draw=()=>sl.forEach((s,i)=>{s.textContent=at[i]===null?'':deck[at[i]];s.className=at[i]===null?'':'in'});let busy=false;
+      sl.forEach((s,i)=>s.onclick=()=>{if(busy||at[i]===null)return;cs[at[i]].classList.remove('used');at[i]=null;sfx.tap();draw()});
+      cs.forEach((c,k)=>c.onclick=()=>{if(busy||c.classList.contains('used'))return;const i=at.indexOf(null);if(i<0)return;at[i]=k;c.classList.add('used');sfx.chalk();draw();
+        if(at.includes(null))return;
+        if(at.every((k,i)=>deck[k]===words[i]))return r();
+        busy=true;miss++;sfx.bad();if(tip)tip.innerHTML='赤い カードを なおそう';sl.forEach((s,i)=>deck[at[i]]!==words[i]&&s.classList.add('bad'));
+        setTimeout(()=>{at.forEach((k,i)=>{if(deck[k]!==words[i]){cs[k].classList.remove('used');at[i]=null}});if(miss>1){const f=at.indexOf(null);cs.forEach((c,k)=>c.classList.toggle('glow',!c.classList.contains('used')&&deck[k]===words[f]))}busy=false;draw()},850*(window.__fast||1))});
+    }));
+    tip&&tip.remove();bank.remove();return miss;
+  }
   async function boardTask(D){
     const W=h.W;clear();seat();W.tdesk.visible=false;W.views.wall(.8);el('prog',progress('こくばん',4,0));badge();
     const wipe=W.doodles(),pad=el('wipe'),er=el('eraser'),tip=el('tip','<b style="color:var(--ok)">こくばんけし</b>で きれいに しよう');er.style.left='70%';er.style.top='76%';
@@ -69,20 +97,69 @@ export function makeJobs(h){
     for(let n=0;n<3;n++){
       W.board('','');const S=list[n],tk=parse(S.s),end=tk.at(-1).post,words=tk.map(t=>t.t);clear();el('prog',progress('こくばん',4,n+1));badge();
       const B=el('chalk',`<small>${S.ja}</small><div class="slots en">${words.map(()=>'<span></span>').join('')}<b>${end}</b></div>`),sl=[...B.querySelectorAll('span')];
-      const bank=el('bank'),deck=shuffle([...words,...(S.extra?[S.extra]:[])]);if(deck.slice(0,words.length).join()===words.join())deck.reverse();
-      const cs=deck.map(w=>el('card',w,bank,'button'));if(words.length>6)B.classList.add('many'),bank.classList.add('many');fit(bank,.96);const at=words.map(()=>null);const tip=n===0&&el('tip','カードを じゅんばんに タッチ！');let miss=0;h.run.total++;window.__t=words;
-      await live(new Promise(r=>{
-        const draw=()=>sl.forEach((s,i)=>{s.textContent=at[i]===null?'':deck[at[i]];s.className=at[i]===null?'':'in'});let busy=false;
-        sl.forEach((s,i)=>s.onclick=()=>{if(busy||at[i]===null)return;cs[at[i]].classList.remove('used');at[i]=null;sfx.tap();draw()});
-        cs.forEach((c,k)=>c.onclick=()=>{if(busy||c.classList.contains('used'))return;const i=at.indexOf(null);if(i<0)return;at[i]=k;c.classList.add('used');sfx.chalk();draw();
-          if(at.includes(null))return;
-          if(at.every((k,i)=>deck[k]===words[i]))return r();
-          busy=true;miss++;sfx.bad();if(tip)tip.innerHTML='赤い カードを なおそう';sl.forEach((s,i)=>deck[at[i]]!==words[i]&&s.classList.add('bad'));
-          setTimeout(()=>{at.forEach((k,i)=>{if(deck[k]!==words[i]){cs[k].classList.remove('used');at[i]=null}});if(miss>1){const f=at.indexOf(null);cs.forEach((c,k)=>c.classList.toggle('glow',!c.classList.contains('used')&&deck[k]===words[f]))}busy=false;draw()},850*(window.__fast||1))});
-      }));
-      if(!miss){h.run.got++;cheer()}else h.note(S.s);tip&&tip.remove();bank.remove();B.remove();W.board(S.s,S.ja);sfx.good();burst(['✨','⭐'],innerWidth/2,innerHeight*.45,12);[.8,1,1.25].forEach(p=>babble(S.s,p));const t=el('tip','みんなで よもう！');await wait(2300);t.remove();
+      const miss=await order(B,sl,words,S.extra,n===0);
+      if(!miss){h.run.got++;cheer()}else h.note(S.s);B.remove();W.board(S.s,S.ja);sfx.good();burst(['✨','⭐'],innerWidth/2,innerHeight*.45,12);[.8,1,1.25].forEach(p=>babble(S.s,p));const t=el('tip','みんなで よもう！');await wait(2300);t.remove();
     }
     W.tdesk.visible=true;
+  }
+
+
+  // ---------- Make the Test ----------
+  const askable=q=>/^[A-Z][\x20-\x7e]*\?$/.test(q.q)&&!/[.?!] /.test(q.q)&&q.q.split(' ').length>2&&q.q.split(' ').length<9&&q.wrong.length>1;
+  const testable=D=>D.ask.filter(askable);
+  const line=(w,x)=>w.s.replace(/\*[^*]+\*/,x).replace(/_/g,' ');
+  async function makeTest(D){
+    const W=h.W,qs=pickN(testable(D),2),made=[],P=k=>{el('prog',progress('テストづくり',4,k));badge()},nm=t=>named(t,'Mochi');
+    clear();seat();W.tdesk.visible=false;W.board('','');W.views.wall(.8);
+    const e=el('intro',`<small>テストづくり</small><h2>きみが テストを つくる！</h2><p>① しつもんを つくる　② 正しい 答えを えらぶ<br>③ <b style="color:var(--ok)">ひっかけの 答え</b>を つくる</p>`);await once([el('big','つくる！',e,'button')]);sfx.tap();
+    for(let n=0;n<qs.length;n++){
+      const Q=qs[n],w=shuffle(Q.wrong)[0],right=nm(line(w,w.cards[0])),tk=parse(Q.q),words=tk.map(t=>t.t);clear();P(n*2);
+      // 1. the question
+      const decoy=['is','do','what','you','like','can','are'].find(x=>!words.some(v=>v.toLowerCase()===x)),B=el('chalk',`<small>${Q.ja.replace(/[？?]$/,'')}？</small><div class="slots en">${words.map(()=>'<span></span>').join('')}<b>?</b></div>`);
+      let miss=await order(B,[...B.querySelectorAll('span')],words,words.length<7?decoy:null,n===0);if(!miss)h.run.got++;B.remove();W.board(Q.q,Q.ja);sfx.good();babble(Q.q,.8);await wait(900);
+      // 2. the right answer
+      clear();P(n*2);const other=shuffle(D.ask.filter(q=>q!==Q&&!Q.right.some(r=>q.right.includes(r))).flatMap(q=>q.right)).map(nm).find(r=>r!==right&&!Q.right.map(nm).includes(r))||nm(line(Q.wrong[1],Q.wrong[1].cards[1])),bad1=nm(plain(shuffle(Q.wrong)[0].s));
+      let tip=el('tip top','<b style="color:var(--ok)">正しい 答え</b>は どれ？'),box=el('reply'),o=shuffle([right,other,bad1]),bs=o.map(t=>el('card',t,box,'button'));if(o.join('').length>50)bs.forEach(b=>b.style.fontSize=Math.max(1.35,2.4*50/o.join('').length)+'rem');h.run.total++;miss=0;window.__t=right;
+      await live(new Promise(r=>bs.forEach((b,i)=>b.onclick=()=>{if(o[i]===right)return r();miss++;sfx.bad();b.classList.add('no')})));if(!miss)h.run.got++;sfx.good();
+      // 3. swap one word to make a wrong answer
+      clear();P(n*2+1);const gap=nm(w.s).split(' ').map(t=>t.includes('*')?`<u>${w.cards[0]}</u>${t.replace(/.*\*/,'')}`:t.replace(/_/g,' ')).join(' ');
+      const F=el('swap',`<p>赤い ことばを かえて、<b style="color:var(--ok)">ひっかけの 答え</b>を つくろう</p><div class="ab en"><b>A</b>${right}</div><div class="ab en"><b>B</b><span>${gap}</span></div>`),cw=shuffle([plain(w.s.match(/\*[^*]+\*/)[0]),w.cards[1],w.cards[2],w.cards[0]].map(nm)),cb=el('cards','',F),cs=cw.map(t=>el('card',t,cb,'button'));let pick;fit(F.lastChild.previousSibling,.8);
+      window.__t=cw.find(x=>x!==w.cards[0]);await live(new Promise(r=>cs.forEach((b,i)=>b.onclick=()=>{if(cw[i]===w.cards[0]){sfx.bad();b.classList.add('no');F.querySelector('p').innerHTML='それは <b style="color:var(--ok)">正しい 答え</b>だよ！　ちがう ことばに しよう';return}pick=cw[i];r()})));
+      const u=F.querySelector('u'),wrong=nm(line(w,pick));u.textContent=pick;u.className='new';sfx.pen();cb.remove();await wait(900);made.push({Q,right,wrong,w,kind:kindOf(pick,w.cards[0])});
+    }
+    // the class takes the test
+    clear();W.tdesk.visible=true;seat();W.students.forEach(c=>c.setPose('write'));W.views.cls(.8);const g=el('intro','<h2>テスト スタート！</h2><p>みんな がんばって いるよ…</p>');sfx.bell2();await wait(1900);g.remove();
+    for(let n=0;n<made.length;n++){
+      const m=made[n],ab=Math.random()<.5,R=ab?'A':'B',X=ab?'B':'A';clear();seat();
+      el('q list',`<b class="en">${m.Q.q}</b><div class="en"><span><i>A</i>${ab?m.right:m.wrong}</span><span><i>B</i>${ab?m.wrong:m.right}</span></div>`);
+      // a close word fools people, and so does the mistake a student still makes. A silly word fools nobody.
+      const easy=m.kind==='word',weak=shuffle(W.students.filter(c=>h.KL.cur(c)===m.kind)).slice(0,2),rest=shuffle(W.students.filter(c=>!weak.includes(c)&&!h.KL.knows(c,m.kind))),out=easy?[]:[...weak,...rest].slice(0,2+(Math.random()*2|0)+(weak.length>1?1:0));
+      const bs=W.students.map(c=>{const bad=out.includes(c),b=el('kid ans '+((bad?X:R)==='A'?'a':'b'),`<span>${bad?X:R}</span>`,ui,'button');b.setAttribute('aria-label',c.s.n);follow(b,c,.42+(.9-c.home[1])*.11);c.setPose('raise');return b});sfx.hands();window.__t=out.map(c=>c.i);
+      if(!out.length){const t=el('right low',`<b style="font:900 2.2rem 'Zen Maru'">みんな 正解！</b><small>ひっかけが かんたんすぎたかも。 にている ことばを えらんで みよう</small>`);W.students.forEach(c=>c.face('happy'));sfx.good();await wait(3000);t.remove();continue}
+      h.run.bonus+=out.length*100;const tip=el('tip',`ひっかけ 大せいこう！ まちがえた <b style="color:var(--ok)">${out.length}人</b>を タッチ`);let left=out.length;h.run.total++;let miss=0;
+      await live(new Promise(r=>bs.forEach((b,i)=>b.onclick=()=>{const c=W.students[i];if(b.classList.contains('ok'))return;if(!out.includes(c)){miss++;sfx.bad();c.shake=.5;tip.innerHTML=`${c.s.n} さんは <b style="color:var(--ok)">あって いるよ</b>`;return}
+        b.classList.add('ok');b.firstChild.textContent=R;c.face('happy');c.hop=1;sfx.good();if(!--left)r();else tip.innerHTML=`あと <b style="color:var(--ok)">${left}人</b>`})));
+      if(!miss){h.run.got++;cheer()}tip.remove();h.note(m.right);const y=fit(el('right low',`<b class="en">${m.right}</b><small>${m.w.why}</small>`),.8);[.8,1,1.25].forEach(p=>babble(m.right,p));const L=out.find(c=>h.KL.cur(c)===m.kind);await wait(1500);if(L)await h.KL.learn({...m.w,kind:m.kind},L);else await wait(600);y.remove();
+    }
+  }
+
+  // ---------- Talk at break time ----------
+  async function chat(D){
+    const W=h.W,K=h.KL,F=FACTS.filter(f=>f.g<=Math.max(3,D.grade));clear();seat();W.tdesk.visible=true;W.views.cls(.7);
+    el('head','だれと 話す？');const bs=W.students.map(c=>{const n=F.filter(f=>K.known(c).includes(f.k)).length,b=el('kid',`<span class="en">${c.s.n}<small>${n>=F.length?'★':n+'/'+F.length}</small></span>`,ui,'button');follow(b,c,-.36);return b}),c=W.students[await once(bs)];sfx.tap();
+    clear();c.setPose('stand');c.face('happy');W.views.gift(c,.7);await wait(650);let hi=el('bubble en','Hello, Sensei!');follow(hi,c,.36,5);babble('hello sensei',c.s.pit);c.setPose('wave');await wait(1100);hi.remove();c.setPose('stand');
+    const news=shuffle(F.filter(f=>!K.known(c).includes(f.k))),olds=shuffle(F.filter(f=>K.known(c).includes(f.k)));let last=null;
+    for(let n=0;n<2;n++){
+      const ch=[...news,...olds].slice(0,3),p=el('panel',`<p>${c.s.n} さんに 聞いて みよう　${n+1}/2</p>`),qb=ch.map(f=>el('ask1',`<i>${f.icon}</i><span><b class="en">${f.q}</b><small>${f.ja}</small></span>`,p,'button')),f=ch[await once(qb)];sfx.tap();p.remove();last=f;
+      const mine=fit(el('mine en',f.q),.5);babble(f.q,.8);c.face('think');await wait(1300);mine.remove();
+      const o=own(f,c.i),t=says(f,o[1]),b=fit(el('bubble en',t),.6);follow(b,c,.36,5);c.face('talk');await wait(babble(t,c.s.pit)+200);c.face('normal');
+      const p2=el('panel',`<p>📒 ノートに メモしよう。 どれかな？</p><div class="pics"></div>`),opt=shuffle([o,...pickN(f.all.filter(x=>x!==o),3)]),pb=opt.map(x=>el('pic1'+(x[0].length>3&&/\d/.test(x[0])?' num':''),x[0],p2.lastChild,'button'));let miss=0;h.run.total++;window.__t=o[0];
+      await live(new Promise(r=>pb.forEach((e,i)=>e.onclick=()=>{if(opt[i]===o)return r();miss++;sfx.bad();e.classList.add('no');c.shake=.5;babble(t,c.s.pit)})));if(!miss)h.run.got++;
+      const fresh=K.learnFact(c,f);sfx.pen();c.face('happy');c.hop=1;b.remove();p2.innerHTML=`<p>📒 ${fresh?'あたらしい ことが わかった！':'おぼえて いたね！'}</p><div class="memo"><i>${o[0]}</i><b class="en">${o[1]}</b></div>`;burst(fresh?['📒','✨']:['✨'],innerWidth*.72,innerHeight*.6,8);const i=news.indexOf(f);if(i>=0)news.splice(i,1);else olds.splice(olds.indexOf(f),1);await wait(1500);p2.remove();
+    }
+    // now the student asks, and any answer is right
+    const b=el('bubble en',last.q);follow(b,c,.36,5);c.face('talk');babble(last.q,c.s.pit);await wait(700);c.face('normal');const mineO=own(last,c.i),opt=shuffle([mineO,...pickN(last.all.filter(x=>x!==mineO),3)]),p=el('panel',`<p>こんどは きみの 番！ 自由に こたえよう</p>`),ab=opt.map(x=>el('ask1',`<i class="${/^[\d:/]+$/.test(x[0])?'num':''}">${x[0]}</i><span><b class="en">${says(last,x[1])}</b></span>`,p,'button')),x=opt[await once(ab)];sfx.tap();p.remove();b.remove();
+    const me=fit(el('mine en',says(last,x[1])),.5);babble(says(last,x[1]),.8);await wait(1100);const same=x===mineO,r=el('bubble en',same?'Really? Me, too!':['Oh, nice!','That\'s cool!','Good!'][Math.random()*3|0]);follow(r,c,.36,5);c.face('happy');c.setPose('cheer');c.hop=1;babble(same?'me too':'nice',c.s.pit);sfx.good();if(same)burst(['💛','✨'],innerWidth*.4,innerHeight*.45,12);await wait(1700);me.remove();r.remove();h.run.bonus+=200;
   }
 
   // ---------- pencil break: no English, just a rest ----------
@@ -98,5 +175,5 @@ export function makeJobs(h){
     }
     h.run.bonus+=nice*100;if(nice){const t=el('right',`<b style="font:900 2.5rem 'Zen Maru'">ボーナス ¥${nice*100}</b>`);sfx.coin();await wait(1000);t.remove()}
   }
-  return{questionTime,whoTask,boardTask,pencils};
+  return{questionTime,whoTask,boardTask,pencils,makeTest,chat,testable};
 }

@@ -1,0 +1,7 @@
+{
+  "name": "eigo-sensei-simulator",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "node src/check.mjs", "build": "node src/check.mjs && python3 build.py" },
+  "devDependencies": { "@fontsource/zen-maru-gothic": "5.3.2", "esbuild": "0.28.2", "three": "0.188.0" }
+}

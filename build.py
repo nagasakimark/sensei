@@ -4,7 +4,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs('build',exist_ok=True)
 from fontTools import subset
 from fontTools.ttLib import TTFont
-subprocess.run(['node_modules/.bin/esbuild','src/main.js','--bundle','--minify','--format=iife','--target=es2020','--charset=utf8','--outfile=build/out.js','--log-level=error'],check=True)
+subprocess.run(['node_modules/.bin/esbuild','src/main.js','--bundle','--minify','--format=iife','--target=es2020','--charset=utf8','--loader:.txt=text','--outfile=build/out.js','--log-level=error'],check=True)
 js=open('build/out.js',encoding='utf8').read()
 chars=set(''.join(open(f,encoding='utf8').read() for f in glob.glob('src/**/*.*',recursive=True)))|set(chr(i) for i in range(32,127))|set('ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろわをんー')
 css=open('src/style.css',encoding='utf8').read();faces=''

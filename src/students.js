@@ -21,3 +21,11 @@ export const TEACHERS=[
  {n:'C',skin:K,hair:'#33261f',style:'curly',top:'#2fa07a',tie:'#f4f4ef',leg:'#4a3a2e',adult:1},
  {n:'D',skin:L,hair:'#b5763a',style:'bob',top:'#f0b429',leg:'#5b3f73',adult:1},
 ];
+export const PARENTS=[
+ {n:'p1',skin:L,hair:'#3a3340',style:'bob',top:'#7fb7a8',leg:'#4a4a5a',adult:1},
+ {n:'p2',skin:M,hair:'#33261f',style:'short',top:'#59647a',tie:'#c9a227',leg:'#3a3f4d',adult:1},
+ {n:'p3',skin:K,hair:'#33261f',style:'bun',top:'#e8a24a',acc:'#ffffff',leg:'#5b3f33',adult:1},
+ {n:'p4',skin:L,hair:'#8d8a92',style:'bun',top:'#a78bbd',acc:'#c9a227',leg:'#4a4458',adult:1,glasses:'#7a6a4a'},
+ {n:'p5',skin:D,hair:'#33261f',style:'curly',top:'#4f8fc4',leg:'#3a3f4d',adult:1},
+ {n:'p6',skin:L,hair:'#6a4a3a',style:'long',top:'#e58a9b',acc:'#ffffff',leg:'#55506a',adult:1}];
+export const PRINCIPAL={n:'principal',skin:L,hair:'#c9c6cc',style:'short',top:'#2f3550',tie:'#b3203a',leg:'#2f3550',adult:1,glasses:'#55555f'};

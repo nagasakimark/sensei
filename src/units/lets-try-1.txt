@@ -1,0 +1,340 @@
+@ Let's Try! 1 | 3 | 3 | #ff8a3d
+
+# 1 | Hello! | あいさつ
+? Hello! | こんにちは！ | Hello! / Hi!
+x *Goodbye*! | Hello / Sorry / Please | 👋 | はじめの あいさつは Hello! だよ
+x *Good_night*! | Hello / Sorry / Please | 🌙 | 「おやすみ」に なっちゃう！
+? What's your name? | なまえは？ | I'm {n}.
+x *You're* {n}. | I'm / It's / Hello | 👉 | 「あなたは」に なっちゃう！
+x I'm *Banana*. | {n} / Monday / Hello | 🍌 | なまえを きいて いるよ
+? Good morning! | おはよう！ | Good morning!
+x Good *night*! | morning / bye / name | 🌙 | 「おやすみ」に なっちゃう！
+x Good *pizza*! | morning / bye / name | 🍕 | 「おはよう」は Good morning! だよ
+? See you! | またね！ | See you! / Goodbye!
+x See *pizza*! | you / name / morning | 🍕 | 「またね」は See you! だよ
+x See *cat*! | you / name / morning | 🐱 | 「またね」は See you! だよ
+= ☀️ [朝] | Good morning! | Good *night*! > morning / bye / name
+= 🌙 [ねる とき] | Good night! | Good *morning*! > night / bye / name
+= 🙋 [じぶんの なまえ] | I'm {n}. | *You're* {n}. > I'm / It's / Hello
+= 🎁 [もらった とき] | Thank you! | Thank *me*! > you / name / hello
+= 🙇 [あやまる とき] | I'm sorry. | I'm *happy*. > sorry / hungry / good
+= 🤝 [はじめて 会った] | Nice to meet you. | Nice to *eat* you. > meet / jump / sleep
+= 🏠 [帰る とき] | See you! | See *me*! > you / name / hello
+= 🌇 [夕方] | Good evening! | Good *morning*! > evening / bye / name
+h | Good morning! | おはよう ございます！ | Good morning! / Good night! / I'm sorry. | 朝の あいさつは Good morning!
+h | Thank you! | ありがとう！ | You're welcome. / Good night. / I'm sorry. | 「どういたしまして」= You're welcome.
+h | I'm sorry. | ごめんなさい。 | That's OK. / Good morning. / See you. | That's OK. =「だいじょうぶ」
+h | See you! | さようなら！ | See you! / Hello! / Good morning! | 帰る ときは See you!
+h | What's 「ありがとう」 in English? | 「ありがとう」は 英語で なに？ | Thank you. / I'm sorry. / Hello. | ありがとう = Thank you.
+h | What's 「ごめんなさい」 in English? | 「ごめんなさい」は 英語で なに？ | I'm sorry. / Thank you. / Goodbye. | ごめんなさい = I'm sorry.
+w I like {w}. | I don't like {w}. | すき | にがて | 🐱 cats, 🐶 dogs, 🍎 apples, 🍌 bananas, ⚽ soccer, 🍕 pizza, 🥛 milk, 🍣 sushi, 🎾 tennis
+b Good morning! | おはよう ございます！
+b I'm your teacher. | わたしは あなたの 先生です。 | you
+b Nice to meet you. | はじめまして。 | eat
+b What's your name? | あなたの なまえは なんですか。 | I'm
+c Hello, teacher! Nice to meet you!
+
+# 2 | How are you? | げんき？
+? How are you? | げんき？ | I'm happy. / I'm good. / I'm great.
+x *You're* happy. | I'm / It's / Hello | 👉 | じぶんの ことは I'm ～.
+x I'm *milk*. | sleepy / rice / soccer | 🥛 | 「きもち」を きいて いるよ
+x I'm *pizza*. | hungry / tennis / water | 🍕 | 「わたしは ピザです」に なっちゃう！
+? Are you hungry? | おなか すいた？ | Yes, I am. / No, I'm not.
+x Yes, I *hungry*. | am / do / like | 🍙 | Are you ～? には am で こたえるよ
+x Yes, I *do*. | am / like / can | 🍔 | Are you ～? には am で こたえるよ
+? Are you sleepy? | ねむい？ | Yes, I am. / No, I'm not.
+x Yes, I *like*. | am / do / can | 😴 | Are you ～? には am で こたえるよ
+x No, I'm *sleep*. | not / do / like | 💤 | No, I'm not. と こたえるよ
+? How are you today? | きょうの ちょうしは？ | I'm sleepy. / I'm tired. / I'm hungry.
+x I *like* tired. | am / do / go | 🥱 | 「わたしは つかれて います」は I am tired.
+x I'm *soccer*. | great / tennis / pink | ⚽ | 「きもち」を きいて いるよ
+= 😊 | I'm happy. | I'm *sad*. > happy / hungry / tired
+= 😢 | I'm sad. | I'm *happy*. > sad / hungry / great
+= 😴 | I'm sleepy. | I'm *hungry*. > sleepy / happy / great
+= 🤤🍔 | I'm hungry. | I'm *sleepy*. > hungry / sad / tired
+= 😫💦 | I'm tired. | I'm *great*. > tired / happy / hungry
+= 💪😆 | I'm great. | I'm *sad*. > great / sleepy / tired
+= 😠 | I'm angry. | I'm *happy*. > angry / hungry / sleepy
+= 🥵🥤 | I'm thirsty. | I'm *sleepy*. > thirsty / sad / happy
+h | How are you? | 先生、げんき？ | I'm great! / I'm ten. / Yes, I do. | How are you? には I'm ～.
+h | Are you happy? | 先生は うれしい？ | Yes, I am. / Yes, I do. / Yes, I can. | Are you ～? には am
+h 😴 | Are you sleepy? | 先生は ねむい？ | No, I'm not. / No, I don't. / No, I can't. | Are you ～? には No, I'm not.
+h | What's 「おなかが すいた」 in English? | 英語で なんて いう？ | I'm hungry. / I'm angry. / I'm happy. | hungry = おなかが すいた、 angry = おこって いる
+h | What's 「つかれた」 in English? | 英語で なんて いう？ | I'm tired. / I'm ten. / I'm tennis. | つかれた = tired
+h | I'm sad… | かなしいよ… | Are you OK? / Good night. / Me, too! Great! | Are you OK? =「だいじょうぶ？」
+w I'm {w}. | I'm not {w}. | そう | ちがう | 😊 happy, 😢 sad, 😴 sleepy, 🍽️ hungry, 🥱 tired, 😠 angry, 🥤 thirsty, 💪 great, ⏰ busy
+b How are you? | げんきですか。
+b I'm very happy. | わたしは とても うれしいです。 | like
+b Are you hungry? | おなかが すいて いますか。 | do
+b I'm not sleepy. | わたしは ねむく ありません。 | don't
+c I'm happy! Thank you, teacher!
+
+# 3 | How many? | いくつ？
+? How many apples? 🍎🍎🍎 | りんごは いくつ？ | Three apples. / Three.
+x *Two* apples. | Three / Five / Ten | 2️⃣ | 1つずつ かぞえて みよう
+x Three *apple*. | apples / banana / pens | 🍎 | 2つ いじょうは s が つくよ
+? How many balls? ⚽⚽⚽⚽ | ボールは いくつ？ | Four balls. / Four.
+x *Five* balls. | Four / Two / Eight | 5️⃣ | 1つずつ かぞえて みよう
+x Four *ball*. | balls / cats / book | ⚽ | 2つ いじょうは s が つくよ
+? How many cats? 🐱🐱 | ねこは なんびき？ | Two cats. / Two.
+x Two *dogs*. | cats / balls / pens | 🐶 | ねこを かぞえて いるよ
+x *Ten* cats. | Two / Six / Three | 🔟 | 1ぴきずつ かぞえて みよう
+? How many pencils? ✏️✏️✏️✏️✏️ | えんぴつは なん本？ | Five pencils. / Five.
+x Five *pencil*. | pencils / cats / ball | ✏️ | 2つ いじょうは s が つくよ
+x *Blue* pencils. | Five / Three / One | 🔵 | 「かず」を きいて いるよ
+= 🍎×3 | Three apples. | *Two* apples. > Three / Four / Ten ; Three *apple*. > apples / banana / cat
+= 🐶×2 | Two dogs. | Two *dog*. > dogs / cat / pen
+= 🍌×5 | Five bananas. | *Four* bananas. > Five / Nine / Two
+= ⭐×7 | Seven stars. | *Six* stars. > Seven / Ten / Two
+= 🐱×1 | One cat. | One *cats*. > cat / dogs / pens
+= ⚽×10 | Ten balls. | *Two* balls. > Ten / One / Six
+= 🍓×12 | Twelve strawberries. | *Twenty* strawberries. > Twelve / Two / Ten
+= 📕×8 | Eight books. | Eight *book*. > books / ball / pen
+= 🍊×13 | Thirteen oranges. | *Three* oranges. > Thirteen / Two / Eleven
+h 🍎🍎🍎🍎 | How many apples? | りんごは いくつ？ | Four apples. / Four apple. / Five apples. | 4つ = four apples
+h 🐟🐟 | How many fish? | さかなは なんびき？ | Two. / Three. / Ten. | 🐟🐟 = two
+h | What's 「じゅうに」 in English? | 12は 英語で なに？ | Twelve. / Twenty. / Two. | 12 = twelve、 20 = twenty
+h | What's 「じゅうさん」 in English? | 13は 英語で なに？ | Thirteen. / Three. / Thirty. | 13 = thirteen、 30 = thirty
+h | Three and five is…? | 3 たす 5 は？ | Eight. / Seven. / Nine. | 3 + 5 = 8 (eight)
+h | Ten and ten is…? | 10 たす 10 は？ | Twenty. / Twelve. / Ten. | 10 + 10 = 20 (twenty)
+s I have {w}. | 🍎=1こ one_apple ; 🍎=2こ two_apples ; 🍎=5こ five_apples ; 🍎=8こ eight_apples
+s I have {w}. | ✏️=1本 one_pencil ; ✏️=3本 three_pencils ; ✏️=6本 six_pencils ; ✏️=10本 ten_pencils
+s I have {w}. | 🐱=1ぴき one_cat ; 🐱=2ひき two_cats ; 🐱=4ひき four_cats ; 🐱=7ひき seven_cats
+s I have {w}. | ⚽=2こ two_balls ; ⚽=4こ four_balls ; ⚽=9こ nine_balls
+b How many apples? | りんごは いくつですか。
+b I have two dogs. | わたしは 犬を 2ひき かって います。 | dog
+b I have ten pencils. | わたしは えんぴつを 10本 もって います。 | am
+b How many cats do you have? | あなたは ねこを なんびき かって いますか。 | cat
+c One, two, three… I like numbers!
+
+# 4 | I like blue. | すき・すきじゃない
+? Do you like blue? | 青は すき？ | Yes, I do. / No, I don't.
+x Yes, I *am*. | do / can / like | 🔵 | Do you ～? には do で こたえるよ
+x No, I *not*. | don't / am / like | 🙅 | No, I don't. と こたえるよ
+? Do you like soccer? | サッカーは すき？ | Yes, I do. / No, I don't.
+x Yes, I *like*. | do / am / can | ⚽ | Do you ～? には do で こたえるよ
+x Yes, *you* do. | I / it / we're | 👉 | じぶんの ことは I だよ
+? What do you like? | なにが すき？ | I like red. / I like swimming. / I like dogs.
+x I *am* red. | like / can / do | 🔴 | 「わたしは 赤です」に なっちゃう！
+x I *can* dogs. | like / go / am | 🐶 | 「すき」は like だよ
+? What color do you like? | なにいろが すき？ | I like green. / I like pink. / I like yellow.
+x I like *carrots*. | orange / apples / tennis | 🥕 | 「いろ」を きいて いるよ
+x I like *swimming*. | purple / soccer / dogs | 🏊 | 「いろ」を きいて いるよ
+= 🔴 [+すき] | I like red. | I like *blue*. > red / green / pink ; I *am* red. > like / can / go
+= 🟢 [+すき] | I like green. | I like *yellow*. > green / black / red
+= 🏀 [+すき] | I like basketball. | I like *soccer*. > basketball / tennis / baseball
+= 🥕 [-すきじゃない] | I don't like carrots. | I *do* like carrots. > don't / am / can
+= 🏊 [+すき] | I like swimming. | I like *tennis*. > swimming / baseball / soccer
+= 🥛 [-すきじゃない] | I don't like milk. | I *am* like milk. > don't / can / is
+= ⚫ [+すき] | I like black. | I like *white*. > black / pink / blue
+= 🎾 [-すきじゃない] | I don't like tennis. | I don't like *soccer*. > tennis / red / dogs
+h | Do you like red? | 先生は 赤が すき？ | Yes, I do. / Yes, I am. / Yes, I'm red. | Do you ～? には do
+h | Do you like carrots? | 先生は にんじんが すき？ | No, I don't. / No, I'm not. / No, I can't. | Do you ～? には don't
+h | I like blue. | わたしは 青が すき！ | Me, too! / Good night! / I'm sorry. | Me, too! =「わたしも！」
+h | What's 「むらさき」 in English? | 「むらさき」は 英語で なに？ | Purple. / Pink. / People. | むらさき = purple
+h | What's 「きいろ」 in English? | 「きいろ」は 英語で なに？ | Yellow. / Green. / White. | きいろ = yellow
+h 🌈 | How many colors? | にじは なんしょく？ | Seven colors. / Three color. / Blue. | 7しょく = seven colors
+w I like {w}. | I don't like {w}. | すき | にがて | 🔴 red, 🔵 blue, 🟢 green, 🟡 yellow, ⚽ soccer, 🏀 basketball, 🏊 swimming, 🎾 tennis, 🥕 carrots, 🥛 milk
+b I like yellow. | わたしは きいろが すきです。
+b Do you like soccer? | あなたは サッカーが すきですか。 | are
+b I don't like carrots. | わたしは にんじんが すきでは ありません。 | not
+b Yes, I do. | はい、すきです。
+c I like blue. And I like you!
+
+# 5 | What do you like? | なにが すき？
+? What color do you like? | なにいろが すき？ | I like blue. / I like red. / I like green. / I like purple.
+x I like *dogs*. | pink / cats / milk | 🐶 | 「いろ」を きいて いるよ
+x I *am* blue. | like / can / go | 🔵 | 「わたしは あおです」に なっちゃう！
+x I like *pizza*. | yellow / tennis / rice | 🍕 | 「いろ」を きいて いるよ
+? What sport do you like? | どんな スポーツが すき？ | I like soccer. / I like tennis. / I like baseball. / I like dodgeball.
+x I *am* soccer. | like / can / go | ⚽ | 「わたしは サッカーです」に なっちゃう！
+x I like *onions*. | basketball / tomatoes / white | 🧅 | 「スポーツ」を きいて いるよ
+x I like *yellow*. | swimming / black / cake | 🟡 | 「スポーツ」を きいて いるよ
+? What food do you like? | どんな たべものが すき？ | I like sushi. / I like ramen. / I like pizza. / I like curry and rice.
+x I *am* pizza. | like / can / go | 🍕 | 「わたしは ピザです」に なっちゃう！
+x I like *volleyball*. | spaghetti / green / tennis | 🏐 | 「たべもの」を きいて いるよ
+x I like *purple*. | hamburgers / judo / red | 🟣 | 「たべもの」を きいて いるよ
+? What fruit do you like? | どんな くだものが すき？ | I like bananas. / I like peaches. / I like melons. / I like strawberries.
+x I like *lions*. | apples / dogs / blue | 🦁 | 「くだもの」を きいて いるよ
+x I like *carrots*. | grapes / potatoes / onions | 🥕 | carrots は やさいだよ
+x I *am* bananas. | like / can / go | 🍌 | 「わたしは バナナです」に なっちゃう！
+? What animal do you like? | どんな どうぶつが すき？ | I like cats. / I like pandas. / I like rabbits. / I like dogs.
+x I like *milk*. | koalas / rice / pink | 🥛 | 「どうぶつ」を きいて いるよ
+x I *am* gorillas. | like / can / go | 🦍 | 「わたしは ゴリラです」に なっちゃう！
+x I like *baseball*. | tigers / soccer / juice | ⚾ | 「どうぶつ」を きいて いるよ
+? Do you like cats? | ねこは すき？ | Yes, I do. / No, I don't.
+x Yes, I *am*. | do / like / can | 🐱 | Do you ～? には do で こたえるよ
+x No, I *not*. | don't / am / like | 🙀 | No, I don't. と こたえるよ
+= 🍎 | I like apples. | I like *bananas*. > apples / grapes / peaches
+= 🍌 | I like bananas. | I like *lemons*. > bananas / onions / melons
+= 🍓 | I like strawberries. | I like *tomatoes*. > strawberries / apples / carrots
+= 🐶 | I like dogs. | I like *cats*. > dogs / rabbits / pandas ; I *am* dogs. > like / can / go
+= 🐱 | I like cats. | I like *rabbits*. > cats / dogs / lions
+= 🐼 | I like pandas. | I like *koalas*. > pandas / monkeys / tigers
+= ⚽ | I like soccer. | I like *tennis*. > soccer / baseball / swimming
+= 🏀 | I like basketball. | I like *baseball*. > basketball / volleyball / soccer
+= ⚾ | I like baseball. | I like *soccer*. > baseball / basketball / tennis
+= 🍕 | I like pizza. | I like *sushi*. > pizza / salad / ramen ; I *am* pizza. > like / can / go
+= 🍣 | I like sushi. | I like *spaghetti*. > sushi / soup / pizza
+= 🍔 | I like hamburgers. | I like *pizza*. > hamburgers / salad / sushi
+= 🔵 | I like blue. | I like *red*. > blue / yellow / green
+= 🟡 | I like yellow. | I like *green*. > yellow / purple / black
+= 🟣 | I like purple. | I like *yellow*. > purple / white / green
+h 🍓 | What's this? | これは なに？ | It's a strawberry. / It's a banana. / I like red. | What's this? には It's a ～.
+h 🐼 | What's this? | これは なに？ | It's a panda. / It's a koala. / It's a rabbit. | 🐼 = panda
+h  | Do you like dogs? | 先生は 犬が すき？ | Yes, I do. / Yes, I am. / Yes, it is. | Do you ～? には do で こたえるよ
+h  | What color do you like? | 先生は なにいろが すき？ | I like blue. / I like pizza. / Yes, I do. | 「いろ」を きいて いるよ
+h 🍎🍎🍎 | How many apples? | りんごは いくつ？ | Three apples. / Two apples. / Five apples. | 🍎🍎🍎 = three
+h  | How are you? | げんき？ | I'm happy. / I like soccer. / Yes, I do. | How are you? には I'm ～.
+h  | What sport do you like? | 先生は どんな スポーツが すき？ | I like tennis. / I like milk. / No, I don't. | 「スポーツ」を きいて いるよ
+h  | What's 「ねこ」 in English? | 「ねこ」は 英語で なに？ | Cat. / Cap. / Cow. | ねこ = cat、 cap は ぼうし、 cow は うし
+h  | What's 「みどり」 in English? | 「みどり」は 英語で なに？ | Green. / Gray. / Black. | みどり = green、 gray は はいいろ
+w I like {w}. | I don't like {w}. | すき | にがて | 🐱 cats, 🐶 dogs, 🐼 pandas, ⚽ soccer, ⚾ baseball, 🎾 tennis, 🍕 pizza, 🍣 sushi, 🥛 milk, 🍌 bananas, 🍓 strawberries, 🥕 carrots, 🔵 blue, 🟡 yellow
+b I like blue. | わたしは 青が すきです。
+b What do you like? | あなたは なにが すきですか。
+b I don't like milk. | わたしは 牛にゅうが すきでは ありません。 | am
+b Do you like cats? | あなたは ねこが すきですか。 | am
+b What color do you like? | あなたは なにいろが すきですか。 | sport
+b What sport do you like? | あなたは どんな スポーツが すきですか。 | color
+c I like English! What do you like, teacher?
+
+# 6 | ALPHABET | 大文字
+? What's this? 【 B 】 | この 文字は なに？ | It's B.
+x It's *D*. | B / P / R | ❓ | まるは いくつ あるかな？
+x It's *8*. | B / G / S | 8️⃣ | 数字じゃ なくて 文字だよ
+? What's this? 【 M 】 | この 文字は なに？ | It's M.
+x It's *W*. | M / N / V | 🔃 | さかさまだよ！
+x It's *N*. | M / H / W | ⛰️ | 山は いくつ あるかな？
+? What's this? 【 G 】 | この 文字は なに？ | It's G.
+x It's *C*. | G / O / Q | 🌙 | よこの ぼうが あるね
+x It's *six*. | G / J / S | 6️⃣ | 数字じゃ なくて 文字だよ
+? What comes after A, B, C? | A, B, C の つぎは？ | It's D.
+x It's *E*. | D / B / G | 🎵 | A, B, C, D！
+x It's *A*. | D / F / C | 🎵 | A, B, C, D！
+= TV | It's T and V. | It's T and *B*. > V / D / P
+= ABC | It's A, B, C. | It's A, *D*, C. > B / E / P
+= 🅿️ | It's P. | It's *B*. > P / R / D
+= CD | It's C and D. | It's *G* and D. > C / O / Q
+= Q | It's Q. | It's *O*. > Q / G / C
+= XYZ | It's X, Y, Z. | It's X, *V*, Z. > Y / W / U
+= Z | It's Z. | It's *N*. > Z / S / X
+= UFO | It's U, F, O. | It's U, *E*, O. > F / T / P
+= DVD | It's D, V, D. | It's *B*, V, D. > D / P / R
+h | How do you spell 'CAT'? | cat は どう つづる？ | C-A-T. / K-A-T. / C-U-T. | cat は C で はじまるよ
+h | How do you spell 'DOG'? | dog は どう つづる？ | D-O-G. / B-O-G. / D-A-G. | dog は D-O-G
+h | What comes after X? | X の つぎは？ | It's Y. / It's Z. / It's W. | X, Y, Z！
+h 【 L 】 | Is this I? | これは I？ | No. It's L. / Yes, it is. / No. It's J. | L は したに よこの ぼう
+h | How many letters are in 'PEN'? | PEN は なん文字？ | Three. / Two. / Four. | P-E-N で 3文字
+h | What's 「アルファベット」 in English? | 英語で なんて いう？ | Alphabet. / Elephant. / Apple bed. | つよく 読むのは はじめの A！
+w I have {w}. | I don't have {w}. | ある | ない | A an_A, B a_B, C a_C, D a_D, G a_G, M an_M, P a_P, R an_R, S an_S, W a_W
+b I have an A. | わたしは A を もって います。
+b What's this letter? | この 文字は なんですか。 | that
+b It's a big B. | それは 大きい B です。 | D
+b Do you have a G? | あなたは G を もって いますか。 | are
+c A, B, C! I can write my name: {N}!
+
+# 7 | This is for you. | プレゼント
+? What do you want? | なにが ほしい？ | A star, please. / A heart, please. / A circle, please.
+x A star, *sorry*. | please / hello / thank you | 🙏 | おねがいする ときは please
+x A *sleepy*, please. | triangle / happy / hungry | 😴 | かたちや ものを たのもう
+? A red star? | 赤い 星？ | Yes, please. / Yes. A red star, please.
+x Yes, *goodbye*. | please / sorry / hello | 👋 | 「おねがいします」は Yes, please.
+x Yes, *pizza*. | please / blue / star | 🍕 | 「おねがいします」は Yes, please.
+? This is for you. | これを どうぞ。 | Thank you.
+x Thank *me*. | you / star / I'm | 🎁 | 「ありがとう」は Thank you.
+x Thank *cat*. | you / please / I'm | 🐱 | 「ありがとう」は Thank you.
+? What shape do you want? | どんな かたちが ほしい？ | A square, please. / A diamond, please.
+x A *banana*, please. | rectangle / lemon / red | 🍌 | 「かたち」を きいて いるよ
+x A *blue*, please. | circle / pink / green | 🔵 | 「かたち」を きいて いるよ
+= ⭐ | A star, please. | A *heart*, please. > star / circle / square
+= ❤️ | A heart, please. | A *star*, please. > heart / square / diamond
+= 🔺 | A triangle, please. | A *circle*, please. > triangle / square / heart
+= 🟦 | A blue square, please. | A blue *star*, please. > square / circle / heart ; A *red* square, please. > blue / pink / green
+= 🟢 | A green circle, please. | A *yellow* circle, please. > green / black / blue
+= 🔷 | A blue diamond, please. | A blue *circle*, please. > diamond / heart / star
+= 🟥 | A red square, please. | A red *triangle*, please. > square / star / circle
+= 🎁 | This is for you. | This is for *me*. > you / star / I ; This *am* for you. > is / do / can
+h | This is for you. | 先生、これ どうぞ！ | Thank you! / I'm sorry. / Good night! | もらったら Thank you!
+h | A star, please. | 星を ください。 | Here you are. / I'm a star. / Yes, I do. | Here you are. =「はい、どうぞ」
+h | Thank you, teacher! | 先生、ありがとう！ | You're welcome. / Me, too. / Hello. | どういたしまして = You're welcome.
+h 🔺 | What's this shape? | この かたちは なに？ | It's a triangle. / It's a circle. / It's a square. | △ = triangle
+h 🟦 | What's this shape? | この かたちは なに？ | It's a square. / It's a star. / It's a heart. | □ = square
+h | What's 「どうぞ」 in English? | プレゼントを わたす ときは？ | This is for you. / This is my pen. / Give me! | プレゼントは This is for you.
+w I want a {w}. | I don't want a {w}. | ほしい | いらない | ⭐ star, ❤️ heart, 🔺 triangle, 🟦 square, 🔵 circle, 🔷 diamond, 🎈 balloon, 🎀 ribbon, 📕 book
+b This is for you. | これを あなたに あげます。
+b A red heart, please. | 赤い ハートを ください。 | sorry
+b What do you want? | あなたは なにが ほしいですか。 | are
+b I want a blue star. | わたしは 青い 星が ほしいです。 | am
+c This is for you! ⭐⭐⭐
+
+# 8 | What's this? | これ なに？
+? What's this? 🍎 | これは なに？ | It's an apple.
+x It's *a* apple. | an / am / and | 🍎 | apple の まえは an だよ
+x It's an *orange*. | apple / onion / egg | 🍊 | 絵を よく 見よう
+? What's this? 🐘 | これは なに？ | It's an elephant.
+x *I'm* an elephant. | It's / You're / Hello | 🐘 | 「わたしは ゾウです」に なっちゃう！
+x It's an *apple*. | elephant / egg / orange | 🍎 | 絵を よく 見よう
+? What's this? 🎩 | これは なに？ | It's a hat.
+x It's a *cat*. | hat / bat / dog | 🐱 | 1文字ちがい！ c じゃなくて h
+x *He's* a hat. | It's / I'm / Hello | 🎩 | ものは It's ～.
+? It's green. It jumps. What's this? | みどりで とびはねる ものは？ | It's a frog.
+x It's a *fish*. | frog / cow / bus | 🐟 | さかなは とびはねる かな？
+x It's a *tomato*. | frog / lemon / pig | 🍅 | みどりの どうぶつだよ
+= 🍎 | It's an apple. | It's *a* apple. > an / am / and
+= 🐱 | It's a cat. | It's a *dog*. > cat / cow / pig
+= 🎩 | It's a hat. | It's a *hot*. > hat / hit / cat
+= 🐘 | It's an elephant. | *I'm* an elephant. > It's / You're / Hello
+= 🍄 | It's a mushroom. | It's a *melon*. > mushroom / lemon / tomato
+= 🐼 | It's a panda. | It's a *lion*. > panda / dog / pig
+= ⚾ | It's a ball. | It's a *bell*. > ball / bat / box
+= 📦 | It's a box. | It's a *fox*. > box / book / dog
+= 🦊 | It's a fox. | It's a *box*. > fox / pig / cow
+h 🐸 | What's this? | これは なに？ | It's a frog. / It's a dog. / I'm a frog. | 🐸 = frog
+h 🥚 | What's this? | これは なに？ | It's an egg. / It's a egg. / It's a leg. | egg の まえは an
+h 🍆 | What's this? | これは なに？ | It's an eggplant. / It's an egg. / It's a plant. | 🍆 = eggplant
+h 🐟 | What's this? | これは なに？ | It's a fish. / It's a dish. / It's five. | 🐟 = fish、 dish は おさら
+h | Hint, please! | ヒントを ください！ | OK! It's red. / Thank you! / Yes, I am. | ヒントを 出して あげよう
+h | Is it a cat? 🐶 | これは ねこ？ | No. It's a dog. / Yes, it is. / No. It's a cat. | 🐶 = dog
+w I have {w}. | I don't have {w}. | ある | ない | 🍎 an_apple, 🎩 a_hat, 🥚 an_egg, 📦 a_box, ⚾ a_ball, 🍋 a_lemon, 🥁 a_drum, ☂️ an_umbrella, 🎸 a_guitar
+b What's this? | これは なんですか。
+b It's an elephant. | それは ゾウです。 | a
+b It's a big box. | それは 大きい はこです。 | fox
+b Hint, please. | ヒントを ください。
+c It's red. It's sweet. It's an apple for you!
+
+# 9 | Who are you? | きみは だれ？
+? Are you a rabbit? | きみは うさぎ？ | Yes, I am. / No, I'm not.
+x Yes, I *do*. | am / like / can | 🐰 | Are you ～? には am で こたえるよ
+x No, I *don't*. | am_not / can't / like | 🐰 | Are you ～? には No, I am not.
+? Who are you? | きみは だれ？ | I'm {n}. / I'm a monkey. / I'm a dog.
+x *You're* a monkey. | I'm / It's / Hello | 🐵 | 「あなたは サル」に なっちゃう！
+x I *like* a tiger. | am / do / can | 🐯 | 「わたしは トラです」は I am a tiger.
+? Are you a dog? | きみは 犬？ | Yes, I am. / No, I'm not.
+x Yes, I *dog*. | am / do / like | 🐶 | Are you ～? には am で こたえるよ
+x Yes, *you* am. | I / it / he | 👉 | じぶんの ことは I だよ
+? I see a long tail. Who are you? | しっぽが 見えるよ。 だれ？ | I'm a monkey. / I'm a mouse.
+x I'm a *pencil*. | snake / book / hat | ✏️ | しっぽの ある どうぶつだよ
+x *It's* a tiger. | I'm / You're / Yes | 🐯 | じぶんの ことは I'm ～.
+= 🐮 | I'm a cow. | I'm a *cat*. > cow / pig / dog ; *You're* a cow. > I'm / Hello / Yes
+= 🐷 | I'm a pig. | I'm a *big*. > pig / dog / red
+= 🐴 | I'm a horse. | I'm a *house*. > horse / mouse / cow
+= 🐭 | I'm a mouse. | I'm a *mouth*. > mouse / house / moon
+= 🐑 | I'm a sheep. | I'm a *ship*. > sheep / shop / pig
+= 🐍 | I'm a snake. | I'm a *snack*. > snake / snow / sheep
+= 🐯 | I am a tiger. | I *like* a tiger. > am / do / can
+= 🐔 | I'm a chicken. | I'm a *kitchen*. > chicken / kitten / sheep
+h | Are you a teacher? | あなたは 先生ですか？ | Yes, I am. / Yes, I do. / No, I'm a cat. | Are you ～? には Yes, I am.
+h | Are you a tiger? | 先生は トラ？ | No, I'm not. / No, I don't. / No, it isn't. | Are you ～? には No, I'm not.
+h | Who am I? I'm big. I'm gray. | わたしは だれ？ 大きくて はいいろ。 | You're an elephant! / I'm an elephant! / You're a mouse! | あなたは = You're
+h | Who am I? I'm yellow. I'm tall. | わたしは だれ？ きいろで せが 高い。 | You're a giraffe! / You're a lemon! / I'm a giraffe! | きりん = giraffe
+h 🐑 | What's this? | これは なに？ | It's a sheep. / It's a ship. / It's a shop. | ひつじ = sheep、 ship は ふね
+h | Are you ready? | じゅんびは いい？ | Yes, I am! / Yes, I do! / Yes, I like! | Are you ～? には am
+s I have {w}. | 👂=長い耳 long_ears ; 👂=小さい耳 small_ears ; 👂=大きい耳 big_ears
+s I'm {w}. | ⬜=白 white ; 🟫=茶色 brown ; ⬛=黒 black ; 🟨=黄色 yellow
+s I have {w}. | 👀=赤い目 red_eyes ; 👀=青い目 blue_eyes ; 👀=黒い目 black_eyes
+s I'm {w}. | 🐘=大きい big ; 🐜=小さい small
+b Are you a dog? | あなたは 犬ですか。
+b I'm a black cat. | わたしは 黒い ねこです。 | like
+b I have long ears. | わたしは 長い 耳を もって います。 | am
+b No, I'm not. | いいえ、ちがいます。 | don't
+c Who am I? I'm your student. Thank you!

@@ -1,0 +1,337 @@
+@ New Horizon 5 | 5 | 4 | #2f9e6e
+
+# 1 | Hello, friends! | 名前と すきなもの
+? What's your name? | 名前は なんですか？ | My name is {n}. / I'm {n}.
+x My name *am* {n}. | is / are / do | 📛 | My name の うしろは is
+x My *food* is {n}. | name / color / birthday | 🍴 | 「名前」を きいて いるよ
+? What food do you like? | どんな 食べものが すき？ | I like curry and rice. / I like spaghetti. / I like sushi.
+x I like *badminton*. | steak / tennis / math | 🏸 | 「食べもの」を きいて いるよ
+x I *do* sushi. | like / am / can | 🍣 | 「すき」は like だよ
+? What subject do you like? | どんな 教科が すき？ | I like math. / I like science. / I like P.E.
+x I like *omelet*. | music / pizza / soccer | 🍳 | 「教科」を きいて いるよ
+x I'm *like* English. | good_at / can / do | 📘 | 「とくい」は I'm good at ～.
+? Nice to meet you. | はじめまして。 | Nice to meet you, too.
+x Nice to meet you, *two*. | too / ten / tree | 2️⃣ | 「わたしも」は too
+x Nice to *meat* you, too. | meet / eat / mat | 🥩 | meat は 「肉」！
+= 📛 | My name is {n}. | My name *am* {n}. > is / are / do
+= 🔴 [+すき] | I like red. | I *am* red. > like / can / go
+= 🏓 [+すき] | I like table tennis. | I like *badminton*. > table_tennis / volleyball / soccer
+= 🥦 [-すきじゃない] | I don't like broccoli. | I *not* like broccoli. > don't / am / isn't
+= 🍝 | q: What food do you like? | I like spaghetti. | I like *steak*. > spaghetti / soup / salad
+= ➗ [+すき] | I like math. | I like *mass*. > math / mouth / mat
+= 🎨 [+すき] | I like arts and crafts. | I like *home_economics*. > arts_and_crafts / science / music
+= 🍦 [+すき] | I like ice cream. | I like *ice_scream*. > ice_cream / shaved_ice / pudding
+= 🐘 | q: Do you like elephants? | Yes, I do. | Yes, I *am*. > do / like / can
+= 🤝 | Nice to meet you. | Nice to *meat* you. > meet / eat / mat
+h | How do you spell 'cat'? | cat は どう つづる？ | C-A-T. / K-A-T. / C-U-T. | cat は C で はじまるよ
+h | What subject do you like? | 先生は どんな 教科が すき？ | I like English. / I like pizza. / I am English. | 「教科」を きいて いるよ
+h | Nice to meet you. | はじめまして。 | Nice to meet you, too. / Nice to meat you. / Good night. | too を つけて かえそう
+h | What's 「図工」 in English? | 「図工」は 英語で なに？ | Arts and crafts. / Home economics. / Social studies. | 図工 = arts and crafts
+h | How do you spell 'blue'? | blue は どう つづる？ | B-L-U-E. / B-R-U-E. / B-L-O-O. | blue は L だよ
+h | What's 「社会」 in English? | 「社会」は 英語で なに？ | Social studies. / Science. / Calligraphy. | 社会 = social studies、 science は 理科
+w I like {w}. | I don't like {w}. | すき | にがて | ➗ math, 🎵 music, 🧪 science, 🎨 arts_and_crafts, 🍝 spaghetti, 🥦 broccoli, 🏓 table_tennis, 🏐 volleyball, 🍦 ice_cream, 🟣 purple
+b My name is Mochi. | わたしの 名前は Mochi です。
+b How do you spell your name? | あなたの 名前は どう つづりますか。 | is
+b What subject do you like? | あなたは どんな 教科が すきですか。 | food
+b I don't like carrots. | わたしは にんじんが すきでは ありません。 | not
+c My name is {n}. {N}! Nice to meet you, teacher!
+
+# 2 | Happy birthday! | たん生日
+? When is your birthday? | たん生日は いつ？ | My birthday is July 7th. / My birthday is April 3rd. / It's in May.
+x My birthday is *pizza*. | June_1st / Monday / blue | 🍕 | 「いつ」か きいて いるよ
+x My *name* is August 5th. | birthday / food / color | 📛 | 「たん生日」を きいて いるよ
+? What do you want for your birthday? | たん生日に なにが ほしい？ | I want a new bike. / I want a book. / I want a soccer ball.
+x I *am* a new bike. | want / do / go | 🚲 | 「わたしは 自転車です」に なっちゃう！
+x I want *Tuesday*. | a_cap / July / cold | 📅 | 「ほしい もの」を きいて いるよ
+? Do you want a cake? | ケーキ ほしい？ | Yes, I do. / No, I don't.
+x Yes, I *want*. | do / am / cake | 🎂 | Do you ～? には do
+x Yes, I *am*. | do / want / can | 🎂 | 「わたしは ケーキです」みたい！
+? When is Children's Day? | こどもの日は いつ？ | It's May 5th.
+x It's *March* 5th. | May / Monday / Many | 🎏 | こいのぼりの 月だよ
+x It's May *five*. | 5th / fifty / five_o'clock | 🎏 | 日づけは 「～番目」の 言い方 (5th)
+? Happy birthday! This is for you. | おめでとう！ これ どうぞ。 | Thank you!
+x *Sorry*! | Thank_you / Goodbye / Please | 🎁 | もらったら お礼を 言おう
+x Thank *me*! | you / birthday / I | 👉 | 「ありがとう」は Thank you!
+= 🎍 1/1 | It's January 1st. | It's *June* 1st. > January / July / August
+= 🎂 4/10 | My birthday is April 10th. | My birthday is *August* 10th. > April / March / May
+= 🎂 7/7 | My birthday is July 7th. | My birthday is *June* 7th. > July / January / May
+= 🎂 9/2 | My birthday is September 2nd. | My birthday is *December* 2nd. > September / October / November
+= 🎃 10/31 | It's October 31st. | It's *August* 31st. > October / July / December
+= 🎄 12/25 | It's December 25th. | It's December *20th*. > 25th / 5th / 15th
+= 🚲 [+ほしい] | I want a new bike. | I *am* a new bike. > want / go / do
+= ⌚ [+ほしい] | I want a watch. | I want a *witch*. > watch / wash / water
+= 📕 [+ほしい] | I want a book. | I want a *cook*. > book / box / bike
+= 🎒 [+ほしい] | I want a new bag. | I want a new *bug*. > bag / big / bed
+h | When is your birthday, teacher? | 先生の たん生日は いつ？ | It's August 10th. / It's a cake. / Yes, it is. | 日づけで こたえよう
+h | What's 「2月」 in English? | 「2月」は 英語で なに？ | February. / January. / Friday. | 2月 = February
+h | What's 「8月」 in English? | 「8月」は 英語で なに？ | August. / October. / April. | 8月 = August
+h | It's my birthday today! | きょうは わたしの たん生日！ | Happy birthday! / Good night! / Merry Christmas! | おめでとう = Happy birthday!
+h | What do you want for your birthday? | 先生は なにが ほしい？ | I want a camera. / I am a camera. / It's in May. | ほしい ものは I want ～.
+h | When is Christmas? | クリスマスは いつ？ | It's December 25th. / It's December 24th. / It's October 25th. | 12月 = December
+s My birthday is in {w}. | 🎂=1月 January ; 🎂=3月 March ; 🎂=5月 May ; 🎂=8月 August ; 🎂=10月 October ; 🎂=12月 December
+s I want {w}. | 🚲=自転車 a_bike ; 🎮=ゲーム a_game ; 📕=本 a_book ; ⌚=時計 a_watch ; 🧢=ぼうし a_cap
+s I like {w}. | 🎂=ケーキ cake ; 🍦=アイス ice_cream ; 🍩=ドーナツ donuts ; 🍮=プリン pudding
+b When is your birthday? | あなたの たん生日は いつですか。
+b My birthday is May 5th. | わたしの たん生日は 5月5日です。 | in
+b What do you want for your birthday? | あなたは たん生日に なにが ほしいですか。
+b I want a new computer. | わたしは 新しい コンピューターが ほしいです。 | am
+c I want a teacher like you for my birthday!
+
+# 3 | Can you play dodgeball? | できること
+? Can you swim? | およげる？ | Yes, I can. / No, I can't.
+x Yes, I *do*. | can / am / like | 🏊 | Can you ～? には can で こたえるよ
+x No, I *don't*. | can't / am / not | 🐟 | Can you ～? には can't で こたえるよ
+? Can you play dodgeball? | ドッジボールは できる？ | Yes, I can. / No, I can't.
+x Yes, I *like*. | can / do / am | 🤾 | Can you ～? には can で こたえるよ
+x Yes, I *am*. | can / do / play | 🔴 | Can you ～? には can で こたえるよ
+? What can you do? | なにが できる？ | I can cook. / I can run fast. / I can play the piano. / I can do judo.
+x I can *swimming*. | swim / pool / fish | 🐠 | can の うしろは swim（ing は いらない）
+x I can *play* judo. | do / eat / go | 🥋 | judo は do judo と いうよ
+x I *am* dance. | can / is / are | 💃 | 「できる」は can だね
+? What sport can you play? | どんな スポーツが できる？ | I can play tennis. / I can play soccer. / I can play badminton.
+x I can play *pizza*. | basketball / ramen / blue | 🍕 | 「スポーツ」を きいて いるよ
+x I can *eat* volleyball. | play / drink / cook | 🏐 | バレーボールは たべられない！
+x I *am* play baseball. | can / is / are | ⚾ | 「できる」は can だね
+? Can you cook? | りょうりは できる？ | Yes, I can. / No, I can't.
+x Yes, I *cook*. | can / do / am | 🍳 | Can you ～? には can で こたえるよ
+x No, I *am*. | can't / don't / not | 🔥 | Can you ～? には can't で こたえるよ
+? Can you ride a unicycle? | 一りん車に のれる？ | Yes, I can. / No, I can't.
+x Yes, I *ride*. | can / do / am | 🤹 | Can you ～? には can で こたえるよ
+x No, I *don't*. | can't / am / like | 🤕 | Can you ～? には can't で こたえるよ
+= 🏊 [+できる] | I can swim. | I *can't* swim. > can / am / is ; I can *swimming*. > swim / swims / fish
+= 🎹 [-できない] | I can't play the piano. | I *can* play the piano. > can't / am / is
+= 🏀 [+できる] | I can play basketball. | I can play *baseball*. > basketball / volleyball / soccer
+= 🥋 [+できる] | I can do judo. | I can *play* judo. > do / eat / go
+= 🍳 [+できる] | I can cook. | I can *cooking*. > cook / cooks / cake
+= 🚲 [+できる] | I can ride a bike. | I can *read* a bike. > ride / write / drink
+= 🎸 [+できる] | I can play the guitar. | I can play the *recorder*. > guitar / violin / drum
+= 🎤 [-できない] | I can't sing. | I *can* sing. > can't / am / is
+= 🏃 [+できる] | I can run fast. | I can *swim* fast. > run / cook / sing
+= 💃 [+できる] | I can dance. | I *am* dance. > can / is / are
+= 🏐 [+できる] | I can play volleyball. | I can play *volleyboll*. > volleyball / valleyball / voleyball
+= ⚽ [+できる] | I can play soccer. | I can play *soccar*. > soccer / socker / sokcer
+= 🎾 [-できない] | I can't play tennis. | I can't play *tenis*. > tennis / teniss / tannis ; I *can* play tennis. > can't / am / is
+= 🏊 [+できる] | q: Can you swim? | Yes, I can. | Yes, I *do*. > can / am / like
+= 🍳 [-できない] | q: Can you cook? | No, I can't. | No, I *don't*. > can't / am / not
+h  | How do you spell 'soccer'? | soccer は どう つづる？ | S-O-C-C-E-R. / S-O-C-E-R. / S-A-C-C-E-R. | soccer は c が 2つ
+h  | How do you spell 'tennis'? | tennis は どう つづる？ | T-E-N-N-I-S. / T-E-N-I-S. / T-A-N-N-I-S. | tennis は n が 2つ
+h  | Can you play the piano? | 先生は ピアノが ひける？ | Yes, I can. / Yes, I do. / Yes, I am. | Can you ～? には can で こたえるよ
+h 🐧 | Can you fly? | 先生は 空を とべる？ | No, I can't. / No, I don't. / No, I'm not. | Can you ～? には can't で こたえるよ
+h 🏸 | What's this in English? | これは 英語で なに？ | It's badminton. / It's volleyball. / It's basketball. | 🏸 = badminton
+h  | What can you do? | 先生は なにが できる？ | I can cook. / I am cook. / Yes, I can. | 「なにが できる？」には I can ～.
+h  | Can you help me? | てつだって くれる？ | Sure! / Good night. / I'm hungry. | Sure! = もちろん！
+h  | What's 「およぐ」 in English? | 「およぐ」は 英語で なに？ | Swim. / Sing. / Skate. | およぐ = swim、 sing は うたう
+h  | What's 「走る」 in English? | 「走る」は 英語で なに？ | Run. / Read. / Ride. | 走る = run、 read は よむ、 ride は のる
+w I can {w}. | I can't {w}. | できる | できない | 🏊 swim, 🍳 cook, 🎹 play_the_piano, 🎸 play_the_guitar, 🎤 sing, 🚲 ride_a_bike, 🎾 play_tennis, ⚽ play_soccer, 💃 dance, 🏃 run_fast, 🥋 do_judo, 🏀 play_basketball
+b Can you swim? | あなたは およげますか。
+b I can run fast. | わたしは 速く 走れます。
+b What can you do? | あなたは なにが できますか。 | are
+b I can play the piano. | わたしは ピアノが ひけます。 | am
+b I can't ride a unicycle. | わたしは 一りん車に のれません。 | do
+b Can you play dodgeball? | あなたは ドッジボールが できますか。 | are
+c I can speak English! Thank you, teacher!
+
+# 4 | Who is this? | この人は だれ？
+? Who is this? 👧 (sister) | この人は だれ？ | This is my sister. / She's my sister.
+x This is my *brother*. | sister / father / teacher | 👦 | 女の子だよ
+x *He's* my sister. | She's / I'm / It's | 👧 | 女の人は She だよ
+? Who is this? 👴 (grandfather) | この人は だれ？ | This is my grandfather. / He's my grandfather.
+x *She's* my grandfather. | He's / It's / I'm | 👴 | 男の人は He だよ
+x This is my *grand_piano*. | grandfather / grandmother / sister | 🎹 | ピアノに なっちゃった！
+? Can he sing well? | 彼は 歌が じょうず？ | Yes, he can. / No, he can't.
+x Yes, he *is*. | can / does / sing | 🎤 | Can ～? には can
+x Yes, *I* can. | he / it / she | 👉 | he の ことを きいて いるよ
+? What can she do? | 彼女は なにが できる？ | She can play the violin. / She can cook well. / She can swim fast.
+x She *cans* cook well. | can / is / am | 🍳 | can に s は つかないよ
+x She can *swims* fast. | swim / swimming / pool | 🏊 | can の うしろは そのままの 形
+? Is she kind? | 彼女は やさしい？ | Yes, she is. / No, she isn't.
+x Yes, she *can*. | is / am / does | 😇 | Is ～? には is
+x Yes, *he* is. | she / it / I | 👩 | 女の人は she だよ
+= 👩 [母] | This is my mother. | This is my *father*. > mother / brother / uncle
+= 👨 [父] | This is my father. | This is my *mother*. > father / sister / aunt
+= 👦 [男の子] | He is my friend. | *She* is my friend. > He / I / It
+= 👧 [女の子] | She is my friend. | *He* is my friend. > She / You / It
+= 👨‍🍳 [男の人] | He can cook well. | He can *cooks* well. > cook / cooking / cake
+= 👩‍🎤 [女の人] | She can sing well. | She can sing *good*. > well / will / wall
+= 👵 [祖母] | This is my grandmother. | This is my *grandfather*. > grandmother / brother / uncle
+= 💪👦 [男の子] | He is strong. | He *can* strong. > is / am / are
+= 🏃‍♀️ [女の子] | She can run fast. | She *is* run fast. > can / am / are
+= 😆👨 [男の人] | He is funny. | He *are* funny. > is / am / can
+h 👩‍⚕️ | Who is this? | この 女の人は だれ？ | She's a nurse. / He's a nurse. / She's a noodle. | 女の人は She
+h | Can your father cook? | 先生の お父さんは りょうりが できる？ | Yes, he can. / Yes, she can. / Yes, I can. | お父さんは he
+h | Is your mother kind? | 先生の お母さんは やさしい？ | Yes, she is. / Yes, he is. / Yes, she can. | お母さんは she
+h | What's 「おじさん」 in English? | 「おじさん」は 英語で なに？ | Uncle. / Aunt. / Ant. | おじ = uncle、 おば = aunt、 ant は アリ
+h | What's 「やさしい」 in English? | 「やさしい」人は 英語で？ | Kind. / King. / Cold. | やさしい = kind
+h | Are you brave? | 先生は ゆうかん？ | Yes, I am. / Yes, he is. / Yes, I can. | Are you ～? には am
+s This is my {w}. | 👧=姉・妹 sister ; 👦=兄・弟 brother ; 👨=父 father ; 👩=母 mother ; 👴=祖父 grandfather ; 👵=祖母 grandmother
+s My friend can {w}. | 🏊=泳ぐ swim_fast ; 🍳=りょうり cook_well ; 🎤=歌 sing_well ; 🎹=ピアノ play_the_piano ; ⚽=サッカー play_soccer
+s My friend is {w}. | 😆=おもしろい funny ; 😇=やさしい kind ; 💪=強い strong ; 🦁=ゆうかん brave
+b Who is this? | この人は だれですか。
+b She is my sister. | 彼女は わたしの 姉です。 | He
+b He can play the guitar. | 彼は ギターを ひけます。 | is
+b My father can cook well. | わたしの 父は じょうずに りょうりが できます。 | good
+c This is my teacher. My teacher is kind!
+
+# 5 | Let's go to the zoo. | 道あんない
+? Where is the station? | 駅は どこですか？ | Go straight. / Turn right at the second corner. / It's by the park.
+x Go *spaghetti*. | straight / strong / station | 🍝 | まっすぐ = straight
+x *Eat* right at the second corner. | Turn / Drink / Want | 🍴 | まがる = turn
+? Where is the cat? 🐱📦 (はこの 中) | ねこは どこ？ | It's in the box.
+x It's *on* the box. | in / under / by | 📦 | 「中」は in だよ
+x It's in the *fox*. | box / book / bus | 🦊 | キツネの 中！？
+? Where is the ball? ⚽ (いすの 下) | ボールは どこ？ | It's under the chair.
+x It's *on* the chair. | under / in / by | ⚽ | 「下」は under だよ
+x It's under the *cherry*. | chair / church / child | 🍒 | いす = chair
+? Where is the zoo? 🏪➡️🦁 | 動物園は どこ？ | It's by the convenience store. / Go straight. You can see it on your right.
+x You can see it on your *light*. | right / night / write | 💡 | 右 = right、 light は 「あかり」
+x It's *buy* the park. | by / bye / boy | 🛒 | 「そば」は by、 buy は 「買う」
+? What's your favorite place in town? | 町の すきな 場所は？ | I like the aquarium. / My favorite place is the museum.
+x I like the *homework*. | bookstore / baseball / breakfast | 📚 | 「場所」を きいて いるよ
+x My favorite *space* is the park. | place / plays / face | 🚀 | 場所 = place、 space は 「うちゅう」
+= ⬆️ | Go straight. | Go *left*. > straight / right / back
+= ➡️ | Turn right. | Turn *left*. > right / up / light
+= ⬅️ | Turn left. | Turn *light*. > left / right / night
+= 🐱 [はこの 中] | The cat is in the box. | The cat is *on* the box. > in / under / by
+= 🐱 [はこの 上] | The cat is on the box. | The cat is *under* the box. > on / in / by
+= 🐱 [はこの 下] | The cat is under the box. | The cat is *in* the box. > under / on / by
+= 🐱 [はこの そば] | The cat is by the box. | The cat is *under* the box. > by / in / on
+= 🏥 | This is the hospital. | This is the *hotel*. > hospital / post_office / library
+= 📮 | This is the post office. | This is the *police_station*. > post_office / fire_station / park
+= 🚒 | This is the fire station. | This is the *fish* station. > fire / police / flower
+h | Where is the library? | 図書館は どこですか？ | Go straight. / I like books. / Yes, I can. | 場所を きかれたら 道を おしえよう
+h 🖊️ | Where is my pen? | わたしの ペンは どこ？ (つくえの 上) | It's on the desk. / It's in the desk. / It's under the desk. | 上 = on
+h | What's 「水族館」 in English? | 「水族館」は 英語で なに？ | Aquarium. / Alphabet. / Water house. | 水族館 = aquarium
+h | What's 「まっすぐ 行って」 in English? | 英語で なんて いう？ | Go straight. / Go home. / Turn left. | まっすぐ = straight
+h | Thank you! | (道を おしえたら) ありがとう！ | You're welcome! / Turn right! / I'm sorry! | どういたしまして = You're welcome.
+h 🏯 | What's this in English? | これは 英語で なに？ | It's a castle. / It's a candle. / It's a cat. | お城 = castle
+s My cat is {w}. | 📦=はこの中 in_the_box ; 📦=はこの上 on_the_box ; 📦=はこの下 under_the_box ; 📦=はこのそば by_the_box
+s My house is by the {w}. | 🏥=病院 hospital ; 🏞️=公園 park ; 🚉=駅 station ; 🏫=学校 school ; 📮=郵便局 post_office
+s My favorite place is the {w}. | 🦁=動物園 zoo ; 🐬=水族館 aquarium ; 🎡=遊園地 amusement_park ; 📚=図書館 library
+b Where is the station? | 駅は どこですか。
+b Turn right at the corner. | かどを 右に まがって ください。 | light
+b The cat is under the desk. | ねこは つくえの 下に います。 | on
+b Go straight for two blocks. | 2ブロック まっすぐ 行って ください。 | turn
+c Go straight and you can see… your best student!
+
+# 6 | At a restaurant. | レストラン
+? What would you like? | なにに なさいますか？ | I'd like a hamburger. / I'd like pizza. / I'd like curry and rice.
+x *I'm* a hamburger. | I'd_like / I / It's | 🍔 | 「わたしは ハンバーガーです」に なっちゃう！
+x I'd *look* pizza. | like / live / am | 👀 | ていねいな 注文は I'd like ～.
+? How much is it? | いくらですか？ | It's 500 yen. / It's 280 yen.
+x It's 500 *cats*. | yen / years / o'clock | 🐱 | ねこでは はらえません！
+x *I'm* 500 yen. | It's / I'd / You're | 💴 | もの の ねだんは It's ～.
+? Would you like some tea? | お茶は いかがですか？ | Yes, please. / No, thank you.
+x Yes, *sorry*. | please / you / like | 🍵 | 「おねがいします」は Yes, please.
+x No, *please*. | thank_you / like / want | 🍵 | ことわる ときは No, thank you.
+? What would you like for dessert? | デザートは なにに なさいますか？ | I'd like ice cream. / I'd like a parfait. / I'd like pudding.
+x I'd like *steak*. | cake / salad / soup | 🥩 | 「デザート」を きいて いるよ
+x I'd like *math*. | a_donut / science / rice | ➗ | 「デザート」を きいて いるよ
+? Here you are. | はい、どうぞ。 | Thank you. / It's delicious!
+x Thank *food*. | you / like / please | 🍽️ | 「ありがとう」は Thank you.
+x It's *dangerous*! | delicious / dentist / delivery | ⚠️ | おいしい = delicious
+= 🍔 | I'd like a hamburger. | *I'm* a hamburger. > I'd_like / It's / I
+= 🍜 | I'd like ramen. | I'd like *rain*. > ramen / rice / water
+= 🥗 | I'd like a salad. | I'd like a *sandal*. > salad / soup / sandwich
+= 🍛 | I'd like curry and rice. | I'd *look* curry and rice. > like / live / am
+= 💴 ¥100 | It's 100 yen. | It's *1,000* yen. > 100 / 10 / 110
+= 💴 ¥350 | It's 350 yen. | It's 350 *year*. > yen / yes / you
+= 💴 ¥620 | q: How much is it? | It's 620 yen. | *I'm* 620 yen. > It's / I'd / You're
+= 🍰 | I'd like cake for dessert. | I'd like cake for *desert*. > dessert / dinner / breakfast
+= 🍟 | I'd like french fries. | I'd like french *flies*. > fries / fish / fruits
+= 🥤 | I'd like orange juice. | I'd like orange *shoes*. > juice / rice / milk
+h | What would you like? | ご注文は？ | I'd like spaghetti. / I'm spaghetti. / Yes, I do. | 注文は I'd like ～.
+h | How much is the pizza? | ピザは いくら？ | It's 800 yen. / It's 800 pizza. / I'm 800 yen. | ねだんは It's ～ yen.
+h | What's 「おいしい」 in English? | 「おいしい」は 英語で なに？ | Delicious. / Dangerous. / Difficult. | おいしい = delicious
+h | Would you like some soup? | スープは いかがですか？ | Yes, please. / Yes, I am. / Yes, it is. | おねがいする ときは Yes, please.
+h | What's 「300」 in English? | 300は 英語で なに？ | Three hundred. / Thirty. / Three thousand. | 300 = three hundred
+h 🍮 | What's this in English? | これは 英語で なに？ | It's pudding. / It's purin. / It's a puddle. | プリン = pudding
+s I'd like {w}. | 🍔=ハンバーガー a_hamburger ; 🍜=ラーメン ramen ; 🍕=ピザ pizza ; 🍛=カレー curry_and_rice ; 🥩=ステーキ a_steak
+s I'd like {w}. | 🥤=ジュース juice ; 🥛=牛にゅう milk ; 🍵=お茶 green_tea ; ☕=コーヒー coffee
+s I'd like {w} for dessert. | 🍰=ケーキ cake ; 🍦=アイス ice_cream ; 🍮=プリン pudding ; 🍩=ドーナツ a_donut
+b What would you like? | なにに なさいますか。
+b I'd like a hamburger. | ハンバーガーを ください。 | I'm
+b How much is the salad? | サラダは いくらですか。 | many
+b It's three hundred yen. | 300円です。 | thirty
+c I'd like a great teacher. That's you!
+
+# 7 | Welcome to Japan! | 日本の みりょく
+? What can you see in Kyoto? | 京都で なにが 見られる？ | You can see old temples. / You can see beautiful shrines.
+x You can *eat* old temples. | see / drink / sing | 🏯 | お寺は たべられない！
+x You can see old *tomatoes*. | temples / teachers / tests | 🍅 | お寺 = temple
+? What can you eat in Nagasaki? | 長崎で なにが 食べられる？ | You can eat champon. / You can eat castella.
+x You can *see* champon. | eat / ride / play | 👀 | 見るだけ？ たべよう！
+x *I'm* champon. | You_can_eat / You_can_play / You_are | 🍜 | 「わたしは ちゃんぽんです」に なっちゃう！
+? Why do you like summer? | どうして 夏が すき？ | We have fireworks. / I like swimming. / You can enjoy festivals.
+x We have *Christmas* in summer. | fireworks / snowmen / New_Year's_Day | 🎄 | 夏に あるものは？
+x You can *drink* festivals. | enjoy / eat / wear | 🎆 | 「楽しむ」は enjoy だよ
+? What do we have in winter? | 冬には なにが ある？ | We have New Year's Day. / We have Christmas.
+x We have *Star_Festival*. | Christmas / Children's_Day / swimming | 🎋 | 七夕は 7月だよ
+x We *are* New Year's Day. | have / do / can | 🎍 | 「ある」は have
+? Is it beautiful? | それは うつくしい？ | Yes, it is.
+x Yes, it *can*. | is / am / do | 🌸 | Is it ～? には is
+x Yes, *I* is. | it / you / we | 👉 | it の ことを きいて いるよ
+= 🏔️ | You can see Mt. Fuji. | You can *eat* Mt. Fuji. > see / drink / play
+= 🍣 | You can eat sushi. | You can *drink* sushi. > eat / see / wear
+= ♨️ | You can enjoy hot springs. | You can enjoy *hot_dogs*. > hot_springs / hamburgers / tomatoes
+= 🎆 [夏] | We have fireworks in summer. | We have fireworks in *summit*. > summer / some / snow
+= 🌸 [春] | You can see cherry blossoms in spring. | You can see cherry blossoms in *string*. > spring / fall / winter
+= 🍁 [秋] | You can see red leaves in fall. | You can see red leaves in *fell*. > fall / full / spring
+= ⛄ [冬] | You can enjoy skiing in winter. | You can enjoy skiing in *summer*. > winter / water / spring
+= 🏯 | You can visit Himeji Castle. | You can visit Himeji *Candle*. > Castle / Cat / Capital
+= 👘 | You can wear a yukata. | You can *eat* a yukata. > wear / drink / play
+= 🗼 | You can see Tokyo Tower. | You can see Tokyo *Towel*. > Tower / Town / Two
+h | What can I eat in Japan? | 日本で なにが 食べられる？ | You can eat tempura. / You can see tempura. / You are tempura. | 食べる = eat
+h | What can I see in Nagasaki? | 長崎で なにが 見られる？ | You can see a beautiful night view. / You can eat a night view. / I'm Nagasaki. | 夜景 = night view
+h | What's 「花火」 in English? | 「花火」は 英語で なに？ | Fireworks. / Flower fire. / Homework. | 花火 = fireworks
+h | What's 「おまつり」 in English? | 「おまつり」は 英語で なに？ | Festival. / Vegetable. / Fish ball. | おまつり = festival
+h | What season do you like? | 先生は どの 季節が すき？ | I like fall. / I like full. / I like ball. | 秋 = fall
+h | What's 「温泉」 in English? | 「温泉」は 英語で なに？ | Hot spring. / Hot dog. / Hot water bottle. | 温泉 = hot spring
+s You can eat {w}. | 🍜=ちゃんぽん champon ; 🍣=すし sushi ; 🍤=天ぷら tempura ; 🍙=おにぎり rice_balls ; 🍡=だんご dango
+s You can see {w}. | 🗻=富士山 Mt._Fuji ; 🌸=さくら cherry_blossoms ; 🏯=お城 a_castle ; 🎆=花火 fireworks
+s I like {w}. | 🌸=春 spring ; 🌻=夏 summer ; 🍁=秋 fall ; ⛄=冬 winter
+b Welcome to Japan! | 日本へ ようこそ！
+b You can eat delicious sushi. | おいしい すしが 食べられます。 | drink
+b We have fireworks in summer. | 夏には 花火が あります。 | are
+b You can see a beautiful castle. | うつくしい お城が 見られます。 | eat
+c Welcome to our class! You can see my big smile!
+
+# 8 | Who is your hero? | あこがれの 人
+? Who is your hero? | あなたの ヒーローは だれ？ | My hero is my mother. / My hero is my brother.
+x My *zero* is my mother. | hero / hair / here | 0️⃣ | ヒーロー = hero
+x My hero *am* my brother. | is / are / can | 🦸 | My hero の うしろは is
+? Why is he your hero? | どうして 彼が ヒーローなの？ | He is good at soccer. / He is kind. / He can play the drums well.
+x He is good *in* soccer. | at / on / to | ⚽ | 「とくい」は good at
+x He *can* kind. | is / are / do | 😇 | せいかくは is で 言うよ
+? What is she good at? | 彼女は なにが とくい？ | She is good at cooking. / She is good at singing. / She is good at tennis.
+x *He* is good at cooking. | She / It / I | 👩 | 女の人は She
+x She is good at *sleepy*. | dancing / happy / kind | 😴 | 「できること」を 言おう
+? Is he a teacher? | 彼は 先生？ | Yes, he is. / No, he isn't.
+x Yes, he *does*. | is / am / can | 🧑‍🏫 | Is he ～? には is
+x No, he *don't*. | isn't / can't / am_not | 🙅 | Is he ～? には isn't
+? Are you good at English? | 英語は とくい？ | Yes, I am. / No, I'm not.
+x Yes, I *do*. | am / can / good | 📘 | Are you ～? には am
+x Yes, I'm *god*. | good / gold / dog | ✨ | 1文字 たりないよ！
+= 👨‍🚒 [男の人] | He is a fire fighter. | *She* is a fire fighter. > He / It / I
+= 👩‍⚕️ [女の人] | She is a doctor. | She *are* a doctor. > is / am / can
+= 👨‍🍳 [男の人] | He is good at cooking. | He is good *in* cooking. > at / to / on
+= 👩‍🎤 [女の人] | She is a singer. | She is a *finger*. > singer / sister / summer
+= ⚾👦 | My hero is a baseball player. | My *hair* is a baseball player. > hero / here / zero
+= 🎨👧 [女の子] | She is good at drawing. | She is good at *drinking*. > drawing / driving / dancing
+= 👨‍🚀 [男の人] | He is an astronaut. | He is *a* astronaut. > an / am / and
+= 🏊‍♀️ [女の人] | She can swim fast. | She can *swimming* fast. > swim / swims / swam
+= 👨‍🌾 [男の人] | He is a farmer. | He is a *father*. > farmer / finger / fire
+= 😎👩 [女の人] | She is cool. | She is *school*. > cool / cold / call
+h | Who is your hero? | 先生の ヒーローは だれ？ | My hero is my father. / My hero is pizza. / Yes, he is. | 「だれ」か きいて いるよ
+h | What are you good at? | 先生は なにが とくい？ | I'm good at cooking. / I'm good in cooking. / I'm cooking. | とくい = good at
+h | What's 「宇宙飛行士」 in English? | 英語で なんて いう？ | Astronaut. / Space man fly. / Artist. | 宇宙飛行士 = astronaut
+h | What's 「かっこいい」 in English? | 英語で なんて いう？ | Cool. / Cold. / School. | かっこいい = cool
+h | Is she your sister? | あの 女の人は 先生の 妹？ | No, she isn't. / No, he isn't. / No, she can't. | 女の人は she
+h 👨‍⚕️ | What is his job? | 彼の しごとは？ | He's a doctor. / He's a dog. / She's a doctor. | 男の人は He
+s My hero is {w}. | 👩=母 my_mother ; 👨=父 my_father ; 👦=兄 my_brother ; 👵=祖母 my_grandmother
+s I'm good at {w}. | ⚽=サッカー soccer ; 🍳=りょうり cooking ; 🎤=歌 singing ; 🎨=絵 drawing ; 💃=ダンス dancing
+s My hero is {w}. | 😇=やさしい kind ; 💪=強い strong ; 😆=おもしろい funny ; 😎=かっこいい cool
+b Who is your hero? | あなたの ヒーローは だれですか。
+b She is good at tennis. | 彼女は テニスが とくいです。 | in
+b My hero is my grandfather. | わたしの ヒーローは 祖父です。 | am
+b He is kind and strong. | 彼は やさしくて 強いです。 | can
+c Who is my hero? My hero is you, teacher!

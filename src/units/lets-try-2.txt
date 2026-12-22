@@ -1,0 +1,316 @@
+@ Let's Try! 2 | 4 | 3 | #e2473c
+
+# 1 | Hello, world! | 世界の あいさつ
+? Good afternoon! | こんにちは！ (ひる) | Good afternoon! / Hello!
+x Good *night*! | afternoon / bye / world | 🌙 | ひるの あいさつだよ
+x Good *noodle*! | afternoon / bye / food | 🍜 | 「こんにちは」は Good afternoon!
+? Where are you from? | どこの 出身？ | I'm from Japan. / I'm from Nagasaki.
+x I'm *for* Japan. | from / four / to | 🗾 | 「～から」は from だよ
+x I'm from *pizza*. | Italy / sushi / happy | 🍕 | 「国」を きいて いるよ
+? Nice to meet you. | はじめまして。 | Nice to meet you, too.
+x Nice to *eat* you, too. | meet / like / play | 😱 | たべちゃ だめ！
+x Nice to meet you, *two*. | too / ten / go | 2️⃣ | 「わたしも」は too
+? What do you like? | なにが すき？ | I like music. / I like sushi. / I like soccer.
+x I *from* music. | like / am / to | 🎵 | 「すき」は like だよ
+x I *am* sushi. | like / can / from | 🍣 | 「わたしは すしです」に なっちゃう！
+= ☀️ [朝] | Good morning! | Good *afternoon*! > morning / night / bye
+= 🕐 [ひる] | Good afternoon! | Good *night*! > afternoon / morning / bye
+= 🌙 [ねる とき] | Good night! | Good *morning*! > night / afternoon / day
+= 🇯🇵 [日本 出身] | I'm from Japan. | I'm *for* Japan. > from / to / like
+= 🇺🇸 [アメリカ 出身] | I'm from America. | I'm from *Japan*. > America / China / India
+= 🇦🇺 [オーストラリア 出身] | I'm from Australia. | I'm from *America*. > Australia / Italy / Japan
+= 🇧🇷 [ブラジル 出身] | I am from Brazil. | I *like* from Brazil. > am / do / can
+= 🎵 [+すき] | I like music. | I *am* music. > like / from / can
+h | Good afternoon! | 先生、こんにちは！ | Good afternoon! / Good night! / Goodbye! | ひるの あいさつは Good afternoon!
+h | Where are you from? | 先生は どこから 来たの？ | I'm from the U.K. / I'm for the U.K. / I like the U.K. | 出身は I'm from ～.
+h | Nice to meet you. | はじめまして。 | Nice to meet you, too. / Nice to eat you. / See you. | too を つけて かえそう
+h | What's 「世界」 in English? | 「世界」は 英語で なに？ | World. / Word. / Work. | 世界 = world、 word は ことば
+h 🇮🇳 | What country is this? | これは どこの 国？ | It's India. / It's Italy. / It's Indian. | インド = India
+h | Do you like Japan? | 先生は 日本が すき？ | Yes, I do! / Yes, I am! / Yes, it is! | Do you ～? には do
+s I'm from {w}. | 🇯🇵=日本 Japan ; 🇺🇸=アメリカ America ; 🇦🇺=オーストラリア Australia ; 🇧🇷=ブラジル Brazil ; 🇮🇳=インド India
+s I like {w}. | 🎵=音楽 music ; ⚽=サッカー soccer ; 📕=本 books ; 🎨=絵 art
+s I like {w}. | 🍣=すし sushi ; 🍕=ピザ pizza ; 🍛=カレー curry ; 🍝=パスタ pasta
+b I'm from Japan. | わたしは 日本の 出身です。
+b Where are you from? | あなたは どこの 出身ですか。 | do
+b Nice to meet you, too. | こちらこそ はじめまして。 | two
+b I like music and soccer. | わたしは 音楽と サッカーが すきです。 | am
+c Hello, world! Hello, teacher!
+
+# 2 | Let's play cards. | 天気と あそび
+? How's the weather? ☀️ | 天気は どう？ | It's sunny.
+x It's *rainy*. | sunny / snowy / cloudy | ☔ | 絵を よく 見よう
+x *I'm* sunny. | It's / You're / Let's | 🌞 | 天気は It's ～.
+? How's the weather? ☔ | 天気は どう？ | It's rainy.
+x It's *happy*. | rainy / sunny / angry | 😊 | 「天気」を きいて いるよ
+x It's *Monday*. | rainy / sunny / Sunday | 📅 | 「天気」を きいて いるよ
+? Let's play cards. | トランプを しよう。 | Yes, let's. / Sorry.
+x Yes, *I'm*. | let's / it's / do | 🃏 | Let's ～! には Yes, let's.
+x Yes, *cards*. | let's / play / is | 🃏 | Let's ～! には Yes, let's.
+? What do you want to do? | なにが したい？ | Let's play tag. / Let's play soccer. / Let's play cards.
+x Let's *eat* soccer. | play / drink / sit | ⚽ | サッカーは たべられない！
+x *It's* play tag. | Let's / I'm / That's | 🏃 | 「～しよう」は Let's
+= ☀️ | It's sunny. | It's *cloudy*. > sunny / rainy / snowy ; *I'm* sunny. > It's / Let's / You're
+= ☁️ | It's cloudy. | It's *sunny*. > cloudy / snowy / hot
+= ☔ | It's rainy. | It's *snowy*. > rainy / sunny / cloudy
+= ⛄ | It's snowy. | It's *hot*. > snowy / rainy / sunny
+= 🥵 | It's hot. | It's *cold*. > hot / snowy / happy
+= 🥶 | It's cold. | It's *hot*. > cold / sunny / hungry
+= 🃏 | Let's play cards. | *It's* play cards. > Let's / I'm / That's
+= ⚽ | Let's play soccer. | Let's *eat* soccer. > play / drink / sit
+h ☀️ | How's the weather? | 天気は どう？ | It's sunny. / I'm sunny. / It's Sunday. | はれ = sunny、 Sunday は 日曜日
+h | Let's play tag! | おにごっこ しよう！ | Yes, let's! / Yes, it is. / I'm tag. | Let's ～! には Yes, let's!
+h ⛄ | How's the weather? | 天気は どう？ | It's snowy. / It's sunny. / It's sleepy. | ゆき = snowy
+h | It's cold… | さむいよ… | Put on your jacket. / Drink cold water. / Take off your shoes. | うわぎを きよう！
+h | What's 「立って」 in English? | 「立って」は 英語で なに？ | Stand up. / Sit down. / Stop. | 立つ = stand up、 すわる = sit down
+h | What's 「すわって」 in English? | 「すわって」は 英語で なに？ | Sit down. / Stand up. / Jump. | すわる = sit down
+w I like {w} days. | I don't like {w} days. | すき | にがて | ☀️ sunny, ☔ rainy, ☁️ cloudy, ⛄ snowy, 🥵 hot, 🥶 cold, 🌬️ windy, 🌸 warm
+b Let's play cards. | トランプを しましょう。
+b How's the weather today? | きょうの 天気は どうですか。 | what
+b It's hot and sunny. | あつくて はれて います。 | I'm
+b Let's play soccer outside. | 外で サッカーを しましょう。 | it's
+c It's sunny! Let's play, teacher!
+
+# 3 | I like Mondays. | 曜日
+? What day is it? 【月】 | なん曜日？ | It's Monday.
+x It's *sunny*. | Monday / money / moon | 🌞 | 「曜日」を きいて いるよ
+x It's *Sunday*. | Monday / Tuesday / Friday | 📅 | 月曜日 = Monday
+? What day is it? 【水】 | なん曜日？ | It's Wednesday.
+x It's *water*. | Wednesday / Thursday / Sunday | 💧 | 水曜日 = Wednesday
+x It's *Tuesday*. | Wednesday / Monday / Friday | 📅 | 火曜日に なって いるよ
+? Do you like Mondays? | 月曜日は すき？ | Yes, I do. / No, I don't.
+x Yes, I *am*. | do / like / Monday | 📅 | Do you ～? には do
+x No, I *like*. | don't / am / not | 📅 | No, I don't. と こたえるよ
+? What day do you like? | なん曜日が すき？ | I like Saturdays. / I like Fridays. / I like Sundays.
+x I like *soccer*. | Thursdays / tennis / music | ⚽ | 「曜日」を きいて いるよ
+x I like *pizza*. | Tuesdays / sushi / red | 🍕 | 「曜日」を きいて いるよ
+= 【月】 | It's Monday. | It's *Sunday*. > Monday / Friday / Tuesday
+= 【火】 | It's Tuesday. | It's *Thursday*. > Tuesday / Monday / Sunday
+= 【水】 | It's Wednesday. | It's *Tuesday*. > Wednesday / Friday / Saturday
+= 【木】 | It's Thursday. | It's *Tuesday*. > Thursday / Sunday / Monday
+= 【金】 | It's Friday. | It's *fry_day*. > Friday / Sunday / Monday
+= 【土】 | It's Saturday. | It's *Sunday*. > Saturday / Thursday / Monday
+= 【日】 | It's Sunday. | It's *sunny*. > Sunday / Friday / Saturday
+= 【金】 [+すき] | I like Fridays. | I *am* Fridays. > like / do / can
+h 【木】 | What day is it? | なん曜日？ | It's Thursday. / It's Tuesday. / It's thirsty. | 木曜日 = Thursday
+h | What day comes after Monday? | 月曜日の つぎは？ | It's Tuesday. / It's Sunday. / It's Thursday. | Monday → Tuesday
+h | Do you like Mondays? | 先生は 月曜日が すき？ | Yes, I do. / Yes, I am. / It's Monday. | Do you ～? には do
+h | What's 「土曜日」 in English? | 「土曜日」は 英語で なに？ | Saturday. / Sunday. / Someday. | 土曜日 = Saturday
+h | How many days are in a week? | 1週間は なん日？ | Seven days. / Five days. / Seven day. | 7日 = seven days
+h | What day do you like? | 先生は なん曜日が すき？ | I like Fridays. / I like rice. / It's Friday. | すきな ものは I like ～.
+s I like {w}. | 📅=月曜 Mondays ; 📅=水曜 Wednesdays ; 📅=金曜 Fridays ; 📅=日曜 Sundays
+s I play {w}. | ⚽=火曜 soccer_on_Tuesdays ; ⚽=木曜 soccer_on_Thursdays ; ⚽=土曜 soccer_on_Saturdays
+s I don't like {w}. | 😣=月曜 Mondays ; 😣=火曜 Tuesdays ; 😣=木曜 Thursdays
+b I like Fridays. | わたしは 金曜日が すきです。
+b What day is it today? | きょうは なん曜日ですか。 | time
+b Do you like Mondays? | あなたは 月曜日が すきですか。 | are
+b I play soccer on Sundays. | わたしは 日曜日に サッカーを します。 | am
+c I like Mondays. I see you on Mondays!
+
+# 4 | What time is it? | なん時？
+? What time is it? 🕖 | なん時？ | It's 7:00.
+x *I'm* 7:00. | It's / You're / Let's | ⏰ | 時こくは It's ～.
+x It's *seven_cats*. | 7:00 / Sunday / red | 🐱 | 「なん時」か きいて いるよ
+? What time is it? 🕛 | なん時？ | It's 12:00.
+x It's *Monday*. | 12:00 / sunny / lunch | 📅 | 「なん時」か きいて いるよ
+x It's *2:00*. | 12:00 / 6:00 / 10:00 | 🕑 | とけいを よく 見よう
+? It's 10 p.m. Is it lunch time? | 夜の 10時。 おひるの 時間？ | No. It's bed time.
+x No. It's *breakfast* time. | bed / lunch / school | 🍳 | 夜だから ねる 時間！
+x No. It's *school* time. | bed / lunch / snack | 🏫 | 夜だから ねる 時間！
+? It's 12:30. Is it bed time? | ひるの 12:30。 ねる 時間？ | No. It's lunch time.
+x No. It's *dinner* time. | lunch / dream / night | 🛏️ | おひるだよ！
+x No. It's *wake-up* time. | lunch / bed / night | ⏰ | おひるだよ！
+= 🕗 | It's 8:00. | It's *7:00*. > 8:00 / 4:00 / 12:00 ; *I'm* 8:00. > It's / Let's / You're
+= 🕒 | It's 3:00. | It's *9:00*. > 3:00 / 12:00 / 8:00
+= 🕡 | It's 6:30. | It's *5:30*. > 6:30 / 12:30 / 3:00
+= 🍳🌅 | It's breakfast time. | It's *dinner* time. > breakfast / lunch / bed
+= 🍱🕛 | It's lunch time. | It's *bed* time. > lunch / dinner / bath
+= 🛏️🌙 | It's bed time. | It's *lunch* time. > bed / snack / study
+= 🛁 | It's bath time. | It's *bus* time. > bath / bed / bat
+= 📚✏️ | It's homework time. | It's *snack* time. > homework / bath / bed
+= 🍪🕒 | It's snack time. | It's *snake* time. > snack / snow / bath
+h 🕘 | What time is it? | なん時ですか？ | It's 9:00. / I'm nine. / It's 6:00. | 時こくは It's ～.
+h 🕛 | Is it lunch time? | おひるの 時間？ | Yes, it is! / Yes, I am! / Yes, I do! | Is it ～? には it is
+h | What's 「しゅくだいの 時間」 in English? | 英語で なんて いう？ | Homework time. / House time. / Home time. | しゅくだい = homework
+h | When is 'a.m.'? | a.m. は いつの こと？ | In the morning. / In the evening. / On Monday. | a.m. = 午前、 p.m. = 午後
+h | What's 「おやつの 時間」 in English? | 英語で なんて いう？ | Snack time. / Snake time. / Snow time. | おやつ = snack、 snake は へび
+h 🕓 | What time is it? | なん時ですか？ | It's 4:00. / It's 8:00. / It's Monday. | 🕓 = 4:00
+s I wake up at {w}. | ⏰=6:00 6:00 ; ⏰=6:30 6:30 ; ⏰=7:00 7:00
+s I have dinner at {w}. | 🍛=6:00 6:00 ; 🍛=7:00 7:00 ; 🍛=7:30 7:30
+s I go to bed at {w}. | 🛏️=9:00 9:00 ; 🛏️=9:30 9:30 ; 🛏️=10:00 10:00
+b What time is it? | なん時ですか。
+b It's time for lunch. | おひるごはんの 時間です。 | bed
+b I go to bed at 9:00. | わたしは 9時に ねます。 | it's
+b It's my homework time. | わたしの しゅくだいの 時間です。 | I'm
+c It's English time! I like English time!
+
+# 5 | Do you have a pen? | もちもの
+? Do you have a pen? | ペンは もって いる？ | Yes, I do. / No, I don't.
+x Yes, I *have*. | do / am / pen | 🖊️ | Do you ～? には do
+x Yes, I *am*. | do / have / can | 🖊️ | 「わたしは ペンです」みたい！
+? Do you have a ruler? | じょうぎは もって いる？ | Yes, I do. / No, I don't.
+x No, I *am*. | don't / do / have | 📏 | No, I don't. と こたえるよ
+x No, *you* don't. | I / it / he | 👉 | じぶんの ことは I だよ
+? What do you have? | なにを もって いる？ | I have a pencil. / I have an eraser. / I have two pens.
+x I *am* a pencil. | have / do / go | ✏️ | 「わたしは えんぴつです」に なっちゃう！
+x I have *a* eraser. | an / am / and | 🧽 | eraser の まえは an
+? What's in your pencil case? | ふでばこの なかみは？ | I have a red pen. / I have three pencils. / I have a ruler.
+x I have three *pencil*. | pencils / eraser / ruler | ✏️ | 2つ いじょうは s が つくよ
+x I have a *lion*. | stapler / tiger / bus | 🦁 | ふでばこに 入らない！
+= ✏️ [+ある] | I have a pencil. | I *am* a pencil. > have / do / can
+= 📏 [+ある] | I have a ruler. | I have a *pen*. > ruler / marker / glue
+= 📏 [-ない] | I don't have a ruler. | I *do* have a ruler. > don't / am / can
+= ✂️ [+ある] | I have scissors. | I have *sisters*. > scissors / rulers / pens
+= 📕×2 [+ある] | I have two notebooks. | I have two *notebook*. > notebooks / pen / eraser
+= 🖊️×4 [+ある] | I have four pens. | I have *two* pens. > four / ten / one
+= 🖍️ [-ない] | I don't have a crayon. | I *am* have a crayon. > don't / is / can
+= 📎 [+ある] | I have a stapler. | I have a *star*. > stapler / ruler / marker
+h | Do you have a pen? | 先生、ペン もって いる？ | Yes, I do. Here you are. / Yes, I am a pen. / Yes, I can. | Do you ～? には do
+h | I don't have an eraser… | けしゴムが ない… | Here you are. / Good night. / Me, too! | はい、どうぞ = Here you are.
+h 📏 | What's this in English? | これは 英語で なに？ | It's a ruler. / It's a rule. / It's a river. | じょうぎ = ruler
+h | What's 「けしゴム」 in English? | 「けしゴム」は 英語で なに？ | Eraser. / Gum. / Kesh gum. | けしゴム = eraser
+h | How many pens do you have? | 先生は ペンを なん本 もって いる？ | I have ten pens. / I have ten pen. / I am ten. | 2つ いじょうは s
+h | What's 「ふでばこ」 in English? | 「ふでばこ」は 英語で なに？ | Pencil case. / Pencil house. / Pen face. | ふでばこ = pencil case
+w I have {w}. | I don't have {w}. | ある | ない | ✏️ a_pencil, 🖊️ a_pen, 📏 a_ruler, ✂️ scissors, 📕 a_notebook, 🖍️ a_crayon, 📎 a_stapler, 🧴 glue, 🖌️ a_brush
+b I have a pen. | わたしは ペンを もって います。
+b Do you have a ruler? | あなたは じょうぎを もって いますか。 | are
+b I don't have an eraser. | わたしは けしゴムを もって いません。 | a
+b I have two red pens. | わたしは 赤い ペンを 2本 もって います。 | pen
+c I have a pen. I have a great teacher!
+
+# 6 | Alphabet | 小文字
+? What's this? 【 b 】 | この 小文字は なに？ | It's b.
+x It's *d*. | b / p / h | 🔁 | まるは 右？ 左？
+x It's *6*. | b / g / o | 6️⃣ | 数字じゃ なくて 文字だよ
+? What's this? 【 p 】 | この 小文字は なに？ | It's p.
+x It's *q*. | p / b / g | 🔁 | まるは 右？ 左？
+x It's *b*. | p / d / o | 🔃 | ぼうは 上？ 下？
+? What's this? 【 g 】 | この 小文字は なに？ | It's g.
+x It's *9*. | g / o / d | 9️⃣ | 数字じゃ なくて 文字だよ
+x It's *y*. | g / j / d | 🐾 | 上は まるに なって いるよ
+? Small letter, please. 【 R 】 | R の 小文字は？ | It's r.
+x It's *n*. | r / h / m | 🌉 | みじかい ほうだよ
+x It's *l*. | r / i / t | 📏 | R の 小文字は r
+= 【 d 】 | It's d. | It's *b*. > d / p / g
+= 【 q 】 | It's q. | It's *p*. > q / o / d
+= 【 n 】 | It's n. | It's *h*. > n / m / r
+= 【 a 】 | It's a. | It's *o*. > a / e / c
+= 【 i 】 | It's i. | It's *l*. > i / t / f
+= 【 u 】 | It's u. | It's *n*. > u / v / m
+= 🐱 | It's c, a, t. | It's c, *o*, t. > a / e / u
+= 🐶 | It's d, o, g. | It's *b*, o, g. > d / p / h
+= 🐷 | It's p, i, g. | It's *q*, i, g. > p / d / b
+h | How do you spell 'bus'? | bus は どう つづる？ | b-u-s. / d-u-s. / b-a-s. | bus は b-u-s
+h | How do you spell 'pen'? | pen は どう つづる？ | p-e-n. / q-e-n. / p-a-n. | pan は フライパン
+h | Is this b or d? 【 d 】 | これは b？ d？ | It's d. / It's b. / It's p. | d は まるが 左
+h | What's small 'E'? | E の 小文字は？ | It's e. / It's a. / It's c. | E → e
+h | Is this l or i? 【 i 】 | これは l？ i？ | It's i. / It's l. / It's t. | i には 点が あるよ
+h | How do you spell 'red'? | red は どう つづる？ | r-e-d. / l-e-d. / r-e-b. | 赤 = red
+w I have {w}. | I don't have {w}. | ある | ない | b a_b, d a_d, p a_p, q a_q, g a_g, a an_a, n an_n, u a_u, m an_m
+b Do you have a d? | あなたは d を もって いますか。
+b What's this letter? | この 文字は なんですか。 | that
+b Do you have a small q? | 小文字の q は ありますか。 | are
+b It's a small b. | それは 小文字の b です。 | d
+c a, b, c… I love letters!
+
+# 7 | What do you want? | なにが ほしい？
+? What do you want? | なにが ほしい？ | I want a tomato. / I want corn. / I want cheese.
+x I *am* a tomato. | want / do / go | 🍅 | 「わたしは トマトです」に なっちゃう！
+x I want *Monday*. | potatoes / Sunday / sleepy | 📅 | お店で かえる ものを！
+? How many? | いくつ？ | Two, please. / Three, please.
+x *Blue*, please. | Four / Hot / Big | 🔵 | 「かず」を きいて いるよ
+x Two, *sorry*. | please / hello / want | 🙏 | おねがいは please
+? Do you want ham? | ハムは ほしい？ | Yes, please. / No, thank you.
+x Yes, *ham*. | please / want / am | 🍖 | Yes, please. と こたえよう
+x No, *please*. | thank you / sorry_you / want | 🙅 | ことわる ときは No, thank you.
+? What fruit do you want? | どんな くだものが ほしい？ | I want melons. / I want a peach. / I want grapes.
+x I want *onions*. | cherries / carrots / corn | 🧅 | 「くだもの」を きいて いるよ
+x I want *Sunday*. | bananas / Monday / rain | 📅 | 「くだもの」を きいて いるよ
+= 🍅 | I want a tomato. | I want a *potato*. > tomato / carrot / corn ; I *am* a tomato. > want / go / do
+= 🌽 | I want corn. | I want *rice*. > corn / milk / ham
+= 🧀 | I want cheese. | I want *chairs*. > cheese / cherries / ham
+= 🍇 | I want grapes. | I want *lemons*. > grapes / melons / onions
+= 🥔×3 | Three potatoes, please. | Three *potato*, please. > potatoes / tomato / carrot
+= 🍄×2 | Two mushrooms, please. | *Ten* mushrooms, please. > Two / Five / One
+= 🥕×1 | A carrot, please. | A *cabbage*, please. > carrot / potato / melon
+= 🍍 | I want a pineapple. | I want a *pen_apple*. > pineapple / lemon / peach
+h | What do you want? | いらっしゃいませ！ なにが ほしい？ | A pizza, please. / I'm a pizza. / Yes, I do. | おねがいは ～, please.
+h | How many? | いくつ ですか？ | Two, please. / Too, please. / Blue, please. | かずを こたえよう
+h | Here you are. | はい、どうぞ。 | Thank you. / Goodbye. / You're welcome. | もらったら Thank you.
+h | Do you want natto? | なっとう ほしい？ | No, thank you. / No, please. / No, I'm not. | ことわる ときは No, thank you.
+h | What's 「キャベツ」 in English? | 「キャベツ」は 英語で なに？ | Cabbage. / Carrot. / Garbage. | キャベツ = cabbage、 garbage は ごみ！
+h 🥒 | What's this in English? | これは 英語で なに？ | It's a cucumber. / It's a computer. / It's a corn. | きゅうり = cucumber
+w I want {w}. | I don't want {w}. | ほしい | いらない | 🍅 tomatoes, 🌽 corn, 🧀 cheese, 🍄 mushrooms, 🧅 onions, 🥔 potatoes, 🍓 strawberries, 🍍 pineapple, 🥓 bacon
+b I want a tomato. | わたしは トマトが ほしいです。
+b What do you want? | あなたは なにが ほしいですか。 | are
+b Two potatoes, please. | じゃがいもを 2つ ください。 | potato
+b I don't want onions. | わたしは たまねぎは いりません。 | am
+c I made a pizza for you! 🍕
+
+# 8 | This is my favorite place. | 学校の 中
+? What's your favorite place? | すきな 場所は？ | My favorite place is the library. / I like the gym.
+x My favorite place is the *banana*. | music_room / lemon / Monday | 🍌 | 「場所」を きいて いるよ
+x My favorite *food* is the gym. | place / color / pizza | 🍴 | たいいくかんは たべられない！
+? Where is the gym? | たいいくかんは どこ？ | Go straight. / Turn right. / Turn left.
+x Go *sleepy*. | straight / happy / sorry | 😴 | まっすぐ = straight
+x *Eat* right. | Turn / Drink / Like | 🍴 | まがる = turn
+? This is the music room. | ここは 音楽室だよ。 | I like music. / Great!
+x I *am* music. | like / go / turn | 🎵 | 「わたしは 音楽です」に なっちゃう！
+x I like *lunch*. | music / math / soup | 🍱 | 音楽室だよ！
+? Why do you like the library? | どうして 図書室が すき？ | I like books. / I like reading.
+x I like *swimming*. | books / soccer / cooking | 🏊 | 図書室に ある ものは？
+x I *am* books. | like / turn / go | 📕 | 「わたしは 本です」に なっちゃう！
+= 📚 | This is the library. | This is the *gym*. > library / kitchen / pool
+= 🎵 | This is the music room. | This is the *science* room. > music / teachers' / lunch
+= 🏀 | This is the gym. | This is the *game*. > gym / library / nurse
+= 🧪 | This is the science room. | This is the *music* room. > science / lunch / art
+= ⬆️ | Go straight. | Go *right*. > straight / left / back
+= ➡️ | Turn right. | Turn *left*. > right / straight / up
+= ⬅️ | Turn left. | Turn *right*. > left / straight / down
+= 🛝 | This is the playground. | This is the *play_grand*. > playground / classroom / library
+h | Where is the library? | 図書室は どこですか？ | Go straight. / I like books. / Yes, it is. | 場所を きかれたら 道を おしえよう
+h | Turn right? ⬅️ | 右に まがるの？ | No. Turn left. / Yes. Turn right. / No. Go to bed. | ⬅️ = left
+h 🏊 | What's this in English? | これは 英語で なに？ | It's a pool. / It's a pull. / It's a ball. | プール = pool
+h | What's 「たいいくかん」 in English? | 英語で なんて いう？ | Gym. / Jam. / Game. | たいいくかん = gym、 jam は ジャム
+h | What's your favorite place? | 先生の すきな 場所は？ | My favorite place is the classroom. / My favorite place is pizza. / I'm the classroom. | 場所を こたえよう
+h | What's 「職員室」 in English? | 英語で なんて いう？ | Teachers' room. / Bath room. / Teacher's lunch. | しょくいんしつ = teachers' room
+w I like the {w}. | I don't like the {w}. | すき | にがて | 📚 library, 🏀 gym, 🎵 music_room, 🧪 science_room, 🏊 pool, 🍳 cooking_room, 🛝 playground, 🎨 art_room, 💻 computer_room
+b Go straight. | まっすぐ 行って ください。
+b This is the music room. | ここは 音楽室です。 | I'm
+b My favorite place is the gym. | わたしの すきな 場所は たいいくかんです。 | food
+b Turn left at the library. | 図書室を 左に まがって ください。 | eat
+c My favorite place is your classroom!
+
+# 9 | This is my day. | わたしの 一日
+? What do you do at 7:00 in the morning? | 朝の 7時に なにを する？ | I eat breakfast. / I wake up. / I wash my face.
+x I *drink* breakfast. | eat / go / wash | 🥛 | 朝ごはんは たべるよ
+x I *am* my face. | wash / eat / go | 🧼 | 顔を あらう = wash my face
+? What do you do at night? | 夜は なにを する？ | I go to bed. / I take a bath. / I do my homework.
+x I go to *bread*. | bed / bird / red | 🍞 | bed は ベッド、 bread は パン！
+x I *eat* a bath. | take / go / wake | 🛁 | おふろは たべられない！
+? What do you do after school? | 学校の あとは？ | I play soccer. / I go home. / I do my homework.
+x I *go* my homework. | do / am / wake | 📚 | しゅくだいを する = do my homework
+x I go *hamburger*. | home / hot / hungry | 🍔 | 家に 帰る = go home
+? What do you do first in the morning? | 朝、さいしょに なにを する？ | I wake up. / I get up.
+x I wake *down*. | up / in / off | ⬇️ | おきる = wake up
+x I *make* up. | wake / take / walk | 💄 | make up は 「おけしょう」！
+= ⏰ | I wake up. | I wake *down*. > up / in / to
+= 🧼😊 | I wash my face. | I wash my *foot*. > face / fish / food
+= 🍳 | I eat breakfast. | I *drink* breakfast. > eat / go / wash
+= 🪥 | I brush my teeth. | I *eat* my teeth. > brush / go / wake
+= 🏫 | I go to school. | I go to *bed*. > school / home / lunch
+= 🏠 | I go home. | I *eat* home. > go / do / brush
+= 📚✏️ | I do my homework. | I *go* my homework. > do / wake / drink
+= 🛁 | I take a bath. | I take a *bus*. > bath / bed / book
+= 🛏️ | I go to bed. | I go to *bread*. > bed / bird / bath
+h | What's 「顔を あらう」 in English? | 英語で なんて いう？ | Wash my face. / Eat my face. / Wash my car. | 顔 = face
+h | What time do you wake up? | 先生は なん時に おきる？ | I wake up at 6:00. / I go to bed at 6:00. / I'm 6:00. | おきる = wake up
+h | What's 「はを みがく」 in English? | 英語で なんて いう？ | Brush my teeth. / Brush my hair. / Wash my teeth. | は = teeth、 かみ = hair
+h | What's 「家に 帰る」 in English? | 英語で なんて いう？ | Go home. / Go to house. / Come on. | 家に 帰る = go home
+h | Good night, teacher. | 先生、おやすみなさい。 | Good night. / Good morning. / Thank you. | ねる まえは Good night.
+h | Do you eat breakfast? | 先生は 朝ごはんを たべる？ | Yes, I do. / Yes, I am. / Yes, I eat you. | Do you ～? には do
+w I {w} every day. | I don't {w} every day. | する | しない | 🍳 eat_breakfast, 🛁 take_a_bath, 📚 do_my_homework, 🐕 walk_my_dog, ⚽ play_soccer, 🥛 drink_milk, 📺 watch_TV, 🎹 play_the_piano, 📖 read_books
+b I wake up. | わたしは 目を さまします。
+b I go to school. | わたしは 学校へ 行きます。 | am
+b I brush my teeth. | わたしは はを みがきます。 | eat
+b I do my homework at night. | わたしは 夜に しゅくだいを します。 | go
+c This is my day: eat, study, play, sleep. I like my day!

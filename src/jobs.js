@@ -1,56 +1,57 @@
 // The other school jobs: Question Time, Who Is It?, Board Work and the pencil break.
 import {HX} from './hall.js';
-import {parse} from './data.js';
+import {parse,named} from './data.js';
 export function makeJobs(h){
-  const {el,ui,once,wait,live,sfx,babble,shuffle,pickN,follow,clear,seat,burst,progress,badge,rem}=h;
+  const {el,ui,once,wait,live,sfx,babble,shuffle,pickN,follow,clear,seat,burst,progress,badge,fit,cheer}=h;
 
   // ---------- Question Time ----------
   async function questionTime(D){
-    const W=h.W,qs=pickN(D.asks,4),kids=pickN(W.students,4),n0=qs.length;
+    const W=h.W,qs=pickN(D.asks,D.visit?3:4),kids=pickN(W.students,qs.length),n0=qs.length;
     for(let n=0;n<n0;n++){
       const Q=qs[n],c=kids[n];clear();seat();el('prog',progress('しつもん',n0,n));badge();
       // two friends chatting further down the hall
       const pals=W.students.filter(s=>!kids.includes(s)).slice(0,2);pals.forEach((p,i)=>{p.setPose('stand');p.g.position.set(HX-1.15+i*.62,0,-3.7);p.g.rotation.y=i?-1.1:1.1;p.face(i?'talk':'happy')});
       W.views.hall(n?.01:.01);c.setPose('wave');c.face('happy');c.g.position.set(HX+.05,0,-3.4);const call=el('bubble','先生！');follow(call,c,.36,3);babble('sensei',c.s.pit);
       for(let k=0;k<=22;k++){c.g.position.z=-3.4+3.75*k/22;if(k%5===0)c.hop=.8;await wait(38)}
-      call.remove();c.setPose('stand');c.face('talk');const b=el('bubble en ask',`${Q.pic?`<i>${Q.pic}</i>`:''}${Q.q}<small>${Q.ja}</small>`);follow(b,c,.36,9.6);await wait(babble(Q.q,c.s.pit)+80);c.face('normal');
-      const tip=n===0&&el('tip top','なんて こたえる？');const box=el('reply'),o=shuffle(Q.cards),bs=o.map(t=>el('card',t,box,'button'));let miss=0;h.run.total++;
-      await live(new Promise(r=>bs.forEach((e,i)=>e.onclick=()=>{
+      call.remove();c.setPose('stand');c.face('talk');const b=el('bubble en ask',`${Q.pic?`<i>${Q.pic}</i>`:''}${Q.q}<small>${Q.ja}</small>`);fit(b,.8);follow(b,c,.36,9.6);await wait(babble(Q.q,c.s.pit)+80);c.face('normal');
+      const tip=n===0&&el('tip top','なんて こたえる？');const box=el('reply'),o=shuffle(Q.cards),bs=o.map(t=>el('card',t,box,'button'));const all=o.join('').length;if(all>50)bs.forEach(e=>e.style.fontSize=Math.max(1.35,2.4*50/all)+'rem');let miss=0;h.run.total++;
+      window.__t=Q.cards[0];await live(new Promise(r=>bs.forEach((e,i)=>e.onclick=()=>{
         if(o[i]===Q.cards[0])return r();
         miss++;sfx.bad();e.classList.add('no');c.face('confused');c.shake=.5;b.innerHTML=`${o[i].replace(/[.!?]$/,'')}…？<small>${miss>1?Q.why:'あれ？ なにか ちがう みたい'}</small>`;
       })));
-      tip&&tip.remove();if(!miss)h.run.got++;else h.note(Q.cards[0]);box.remove();b.remove();
-      const mine=el('right low',`<b class="en">${Q.cards[0]}</b><small>${Q.why}</small>`);babble(Q.cards[0],.8);sfx.good();c.face('happy');c.setPose('cheer');c.hop=1;await wait(700);
+      tip&&tip.remove();if(!miss){h.run.got++;cheer()}else h.note(Q.cards[0]);box.remove();b.remove();
+      const mine=fit(el('right low',`<b class="en">${Q.cards[0]}</b><small>${Q.why}</small>`),.85);babble(Q.cards[0],.8);sfx.good();c.face('happy');c.setPose('cheer');c.hop=1;await wait(700);
       const t=el('bubble en','Thank you!');follow(t,c,.36,9.6);babble('thank you',c.s.pit);await wait(1250);t.remove();mine.remove();
     }
   }
 
   // ---------- Who Is It? ----------
-  const say=(D,f)=>(f[2]?D.who.yes:D.who.no).replace('{w}',f[1]);
-  const chip=(D,f)=>`<span class="chip ${f[2]?'y':'n'}"><i>${f[0]}</i>${f[2]?D.who.yesTag:D.who.noTag}</span>`;
+  // Each fact is one choice from a group: a yes/no pair, or one of several values.
+  const chip=f=>`<span class="chip ${f.tone}${f.tag.length>4?' s':''}"><i>${f.icon}</i>${f.tag}</span>`,key=fs=>fs.map(f=>f.s).sort().join('|');
   async function whoTask(D){
     const W=h.W,plan=[[3,2],[4,3],[5,3]];
     for(let n=0;n<plan.length;n++){
-      const [kn,fn]=plan[n];clear();seat();el('prog',progress('プリント',plan.length,n));badge();
-      const items=pickN(D.who.items,fn+3),target=items.slice(0,fn).map(i=>[...i,Math.random()<.6]);if(target.every(f=>f[2]))target[fn-1][2]=false;if(target.every(f=>!f[2]))target[0][2]=true;
-      const key=fs=>fs.map(f=>f[1]+f[2]).sort().join(),seen=new Set([key(target)]),sets=[target];
-      for(let g=0;sets.length<kn&&g<200;g++){const f=target.map(x=>[...x]),i=(sets.length-1)%fn;if(Math.random()<.65)f[i][2]=!f[i][2];else{const spare=items[fn+(Math.random()*3|0)];f[i]=[...spare,f[i][2]]}if(sets.length>2&&Math.random()<.5){const j=(i+1)%fn;f[j][2]=!f[j][2]}if(!seen.has(key(f))){seen.add(key(f));sets.push(f)}}
-      const kids=pickN(W.students,sets.length),who=shuffle(sets),gap=kn>4?1.02:1.14;
+      let [kn,fn]=plan[n];clear();seat();el('prog',progress('プリント',plan.length,n));badge();
+      const slots=shuffle(D.slots),pairs=shuffle(D.pairs),groups=[...slots,...pairs],G=groups.slice(0,fn),spare=slots.length?[]:pairs.slice(fn,fn+3);
+      const target=G.map((g,i)=>D.pairs.includes(g)?g[i===0?0:i===1?1:Math.random()*2|0]:g[Math.random()*g.length|0]),seen=new Set([key(target)]),sets=[target];
+      if(kn===5&&G.some(g=>g.some(f=>f.tag.length>5)))kn=4;
+      for(let t=0;sets.length<kn&&t<300;t++){const f=[...target];let i=(sets.length-1+(t>60?t:0))%fn;const change=i=>{if(spare.length&&Math.random()<.35)f[i]=spare[Math.random()*spare.length|0][f[i].tone==='y'?0:1];else{const o=G[i].filter(v=>v!==target[i]);f[i]=o[Math.random()*o.length|0]}};change(i);if(sets.length>2&&Math.random()<.5)change((i+1)%fn);if(new Set(f.map(v=>v.s)).size===fn&&!seen.has(key(f))){seen.add(key(f));sets.push(f)}}
+      const kids=pickN(W.students,sets.length),who=shuffle(sets),gap=sets.length>4?.99:1.14;
       W.students.forEach(s=>{if(!kids.includes(s))s.g.visible=false});W.hide(W.students.filter(s=>!kids.includes(s)));W.views.lineup(n?.4:.9);W.hide(W.students.filter(s=>!kids.includes(s)));
-      kids.forEach((c,i)=>{c.setPose('stand');c.face('normal');c.g.position.set((i-(kn-1)/2)*gap,0,2.0);c.hop=1});
-      const P=el('slip',`<div>なまえ <u>${'？'}</u></div><p class="en">${target.map(f=>`<span>${say(D,f)}</span>`).join('')}<b>Who am I?</b></p>`);sfx.paper();babble('who am i?',1);
+      kids.forEach((c,i)=>{c.setPose('stand');c.face('normal');c.g.position.set((i-(kids.length-1)/2)*gap,0,2.0);c.hop=1});
+      const P=el('slip',`<div>なまえ <u>${'？'}</u></div><p class="en">${target.map(f=>`<span>${f.s}</span>`).join('')}<b>Who am I?</b></p>`);fit(P,.94);sfx.paper();babble('who am i?',1);
       if(n===0)await wait(500);
-      const bs=kids.map((c,i)=>{const b=el('think','<div>'+who[i].map(f=>chip(D,f)).join('')+'</div>',ui,'button');b.setAttribute('aria-label',c.s.n);follow(b,c,.4,9);return b});
+      const bs=kids.map((c,i)=>{const b=el('think','<div>'+who[i].map(chip).join('')+'</div>',ui,'button');b.setAttribute('aria-label',c.s.n);follow(b,c,.4,9);return b});
       const tip=n===0&&el('tip top','なまえが ない プリント！ だれの かな？');let miss=0;h.run.total++;
-      const w=who.indexOf(target);
+      const w=window.__t=who.indexOf(target);
       await live(new Promise(r=>bs.forEach((b,i)=>b.onclick=()=>{
         if(b.classList.contains('no'))return;if(i===w)return r();
         miss++;sfx.bad();b.classList.add('no');kids[i].shake=.6;kids[i].face('confused');
-        const cs=[...b.querySelectorAll('.chip')];who[i].forEach((f,k)=>{const t=target.find(x=>x[1]===f[1]);if(!t||t[2]!==f[2])cs[k].classList.add('bad')});
-        P.querySelectorAll('span').forEach((s,k)=>{const f=who[i].find(x=>x[1]===target[k][1]);s.classList.toggle('look',!f||f[2]!==target[k][2])});
+        const cs=[...b.querySelectorAll('.chip')];who[i].forEach((f,k)=>{if(!target.some(x=>x.s===f.s))cs[k].classList.add('bad')});
+        P.querySelectorAll('span').forEach((s,k)=>s.classList.toggle('look',!who[i].some(x=>x.s===target[k].s)));
         if(tip)tip.innerHTML='ちがう ところを くらべて みよう';
       })));
-      if(!miss)h.run.got++;tip&&tip.remove();const c=kids[w];P.querySelectorAll('span').forEach(s=>s.classList.remove('look'));P.querySelector('u').innerHTML=`<em class="en">${c.s.n}</em>`;bs.forEach((b,i)=>i===w?b.classList.add('yes'):b.classList.add('hide'));
+      if(!miss){h.run.got++;cheer()}tip&&tip.remove();const c=kids[w];P.querySelectorAll('span').forEach(s=>s.classList.remove('look'));P.querySelector('u').innerHTML=`<em class="en">${c.s.n}</em>`;bs.forEach((b,i)=>i===w?b.classList.add('yes'):b.classList.add('hide'));
       c.setPose('cheer');c.face('happy');c.hop=1;kids.forEach(k=>k!==c&&k.face('happy'));sfx.good();const p=W.headPos(c,0);burst(['✨','⭕','🎉'],p.x,p.y,14);await wait(500);bs[w].remove();const t=el('bubble en',`I'm ${c.s.n}!`);follow(t,c,.4,7);babble("i'm "+c.s.n,c.s.pit);await wait(1500);t.remove();
     }
     W.hide([]);
@@ -69,7 +70,7 @@ export function makeJobs(h){
       W.board('','');const S=list[n],tk=parse(S.s),end=tk.at(-1).post,words=tk.map(t=>t.t);clear();el('prog',progress('こくばん',4,n+1));badge();
       const B=el('chalk',`<small>${S.ja}</small><div class="slots en">${words.map(()=>'<span></span>').join('')}<b>${end}</b></div>`),sl=[...B.querySelectorAll('span')];
       const bank=el('bank'),deck=shuffle([...words,...(S.extra?[S.extra]:[])]);if(deck.slice(0,words.length).join()===words.join())deck.reverse();
-      const cs=deck.map(w=>el('card',w,bank,'button')),at=words.map(()=>null);const tip=n===0&&el('tip','カードを じゅんばんに タッチ！');let miss=0;h.run.total++;
+      const cs=deck.map(w=>el('card',w,bank,'button'));if(words.length>6)B.classList.add('many'),bank.classList.add('many');fit(bank,.96);const at=words.map(()=>null);const tip=n===0&&el('tip','カードを じゅんばんに タッチ！');let miss=0;h.run.total++;window.__t=words;
       await live(new Promise(r=>{
         const draw=()=>sl.forEach((s,i)=>{s.textContent=at[i]===null?'':deck[at[i]];s.className=at[i]===null?'':'in'});let busy=false;
         sl.forEach((s,i)=>s.onclick=()=>{if(busy||at[i]===null)return;cs[at[i]].classList.remove('used');at[i]=null;sfx.tap();draw()});
@@ -79,7 +80,7 @@ export function makeJobs(h){
           busy=true;miss++;sfx.bad();if(tip)tip.innerHTML='赤い カードを なおそう';sl.forEach((s,i)=>deck[at[i]]!==words[i]&&s.classList.add('bad'));
           setTimeout(()=>{at.forEach((k,i)=>{if(deck[k]!==words[i]){cs[k].classList.remove('used');at[i]=null}});if(miss>1){const f=at.indexOf(null);cs.forEach((c,k)=>c.classList.toggle('glow',!c.classList.contains('used')&&deck[k]===words[f]))}busy=false;draw()},850*(window.__fast||1))});
       }));
-      if(!miss)h.run.got++;else h.note(S.s);tip&&tip.remove();bank.remove();B.remove();W.board(S.s,S.ja);sfx.good();burst(['✨','⭐'],innerWidth/2,innerHeight*.45,12);[.8,1,1.25].forEach(p=>babble(S.s,p));const t=el('tip','みんなで よもう！');await wait(2300);t.remove();
+      if(!miss){h.run.got++;cheer()}else h.note(S.s);tip&&tip.remove();bank.remove();B.remove();W.board(S.s,S.ja);sfx.good();burst(['✨','⭐'],innerWidth/2,innerHeight*.45,12);[.8,1,1.25].forEach(p=>babble(S.s,p));const t=el('tip','みんなで よもう！');await wait(2300);t.remove();
     }
     W.tdesk.visible=true;
   }

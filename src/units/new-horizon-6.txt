@@ -1,0 +1,329 @@
+@ New Horizon 6 | 6 | 4 | #3a6fd8
+
+# 1 | This is me! | 自己しょうかい
+? Where are you from? | 出身は どこですか？ | I'm from Nagasaki. / I'm from Japan.
+x I'm *form* Nagasaki. | from / four / farm | 📝 | r と o の じゅんばんに 注意！
+x I'm from *baseball*. | Osaka / tennis / Monday | ⚾ | 「場所」を きいて いるよ
+? What is your treasure? | たからものは なんですか？ | My treasure is my bike. / My treasure is this ball. / It's my family.
+x My treasure is *Tuesday*. | my_camera / sunny / sorry | 📅 | 「たからもの」を きいて いるよ
+x My treasure *are* my bike. | is / am / can | 🚲 | 1つの ものは is
+? What are you good at? | なにが とくいですか？ | I'm good at running. / I'm good at math. / I'm good at cooking.
+x I'm good *for* running. | at / in / to | 🏃 | 「とくい」は good at
+x I *like* good at math. | am / do / can | ➗ | I am good at ～.
+? What animal do you like? | どんな 動物が すきですか？ | I like pandas. / I like dogs. / I like penguins.
+x I *am* penguins. | like / do / can | 🐧 | 「わたしは ペンギンです」に なっちゃう！
+x I like *pajamas*. | pandas / potatoes / pianos | 👕 | 「動物」を きいて いるよ
+? When is your birthday? | たん生日は いつですか？ | My birthday is June 12th. / It's March 3rd.
+x My birthday is *Sunday_morning*. | May_1st / breakfast / sunny | 🌅 | 「何月何日」か きいて いるよ
+x My birthday *has* June 12th. | is / am / does | 🎂 | My birthday is ～.
+= 🗾 [出身] | I'm from Japan. | I'm *form* Japan. > from / for / four
+= 💎🚲 | My treasure is my bike. | My treasure *am* my bike. > is / are / do
+= 💎📷 | My treasure is my camera. | My treasure is my *camel*. > camera / camp / corner
+= 🏊 [+とくい] | I'm good at swimming. | I'm good *in* swimming. > at / on / to
+= 🎹 [+とくい] | I'm good at playing the piano. | I'm good at *play* the piano. > playing / plays / player
+= 🎂 8/20 | My birthday is August 20th. | My birthday is August *12th*. > 20th / 2nd / 22nd
+= 🐧 [+すき] | I like penguins. | I like *pumpkins*. > penguins / pencils / pandas
+= 👨‍👩‍👧 [+たからもの] | My treasure is my family. | My treasure is my *farmer*. > family / famous / father
+= 📛 | My name is {n}. | *Me* name is {n}. > My / I / Mine
+= 🎨 [+とくい] | q: What are you good at? | I am good at drawing. | I *do* good at drawing. > am / can / like
+h | Where are you from, teacher? | 先生は どこの 出身？ | I'm from the U.K. / I'm form the U.K. / I'm the U.K. | 出身は I'm from ～.
+h | What is your treasure? | 先生の たからものは？ | It's my guitar. / It's Monday. / Yes, it is. | たからもの = treasure
+h | Any questions? | (発表の あとで) しつもんは？ | What food do you like? / I like food. / Good night! | しつもんを して あげよう
+h | What's 「たからもの」 in English? | 「たからもの」は 英語で なに？ | Treasure. / Teacher. / Tuesday. | たからもの = treasure
+h | Are you good at singing? | 先生は 歌が とくい？ | Yes, I am. / Yes, I can. / Yes, I do. | Are you ～? には am
+h | How do you spell 'family'? | family は どう つづる？ | F-A-M-I-L-Y. / F-A-M-I-R-Y. / F-A-M-U-R-I. | family は L だよ
+s I'm from {w}. | 🏯=長崎 Nagasaki ; 🐙=大阪 Osaka ; 🗼=東京 Tokyo ; 🌺=沖縄 Okinawa ; ⛄=北海道 Hokkaido
+s My treasure is my {w}. | 🚲=自転車 bike ; ⚽=ボール ball ; 📷=カメラ camera ; 📕=本 book ; 🎸=ギター guitar
+s I'm good at {w}. | 🏃=走る running ; 🍳=りょうり cooking ; ➗=算数 math ; 🎨=絵 drawing ; 🎤=歌 singing
+b I'm from Nagasaki. | わたしは 長崎の 出身です。
+b My treasure is my bike. | わたしの たからものは 自転車です。 | am
+b I'm good at playing soccer. | わたしは サッカーが とくいです。 | in
+b What is your treasure? | あなたの たからものは なんですか。 | are
+c This is me: {n}! My treasure is this class!
+
+# 2 | My Daily Schedule | 毎日の 生活
+? What time do you get up? | 何時に 起きますか？ | I get up at 6:30. / I usually get up at 7:00.
+x I get up *on* 6:30. | at / to / of | ⏰ | 時こくの まえは at
+x I *sit* up at 7:00. | get / eat / go | 🪑 | 起きる = get up
+? What do you usually do after dinner? | 夕食の あと、たいてい なにを しますか？ | I usually watch TV. / I usually do my homework. / I usually read books.
+x I usually *eat* TV. | watch / wash / wear | 📺 | テレビは たべられない！
+x I usually *red* books. | read / ride / bed | 🔴 | 本を よむ = read、 red は 赤！
+? Do you wash the dishes? | お皿を あらいますか？ | Yes, I always wash the dishes. / Yes, I do. / No, I don't.
+x Yes, I always *watch* the dishes. | wash / wish / want | 👀 | 見ているだけじゃ きれいに ならない！
+x Yes, I always wash the *fishes*. | dishes / dresses / dogs | 🐟 | お皿 = dishes
+? How do you help at home? | 家で どんな お手伝いを しますか？ | I clean my room. / I walk the dog. / I set the table.
+x I *work* the dog. | walk / wake / wall | 🐕 | さんぽ = walk、 work は 「はたらく」
+x I clean my *moon*. | room / roof / rain | 🌙 | へや = room
+? What time do you go to bed? | 何時に ねますか？ | I go to bed at 9:30. / I usually go to bed at 10:00.
+x I go to *bad* at 9:30. | bed / bat / bird | 😈 | ベッド = bed、 bad は 「わるい」
+x I go to bed *in* 10:00. | at / on / to | 🛏️ | 時こくの まえは at
+= ⏰ 7:00 | I get up at 7:00. | I get up *on* 7:00. > at / to / of
+= 🍳 7:30 | I eat breakfast at 7:30. | I eat *dinner* at 7:30. > breakfast / lunch / homework
+= 🍽️🧽 [100%] | I always wash the dishes. | I *never* wash the dishes. > always / sometimes / don't
+= 📺 [80%] | I usually watch TV. | I *never* watch TV. > usually / always / don't
+= 🐕 [50%] | I sometimes walk the dog. | I *always* walk the dog. > sometimes / never / don't
+= 🗑️ [0%] | I never take out the garbage. | I *always* take out the garbage. > never / sometimes / usually
+= 🧹 | I clean my room. | I *clear* my room. > clean / climb / clock
+= 🛁 | I take a bath. | I *eat* a bath. > take / wake / go
+= 📚✏️ | I do my homework. | I do my *homeroom*. > homework / house / hometown
+= 🛏️ 10:00 | q: What time do you go to bed? | I go to bed at 10:00. | I go to *bad* at 10:00. > bed / bat / bird
+h | What time do you get up, teacher? | 先生は 何時に 起きる？ | I get up at 6:00. / I get up on 6:00. / I'm 6:00. | 時こくの まえは at
+h | What's 「いつも」 in English? | 「いつも」は 英語で なに？ | Always. / Sometimes. / Never. | 100% = always
+h | What's 「ときどき」 in English? | 「ときどき」は 英語で なに？ | Sometimes. / Summer times. / Usually. | 50% = sometimes
+h | Do you cook dinner? | 先生は 夕食を つくる？ | Yes, I usually do. / Yes, I usually am. / Yes, I'm dinner. | Do you ～? には do
+h | What's 「花に 水を やる」 in English? | 英語で なんて いう？ | Water the flowers. / Wash the flowers. / Eat the flowers. | water は 「水を やる」の 意味も あるよ
+h | What do you do on Sundays? | 先生は 日曜日に なにを する？ | I sometimes play tennis. / I sometimes am tennis. / It's Sunday. | 「なにを する」か こたえよう
+s I get up at {w}. | ⏰=6:00 6:00 ; ⏰=6:30 6:30 ; ⏰=7:00 7:00 ; ⏰=7:30 7:30
+s I {w} wash the dishes. | 🍽️=いつも always ; 🍽️=ときどき sometimes ; 🍽️=ぜんぜん never
+s I usually {w} after dinner. | 📺=テレビ watch_TV ; 📚=しゅくだい do_my_homework ; 📖=読書 read_books ; 🎹=ピアノ play_the_piano
+b What time do you get up? | あなたは 何時に 起きますか。
+b I always clean my room. | わたしは いつも へやを そうじします。 | am
+b I usually go to bed at 9:00. | わたしは たいてい 9時に ねます。 | on
+b I sometimes walk my dog. | わたしは ときどき 犬の さんぽを します。 | work
+c I always study English. I never sleep in your class!
+
+# 3 | My Weekend | 週末に したこと
+? How was your weekend? | 週末は どうだった？ | It was great! / It was fun!
+x It *is* fun yesterday. | was / am / were | 📅 | きのうの ことは was
+x It was *fan*! | fun / fin / phone | 🪭 | 楽しい = fun、 fan は 「せんぷうき」
+? What did you do on Sunday? | 日曜日に なにを した？ | I went to the zoo. / I played soccer. / I watched a movie.
+x I *go* to the zoo. | went / goes / want | 🦁 | もう 終わった ことは went
+x I *play* soccer. | played / plays / player | ⚽ | もう 終わった ことは played
+? What did you eat? | なにを 食べた？ | I ate sushi. / I ate ice cream. / I ate curry and rice.
+x I *eat* sushi. | ate / eats / eight | 🍣 | 「食べた」は ate
+x I *eight* ice cream. | ate / at / eats | 8️⃣ | 発音は おなじ！ でも 「食べた」は ate
+? What did you see? | なにを 見た？ | I saw a lion. / I saw pandas. / I saw fireworks.
+x I *see* a lion. | saw / sea / sees | 🦁 | 「見た」は saw
+x I *sow* pandas. | saw / so / see | 🐼 | つづりに 注意！ s-a-w
+? Did you enjoy your weekend? | 週末は 楽しんだ？ | Yes, I did. / No, I didn't. / Yes. I enjoyed fishing.
+x Yes, I *do*. | did / was / am | 🎣 | Did you ～? には did
+x Yes, I *enjoy*. | did / was / does | 😆 | Did you ～? には did
+= 🏊 [きのう] | I went swimming. | I *go* swimming. > went / goes / going
+= 🍕 [きのう] | I ate pizza. | I *eat* pizza. > ate / eats / eating
+= 🐘 [きのう] | I saw an elephant. | I *see* an elephant. > saw / sees / sea
+= 🎾 [きのう] | I played tennis. | I *play* tennis. > played / plays / playing
+= 🎬 [きのう] | I watched a movie. | I *washed* a movie. > watched / wanted / walked
+= 🎣 [きのう] | I enjoyed fishing. | I enjoyed *fish*. > fishing / fished / finish
+= 😋 [きのう] | It was delicious. | It *is* delicious. > was / were / did
+= 🏠 [きのう] | I stayed home. | I *studied* home. > stayed / started / stood
+= 😆 | It was fun. | It was *fan*. > fun / fin / full
+= 🏖️ [きのう] | q: What did you do? | I went to the beach. | I went to the *peach*. > beach / bench / teach
+h | How was your weekend, teacher? | 先生の 週末は どうだった？ | It was great! / It is great yesterday! / I was a weekend! | 終わった ことは was
+h | What did you do yesterday? | 先生は きのう なにを した？ | I went shopping. / I go shopping. / I'm shopping. | 「行った」は went
+h | I went to the aquarium! | 水族館に 行ったよ！ | That's nice! / Good night! / I'm sorry! | それは いいね = That's nice!
+h | What's 「食べた」 in English? | 「食べた」は 英語で なに？ | Ate. / Eat. / Eight. | eat → ate
+h | What's 「見た」 in English? | 「見た」は 英語で なに？ | Saw. / See. / Sea. | see → saw
+h | What's 「行った」 in English? | 「行った」は 英語で なに？ | Went. / Go. / Want. | go → went
+s I went to {w}. | 🦁=動物園 the_zoo ; 🐬=水族館 the_aquarium ; 🏖️=海 the_beach ; ⛰️=山 the_mountains ; 🎡=遊園地 the_amusement_park
+s I ate {w}. | 🍣=すし sushi ; 🍕=ピザ pizza ; 🍦=アイス ice_cream ; 🍜=ラーメン ramen ; 🍔=ハンバーガー a_hamburger
+s It was {w}. | 😆=楽しい fun ; 😮=わくわく exciting ; 🌈=きれい beautiful ; 😋=おいしい delicious
+b I went to the zoo. | わたしは 動物園に 行きました。 | go
+b I ate delicious ramen. | わたしは おいしい ラーメンを 食べました。 | eat
+b How was your weekend? | あなたの 週末は どうでしたか。
+b What did you do on Saturday? | あなたは 土曜日に なにを しましたか。 | was
+c I went to school. I saw my teacher. It was fun!
+
+# 4 | Let's see the world. | 行きたい 国
+? Where do you want to go? | どこに 行きたい？ | I want to go to Italy. / I want to go to Australia. / I want to go to Egypt.
+x I want *go* to Italy. | to_go / going / goes | ✈️ | 「～したい」は want to ～
+x I want to go to *spaghetti*. | France / pizza / Sunday | 🍝 | 「国」を きいて いるよ
+? Why do you want to go to Australia? | どうして オーストラリアに 行きたいの？ | I want to see koalas. / You can see koalas.
+x I want to *eat* koalas. | see / drink / wear | 🐨 | えっ、食べちゃうの！？
+x I want to see *cola*. | koalas / colors / corners | 🥤 | コアラ = koala
+? What can you see in Egypt? | エジプトで なにが 見られる？ | You can see the pyramids. / You can see camels.
+x You can see the *pajamas*. | pyramids / pianos / pirates | 👕 | ピラミッド = pyramid
+x You can see *cameras*. | camels / corners / caramel | 📷 | ラクダ = camel
+? What can you eat in Italy? | イタリアで なにが 食べられる？ | You can eat pizza. / You can eat spaghetti.
+x You can *wear* pizza. | eat / play / ride | 👕 | ピザは きられない！
+x You can eat *Pisa*. | pizza / piano / peace | 🗼 | ピサは 塔！ 食べものは pizza
+? Do you want to go to India? | インドに 行きたい？ | Yes, I do. / No, I don't.
+x Yes, I *want*. | do / am / go | 🇮🇳 | Do you ～? には do
+x Yes, I *am*. | do / want / can | 🐘 | Do you ～? には do
+= 🇮🇹 [イタリア] | I want to go to Italy. | I want *go* to Italy. > to_go / going / goes
+= 🇫🇷 [フランス] | I want to go to France. | I want to go to *Friends*. > France / Finland / Friday
+= 🇪🇬 [エジプト] | I want to go to Egypt. | I want to go *for* Egypt. > to / in / on
+= 🐨 | I want to see koalas. | I want to *sea* koalas. > see / saw / sees
+= 🗽 | You can see the Statue of Liberty. | You can *eat* the Statue of Liberty. > see / drink / play
+= 🍛 [インド] | You can eat curry in India. | You can eat curry in *Indian*. > India / indoor / indigo
+= 🥐 [フランス] | You can eat croissants in France. | You can *see* croissants in France. > eat / wear / ride
+= 🐫 | You can ride a camel. | You can *write* a camel. > ride / right / read
+= 🛍️ | You can enjoy shopping. | You can enjoy *shipping*. > shopping / sheep / shop
+= 🇧🇷 [ブラジル] | q: Where do you want to go? | I want to go to Brazil. | I *eat* to go to Brazil. > want / drink / play
+h | Where do you want to go? | 先生は どこに 行きたい？ | I want to go to Spain. / I want go to Spain. / I went Spain. | want to go to ～
+h 🇨🇳 | What country is this? (パンダが いる 国) | どこの 国？ | It's China. / It's Chinese. / It's a chin. | 中国 = China
+h | What can I see in Paris? | パリで なにが 見られる？ | You can see the Eiffel Tower. / You can eat the Eiffel Tower. / You can see a towel. | 塔 = tower
+h | What language do they speak in Brazil? | ブラジルでは 何語を 話す？ | Portuguese. / Brazil. / Japan. | ブラジルは ポルトガル語だよ
+h | What's 「世界遺産」 in English? | 英語で なんて いう？ | World Heritage site. / Word Hamburger site. / Old house. | 世界遺産 = World Heritage site
+h | Let's go to Korea! | 韓国に 行こう！ | Sounds good! / Sounds food! / Good night! | いいね！ = Sounds good!
+s I want to go to {w}. | 🍕=イタリア Italy ; 🐨=オーストラリア Australia ; 🐫=エジプト Egypt ; 🗼=フランス France ; 🐼=中国 China
+s I want to eat {w}. | 🍝=パスタ spaghetti ; 🥩=ステーキ steak ; 🍛=カレー curry ; 🥐=クロワッサン croissants
+s I want to see {w}. | 🐘=ゾウ elephants ; 🐬=イルカ dolphins ; 🏯=お城 castles ; 🖼️=絵 famous_pictures
+b Where do you want to go? | あなたは どこに 行きたいですか。
+b I want to go to Italy. | わたしは イタリアに 行きたいです。 | in
+b You can see beautiful pyramids. | うつくしい ピラミッドが 見られます。 | eat
+b I want to eat curry in India. | わたしは インドで カレーを 食べたいです。
+c I want to see the world. Thank you for showing me the way!
+
+# 5 | Where is it from? | 日本と 世界の つながり
+? Where is the beef from? 🇦🇺 | この 牛肉は どこから？ | It's from Australia. / The beef is from Australia.
+x It's *for* Australia. | from / to / on | 🥩 | 「～から」は from
+x It's from *cow*. | Australia / milk / farmer | 🐄 | 「国」を きいて いるよ
+? Where are the bananas from? 🇵🇭 | この バナナは どこから？ | They're from the Philippines.
+x *It's* from the Philippines. | They're / I'm / He's | 🍌 | 2つ いじょうは They're
+x They're from the *monkey*. | Philippines / banana / zookeeper | 🐵 | 「国」を きいて いるよ
+? What do you usually eat for breakfast? | 朝食に たいてい なにを 食べる？ | I usually eat rice and miso soup. / I usually eat bread.
+x I usually eat *mouse_soup*. | miso_soup / shoes / homework | 🐭 | ネズミの スープ！？
+x I usually *drink* bread. | eat / wear / read | 🍞 | パンは 食べる = eat
+? Where is this T-shirt from? 🇨🇳 | この Tシャツは どこから？ | It's from China.
+x It's from *chicken*. | China / kitchen / cheese | 🐔 | 中国 = China
+x It *are* from China. | is / am / do | 👕 | It の うしろは is
+? What is this? 🥬 (green group) | これは なに？ | It's spinach. It's in the green group. / It's a vegetable.
+x It's in the green *grape*. | group / glue / glass | 🍇 | グループ = group
+x It's a *festival*. | vegetable / family / violin | 🎆 | やさい = vegetable
+= 🥩🇦🇺 | The beef is from Australia. | The beef is *for* Australia. > from / to / at
+= 🍌🇵🇭 | The bananas are from the Philippines. | The bananas *is* from the Philippines. > are / am / do
+= 🐟🇳🇴 | The salmon is from Norway. | The salmon is from *No_way*. > Norway / New_York / North
+= ☕🇧🇷 | The coffee is from Brazil. | The coffee *are* from Brazil. > is / am / do
+= 🌽🇺🇸 | The corn is from America. | The *cone* is from America. > corn / coin / cow
+= 🥔 | It's a potato. | It's a *patio*. > potato / tomato / panda
+= 🥕 | It's a vegetable. | It's a *table*. > vegetable / fruit / violin
+= 🍞 [朝食] | I eat bread for breakfast. | I *drink* bread for breakfast. > eat / wear / sleep
+= 🧦🇨🇳 | These socks are from China. | These *snacks* are from China. > socks / sacks / soup
+= 🍫 | q: Where is the chocolate from? | It's from Ghana. | *I'm* from Ghana. > It's / They're / You're
+h | Where is the salmon from? | この サケは どこから？ | It's from Norway. / It's for Norway. / It's a fish. | ～から = from
+h | What's 「ぶた肉」 in English? | 「ぶた肉」は 英語で なに？ | Pork. / Pig meat. / Fork. | ぶた肉 = pork、 牛肉 = beef
+h | What's 「とり肉」 in English? | 「とり肉」は 英語で なに？ | Chicken. / Kitchen. / Bird. | とり肉 = chicken、 kitchen は 台所
+h | What's 「やさい」 in English? | 「やさい」は 英語で なに？ | Vegetables. / Festivals. / Fruits. | やさい = vegetables
+h | What did you eat for breakfast? | 先生は 朝 なにを 食べた？ | I ate toast. / I eat toast. / I ate a post. | 「食べた」は ate
+h 👕 | Where is your shirt from? | 先生の シャツは どこから？ | It's from Japan. / It's from shirt. / I'm from shirt. | 国や 場所を こたえよう
+s My beef is from {w}. | 🥩=オーストラリア Australia ; 🥩=アメリカ America ; 🥩=日本 Japan
+s My bananas are from {w}. | 🍌=フィリピン the_Philippines ; 🍌=エクアドル Ecuador ; 🍌=メキシコ Mexico
+s My T-shirt is from {w}. | 👕=中国 China ; 👕=ベトナム Vietnam ; 👕=インド India ; 👕=バングラデシュ Bangladesh
+b The beef is from Australia. | その 牛肉は オーストラリアから 来ました。 | for
+b Where is the salmon from? | その サケは どこから 来ましたか。 | are
+b I usually eat rice for breakfast. | わたしは たいてい 朝食に ごはんを 食べます。
+b It's from Brazil. | それは ブラジルから 来ました。 | to
+c The food is from the world. The fun is from you!
+
+# 6 | Save the animals. | 生き物の ために
+? Where do sea turtles live? | ウミガメは どこに すんで いる？ | Sea turtles live in the sea. / They live in the sea.
+x Sea turtles *leave* in the sea. | live / love / leaf | 🍃 | すむ = live、 leave は 「去る」
+x Sea turtles live in the *C*. | sea / see / seat | 🅾️ | 海 = sea
+? What do lions eat? | ライオンは なにを 食べる？ | Lions eat zebras. / They eat meat.
+x Lions eat *homework*. | zebras / pencils / math | 📚 | しゅくだいは 食べない！
+x Lions *drink* zebras. | eat / wear / play | 🦓 | 食べる = eat
+? What's the problem? | なにが 問題？ | Forest loss is a big problem. / Plastic is a big problem.
+x Forest loss is a big *program*. | problem / picture / present | 💻 | 問題 = problem
+x Plastic is a big *pizza*. | problem / picnic / penguin | 🍕 | 問題 = problem
+? What can we do? | わたしたちに なにが できる？ | We can recycle. / We can use eco bags. / We can save water.
+x We can *bicycle* paper. | recycle / ride / repeat | 🚲 | リサイクルする = recycle
+x We can use eco *bugs*. | bags / dogs / bikes | 🐛 | エコバッグ = eco bag
+? Where do gorillas live? | ゴリラは どこに すんで いる？ | Gorillas live in the forest. / They live in the forest.
+x Gorillas live in the *forty*. | forest / fork / four | 4️⃣ | 森 = forest
+x Gorillas *lives* in the forest. | live / living / love | 🦍 | 2ひき いじょうの ときは live
+= 🐢🌊 | Sea turtles live in the sea. | Sea turtles *leave* in the sea. > live / love / like
+= 🐘🌿 | Elephants live in the savanna. | Elephants live in the *banana*. > savanna / sauna / sandal
+= 🦍🌳 | Gorillas live in the forest. | Gorillas live *on* the forest. > in / to / at
+= 🐻‍❄️🐟 | Polar bears eat fish. | Polar bears eat *wish*. > fish / dish / finish
+= 🦁🦓 | Lions eat zebras. | Lions *eats* zebras. > eat / eater / eating
+= 🐻🍯 | Bears eat honey. | Bears eat *money*. > honey / Monday / monkey
+= 🛍️🌏 | We can use eco bags. | We can *eat* eco bags. > use / drink / sing
+= 💧 | We can save water. | We can save *winter*. > water / waiter / wood
+= 🌳 | We can plant trees. | We can plant *three*. > trees / teeth / toes
+= ♻️ | q: What can we do? | We can recycle. | We can *bicycle*. > recycle / ride / record
+h | Where do whales live? | クジラは どこに すんで いる？ | They live in the sea. / It lives in the see. / They leave in the sea. | すむ = live
+h | What do pandas eat? | パンダは なにを 食べる？ | They eat bamboo. / They eat balloons. / They bamboo. | 竹 = bamboo
+h | What can we do for the animals? | 動物の ために なにが できる？ | We can save the forest. / We can eat the forest. / We are the forest. | 守る = save
+h | What's 「森」 in English? | 「森」は 英語で なに？ | Forest. / First. / Forty. | 森 = forest
+h | What's 「マイバッグを 使おう」 in English? | 英語で なんて いう？ | Let's use eco bags. / Let's use eco bugs. / Let's eat bags. | bag = かばん、 bug = 虫
+h | What's 「地球」 in English? | 「地球」は 英語で なに？ | Earth. / Ears. / Bath. | 地球 = Earth
+s I live in the {w}. | 🌊=海 sea ; 🌳=森 forest ; 🌾=サバンナ savanna ; 🏜️=さばく desert ; 🏞️=川 river
+s I eat {w}. | 🐟=魚 fish ; 🌿=草 grass ; 🐛=虫 bugs ; 🍌=くだもの fruit ; 🥩=肉 meat
+s I can {w}. | 🏊=泳ぐ swim ; 🦅=とぶ fly ; 🐸=ジャンプ jump_high ; 🏃=走る run_fast
+b Where do lions live? | ライオンは どこに すんで いますか。
+b Sea turtles live in the sea. | ウミガメは 海に すんで います。 | on
+b We can save the animals. | わたしたちは 動物を 守る ことが できます。 | are
+b Polar bears eat fish. | ホッキョクグマは 魚を 食べます。 | live
+c We can save the animals. We can do it together!
+
+# 7 | My Best Memory | 小学校の 思い出
+? What's your best memory? | いちばんの 思い出は？ | My best memory is our school trip. / It's the sports day.
+x My best *melody* is our school trip. | memory / money / melon | 🎵 | 思い出 = memory
+x My *vest* memory is our school trip. | best / bus / rest | 🦺 | いちばん = best
+? What did you do on the school trip? | 修学旅行で なにを した？ | We went to Kyoto. / We saw old temples. / We ate lunch in the park.
+x We *go* to Kyoto. | went / goes / going | 🚌 | 「行った」は went
+x We *sew* old temples. | saw / see / sow | 🧵 | 「見た」は saw、 sew は 「ぬう」
+? How was the sports day? | 運動会は どうだった？ | It was exciting. / It was fun.
+x It was *hungry*. | exciting / angry / thirsty | 🍙 | 「どうだった？」と きいて いるよ
+x It *is* fun last year. | was / were / are | 📅 | 去年の ことは was
+? What did you enjoy? | なにを 楽しんだ？ | We enjoyed singing. / We enjoyed dancing. / I enjoyed the music festival.
+x We enjoyed *sing*. | singing / sang / song | 🎤 | enjoy の うしろは ～ing
+x We *enjoy* the music festival last week. | enjoyed / enjoying / enjoys | 🎼 | 先週の ことは enjoyed
+? Do you have a good memory of our class? | この クラスの いい 思い出は ある？ | Yes, I do! / Yes! We played dodgeball.
+x Yes, I *am*! | do / was / memory | 💭 | Do you ～? には do
+x Yes! We *paid* dodgeball. | played / plate / pride | 💰 | ドッジボールを した = played
+= 🚌🦌 | My best memory is our school trip. | My best *melody* is our school trip. > memory / money / menu
+= 🏃🏅 | My best memory is the sports day. | My best memory is the *sports_car*. > sports_day / rainy_day / birthday_cake
+= 🎭 | My best memory is the drama festival. | My best memory is the *dragon* festival. > drama / drum / dream
+= 🎼 [先月] | We enjoyed the music festival. | We *enjoy* the music festival. > enjoyed / enjoying / enjoys
+= ⛩️ [修学旅行] | We went to Kyoto. | We *want* to Kyoto. > went / go / wants
+= 🍱 [遠足] | We ate lunch. | We ate *launch*. > lunch / punch / learn
+= 🏕️ | We enjoyed camping. | We enjoyed *camp*. > camping / camper / camera
+= 🏊 | We went swimming. | We went *swim*. > swimming / swam / swims
+= 🤝 [去年] | We made friends. | We *make* friends. > made / makes / making
+= 😆 [きのう] | q: How was it? | It was exciting. | It *is* exciting. > was / were / are
+h | What's your best memory, teacher? | 先生の いちばんの 思い出は？ | My best memory is our English class. / My best memory is a melon. / Yes, I do. | 思い出 = memory
+h | What's 「修学旅行」 in English? | 英語で なんて いう？ | School trip. / School drip. / School ship. | 旅行 = trip
+h | What's 「運動会」 in English? | 英語で なんて いう？ | Sports day. / Sports car. / Sport dog. | 運動会 = sports day
+h | How was the school trip? | 修学旅行は どうだった？ | It was wonderful. / It is wonderful yesterday. / It was Wednesday. | すばらしい = wonderful
+h | What's 「卒業式」 in English? | 英語で なんて いう？ | Graduation ceremony. / Gradation cereal. / Good bye party. | 卒業 = graduation
+h | We went to Kyoto! | 京都に 行ったよ！ | How was it? / Good night! / I'm Kyoto! | どうだった？ = How was it?
+s My best memory is the {w}. | 🚌=修学旅行 school_trip ; 🏅=運動会 sports_day ; 🎼=音楽会 music_festival ; 🎭=学芸会 drama_festival ; 🏕️=野外活動 field_trip
+s We {w}. | ⛩️=京都 went_to_Kyoto ; 🍱=お弁当 ate_lunch ; 🎤=歌 enjoyed_singing ; ⚽=サッカー played_soccer
+s It was {w}. | 😆=楽しい fun ; 😮=わくわく exciting ; 🌟=すばらしい wonderful ; 🌈=きれい beautiful
+b What is your best memory? | あなたの いちばんの 思い出は なんですか。
+b My best memory is our school trip. | わたしの いちばんの 思い出は 修学旅行です。
+b We went to Kyoto. | わたしたちは 京都に 行きました。 | go
+b We enjoyed singing and dancing. | わたしたちは 歌と ダンスを 楽しみました。 | enjoy
+c My best memory is your English class!
+
+# 8 | My Future, My Dream | 中学校と しょうらいの ゆめ
+? What do you want to be? | なにに なりたい？ | I want to be a doctor. / I want to be a teacher. / I want to be a singer.
+x I want *be* a doctor. | to_be / am / being | 🧑‍⚕️ | 「～に なりたい」は want to be
+x I want to be a *sandwich*. | soccer_player / salad / Saturday | 🥪 | サンドイッチに なりたいの！？
+? What club do you want to join? | どの 部活に 入りたい？ | I want to join the soccer team. / I want to join the brass band. / I want to join the art club.
+x I want to *jam* the soccer team. | join / jump / juice | 🍓 | 入る = join
+x I want to join the *brush* band. | brass / bread / bath | 🪥 | すいそう楽部 = brass band
+? What subject do you want to study? | どの 教科を がんばりたい？ | I want to study English. / I want to study science hard.
+x I want to *sturdy* English. | study / story / stay | 💪 | 勉強する = study
+x I want to study *lunch*. | math / snack / pizza | 🍱 | 給食は 教科じゃない！
+? Why do you want to be a vet? | どうして じゅう医に なりたい？ | I like animals. / I want to help animals.
+x I *am* animals. | like / do / go | 🐶 | 「わたしは 動物です」に なっちゃう！
+x I want to help *apples*. | animals / airports / April | 🍎 | じゅう医が 助けるのは？
+? Are you excited about junior high school? | 中学校は 楽しみ？ | Yes, I am! / Yes. I want to make many friends.
+x Yes, I *do*! | am / can / want | 🏫 | Are you ～? には am
+x Yes. I want to *eat* many friends. | make / drink / bake | 😱 | 友だちを たべないで！
+= 👩‍🍳 | I want to be a cook. | I want to be a *book*. > cook / cooker / clock
+= 🧑‍🏫 | I want to be a teacher. | I want *be* a teacher. > to_be / am / being
+= 🧑‍🚀 | I want to be an astronaut. | I want to be *a* astronaut. > an / am / and
+= 👩‍🎤 | I want to be a singer. | I want to be a *finger*. > singer / ginger / sister
+= ⚽ [部活] | I want to join the soccer team. | I want to join the soccer *tea*. > team / time / teeth
+= 🎺 [部活] | I want to join the brass band. | I want to *enjoy* the brass band. > join / jump / joke
+= 🏸 [部活] | I want to join the badminton team. | I *went* to join the badminton team. > want / wants / wash
+= 📘 | I want to study English hard. | I want to study English *head*. > hard / heart / hair
+= 🤝 | I want to make many friends. | I want to *eat* many friends. > make / drink / bake
+= 🐶🩺 | q: What do you want to be? | I want to be a vet. | I want to be a *vest*. > vet / van / vegetable
+h | What do you want to be? | ぼくは ゆうめいな 歌手に なりたい！ 先生は？ | I want to be a good teacher. / I want be a good teacher. / I am to be teacher. | want to be ～
+h | What club do you want to join? | おすすめの 部活は？ | How about the English club? / How are you club? / I'm a club. | ～は どう？ = How about ～?
+h | I want to be a vet. | じゅう医に なりたいんだ。 | You can do it! / You can't sleep! / Good night! | きみなら できる！ = You can do it!
+h | What's 「中学校」 in English? | 英語で なんて いう？ | Junior high school. / Middle age school. / High chair school. | 中学校 = junior high school
+h | What's 「ゆめ」 in English? | 「ゆめ」は 英語で なに？ | Dream. / Drum. / Drink. | ゆめ = dream
+h | Thank you for everything, teacher. | 先生、いままで ありがとう。 | Good luck! / Bad luck! / I'm hungry! | がんばってね = Good luck!
+s I want to be a {w}. | 🧑‍⚕️=医者 doctor ; 🧑‍🍳=料理人 cook ; 🧑‍🎤=歌手 singer ; 🧑‍🌾=農家 farmer ; 🧑‍✈️=パイロット pilot
+s I want to join the {w}. | ⚽=サッカー soccer_team ; 🎺=すいそう楽 brass_band ; 🎨=美術 art_club ; 🎾=テニス tennis_team ; 🧪=科学 science_club
+s I want to study {w}. | 📘=英語 English ; ➗=数学 math ; 🧪=理科 science ; 🎵=音楽 music
+b I want to be a doctor. | わたしは 医者に なりたいです。 | am
+b What do you want to be? | あなたは なにに なりたいですか。
+b I want to join the art club. | わたしは 美術部に 入りたいです。 | enjoy
+b I want to make many friends. | わたしは 友だちを たくさん 作りたいです。 | eat
+c I want to be a teacher like you!

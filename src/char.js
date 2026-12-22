@@ -1,3 +1,4 @@
+import {hat} from './decor.js';
 import * as T from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -84,6 +85,7 @@ export function makeChar(s){
   hp.push(paint(sph(.022,8,6),s.skin,0,-.045,.298),...hairGeo(s));
   if(s.glasses)for(const x of[-1,1]){hp.push(paint(new T.TorusGeometry(.083,.013,6,20),s.glasses,x*.112,-.005,.292,0,x*.36,0));hp.push(paint(cap(.01,.16),s.glasses,x*.262,.01,.13,Math.PI/2,0,0))}
   if(s.glasses)hp.push(paint(cap(.01,.04),s.glasses,0,0,.312,0,0,Math.PI/2));
+  if(s.hat)hat(s.hat,(g,c,...a)=>hp.push(paint(g,c,...a)));
   const hm=new T.Mesh(merge(hp),VMAT);hm.castShadow=true;head.add(hm);
   const face=new T.Mesh(faceGeo,faceMat('normal'));face.renderOrder=2;head.add(face);
   const st={g,body,head,aL,aR,s,mood:'normal',pose:'sit',ph:Math.random()*9,blink:Math.random()*4,hop:0,shake:0,

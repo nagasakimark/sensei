@@ -1,0 +1,17 @@
+HOW TO WRITE A UNIT  (these files are plain text: edit, then run  npm run build)
+
+@ Book name | grade | answers on each test paper | colour
+# unit number | English title | Japanese title
+
+? question | Japanese | right answer / another right answer        Ask the Class
+x I like *dogs*. | fix / wrong card / wrong card | emoji | hint    a wrong answer to the question above
+= picture [label] | right answer | I like *cats*. > fix / wrong / wrong ; another mistake      Red Pen
+     label: [+できる] is green, [-できない] is grey, [朝] is plain.  Add  q: Can you swim? |  before the answer for a question.
+h picture | question | Japanese | best reply / wrong / wrong | hint                             Question Time
+w I like {w}. | I don't like {w}. | yes label | no label | 🐱 cats, 🐶 dogs                       Who Is It? (yes / no)
+s I'm from {w}. | 🇯🇵=日本 Japan ; 🇺🇸=アメリカ America                                             Who Is It? (one of several)
+b sentence | Japanese | extra card                                                              Board Work
+c message                                                                                       thank-you card
+
+*stars* go round the one mistake, and the FIRST card is always the right one (the game shuffles them).
+Join words with _ to keep them together.   {n} = the student's name.   {N} = the name spelled out: M-O-C-H-I.

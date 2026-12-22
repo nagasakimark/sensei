@@ -14,6 +14,7 @@ export const sfx={
   pop(){tone(380,0,.12,'sine',.35,980)},coin(){tone(988,0,.09,'square',.09);tone(1319,.08,.35,'square',.09)},
   bell(){const c=[659,523,587,392,0,392,587,659,523];c.forEach((f,i)=>f&&[1,2,3.01].forEach((m,j)=>tone(f*m*.5,i*.42,1.1,'sine',.24/(j*1.8+1))))},
   bell2(){[784,659].forEach((f,i)=>tone(f,i*.22,.7,'sine',.28))},
+  clap(){for(let i=0;i<16;i++)noise(Math.random()*.75,.05,1100+Math.random()*1500,.22)},
   fan(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.11,.32,'triangle',.26))},
   wow(){for(let i=0;i<5;i++)tone(420+i*60,i*.03,.5,'triangle',.07,760+i*70)}
 };
@@ -22,3 +23,7 @@ export function babble(text,pit=1){if(!C)return 0;const v=(text.toLowerCase().ma
   v.forEach((a,i)=>{const o=C.createOscillator(),f=C.createBiquadFilter(),g=C.createGain(),s=C.currentTime+t,d=.12+Math.random()*.04,b=230*pit*(1+Math.random()*.16+(q&&i>=v.length-1?.32:0));
     o.type='sawtooth';o.frequency.setValueAtTime(b,s);o.frequency.linearRampToValueAtTime(b*(i%2?.92:1.08),s+d);f.type='bandpass';f.Q.value=3;const F={a:900,e:620,i:420,o:560,u:400,y:450}[a[0]]||700;f.frequency.setValueAtTime(F*.8*pit**.4,s);f.frequency.linearRampToValueAtTime(F*1.6*pit**.4,s+d);
     g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.42,s+.02);g.gain.linearRampToValueAtTime(0,s+d);o.connect(f).connect(g).connect(M);o.start(s);o.stop(s+d+.02);t+=d+.025});return t*1000}
+
+// a gentle original tune for the menus
+let mt=0,mi=0;const A=[0,4,7,9,7,4,2,4, 5,9,12,9,7,4,2,-1, 0,4,7,12,11,7,9,7, 5,4,2,4,0,-1,0,-1],Bs=[0,-1,7,-1,5,-1,7,-1,0,-1,9,-1,5,7,0,-1];
+export function music(on){clearInterval(mt);mt=0;if(!on)return;mt=setInterval(()=>{if(!C||muted||document.hidden)return;const n=A[mi%A.length];if(n>=0||mi%8<7&&n!==-1)tone(523.25*2**(n/12),0,.42,'triangle',.075);if(mi%2===0){const b=Bs[(mi/2)%Bs.length];if(b>=0)tone(130.8*2**(b/12),0,.5,'sine',.11)}mi++},235)}

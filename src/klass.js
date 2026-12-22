@@ -6,14 +6,14 @@ import {SHEETS,sticker,FAVE} from './stickers.js';
 export function makeClass(h){
   const {el,once,wait,sfx,babble,clear,burst,save,store,shuffle}=h,W=()=>h.W;
   const rec=c=>save.habit[c.i]||(save.habit[c.i]={step:0,n:0});
-  const cur=c=>HABITS[c.i][rec(c).step],knows=(c,k)=>HABITS[c.i].slice(0,rec(c).step).includes(k);
+  const cur=c=>HABITS[c.s.p][rec(c).step],knows=(c,k)=>HABITS[c.s.p].slice(0,rec(c).step).includes(k);
   const known=c=>save.facts[c.i]||[],learnFact=(c,f)=>{const l=save.facts[c.i]||(save.facts[c.i]=[]);if(!l.includes(f.k)){l.push(f.k);store.set(save);return true}};
   // which mistake does this student make? Their own habit first, never one they have mastered.
   function take(ws,c){let i=ws.findIndex(w=>kind(w)===cur(c));if(i<0)i=ws.findIndex(w=>!knows(c,kind(w)));return i<0?null:ws.splice(i,1)[0]}
   // a question about favorites, birthdays or dreams gets the student's own answer
-  function answer(q,rights,c){const f=byQ(q);return f?says(f,own(f,c.i)[1]):rights[0]}
+  function answer(q,rights,c){const f=byQ(q);return f?says(f,own(f,c.s)[1]):rights[0]}
   function personal(q,w,c){
-    const f=w&&byQ(q);if(!f)return w;const mine=own(f,c.i)[1],[a,z]=f.s.split('{w}'),full=fixed(w.s,w.cards[0]);if(!full.startsWith(a)||!full.endsWith(z))return w;
+    const f=w&&byQ(q);if(!f)return w;const mine=own(f,c.s)[1],[a,z]=f.s.split('{w}'),full=fixed(w.s,w.cards[0]);if(!full.startsWith(a)||!full.endsWith(z))return w;
     const old=full.slice(a.length,full.length-z.length),bad=plain(w.s.match(/\*[^*]+\*/)[0]);kind(w);
     if(w.cards[0]===old)return[bad,...w.cards.slice(1)].some(x=>x.toLowerCase()===mine.toLowerCase())?w:{...w,cards:[mine,...w.cards.slice(1)]};
     const s=w.s.replace(old,mine);return s===w.s||fixed(s,w.cards[0])!==says(f,mine)?w:{...w,s};
@@ -41,11 +41,11 @@ export function makeClass(h){
   const sheet=id=>SHEETS.find(s=>s.id===id);
   const open=()=>FACTS.filter(f=>f.g<=h.now());
   async function page(c){
-    const b=save.book[c.i]||{n:0,l:[]},r=rec(c),k=cur(c),fv=sheet(FAVE[c.i]),kn=known(c),s=el('over'),st=b.l.slice(-9);
-    const done=HABITS[c.i].slice(0,r.step).map(x=>`<span class="ok">✔ ${KINDS[x].icon} ${KINDS[x].ja}</span>`).join('');
+    const b=save.book[c.i]||{n:0,l:[]},r=rec(c),k=cur(c),fv=sheet(FAVE[(c.s.p+c.s.cls)%12]),kn=known(c),s=el('over'),st=b.l.slice(-9);
+    const done=HABITS[c.s.p].slice(0,r.step).map(x=>`<span class="ok">✔ ${KINDS[x].icon} ${KINDS[x].ja}</span>`).join('');
     const p=el('page',`<img alt="" src="${W().photo(c.i)}"><div class="who"><h2 class="en">${c.s.n}</h2>
       <div class="hb">${k?`<b>いまの くせ</b> ${KINDS[k].icon} ${KINDS[k].ja}<span class="dots">${dots(r.n)}</span>${r.log?`<p class="en"><s>${plain(r.log.s.replace('{n}',c.s.n))}</s> → ${fixed(r.log.s.replace('{n}',c.s.n),`<u>${r.log.cards[0]}</u>`)}</p>`:`<p>${DOTS}かい 正しく おしえると なおるよ</p>`}`:'<b>くせは ぜんぶ なおったよ！ すごい！</b>'}${done?`<div>${done}</div>`:''}</div></div>
-      <section class="facts">${FACTS.map(f=>{const on=kn.includes(f.k),o=own(f,c.i),lock=f.g>h.now();return`<span class="${on?'on':lock?'lock':''}"><i class="${/^[\d:/]+$/.test(o[0])&&on?'num':''}">${on?o[0]:lock?'🔒':f.icon}</i><b class="en">${on?o[1]:lock?`<small>${f.g}年生</small>`:'？'}</b></span>`}).join('')}</section>
+      <section class="facts">${FACTS.map(f=>{const on=kn.includes(f.k),o=own(f,c.s),lock=f.g>h.now();return`<span class="${on?'on':lock?'lock':''}"><i class="${/^[\d:/]+$/.test(o[0])&&on?'num':''}">${on?o[0]:lock?'🔒':f.icon}</i><b class="en">${on?o[1]:lock?`<small>${f.g}年生</small>`:'？'}</b></span>`}).join('')}</section>
       <section class="stk">${b.n?`<small>シール<br><b>${b.n}</b>まい<br>${fv.d[0][0]} すき</small>`:'<small>シール<br>0まい</small>'}${st.map(l=>{const q=sheet(l[0]);return q?sticker(q,l[1]):''}).join('')}${Array(9-st.length).fill('<span class="gap"></span>').join('')}</section>`,s);
     p.style.setProperty('--c',c.s.top);const yn=el('yn','',s),any=h.SK.any(),i=await once([el('btn','とじる',yn,'button'),el('btn hot',any?'🌟 シールを あげる':'🛍️ シールを 買う',yn,'button')]);sfx.tap();s.remove();return i;
   }

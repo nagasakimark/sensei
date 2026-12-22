@@ -67,7 +67,7 @@ s My hat is {w}. | 🔴=赤 red ; 🔵=青 blue ; 🟢=みどり green ; 🟡=�
 b Welcome to our show! | わたしたちの ショーへ ようこそ！
 b We can sing and dance. | わたしたちは 歌と ダンスが できます。 | are
 b Please enjoy the music. | 音楽を 楽しんで ください。 | is
-b This is my friend, Mochi. | こちらは 友だちの Mochiです。 | are
+b This is my friend, {n}. | こちらは 友だちの {n}です。 | are
 b I'm good at singing. | わたしは 歌うのが とくいです。 | sing
 // g picture | part | says yes | says no
 g 🎹 | Piano | I can play the piano. | I can't play the piano.
@@ -101,7 +101,7 @@ x It's October *13th*. | 31st / 3rd / 1st | 🔢 | 10月の さいごの 日だ�
 = 🦇🦇 | I see two bats. | I see two *bat*. > bats / cats / boxes
 = 🍬🍬🍬 | Three candies, please. | Three *candles*, please. > candies / cookies / cats
 = 🕷️ | It's a spider. | It's a *spoon*. > spider / star / sports
-= 🍫 [+すき] | I like chocolate. | I *am* chocolate. > like / can / go
+= 🍬 [+すき] | I like candy. | I *am* candy. > like / can / go
 = 🐱 [黒] | It's a black cat. | It's a *back* cat. > black / blue / bike
 = 🌕 | The moon is yellow. | The *room* is yellow. > moon / morning / mouse
 = 🍪 [ください] | I want a cookie. | I want a *cook*. > cookie / cup / cake
@@ -149,7 +149,7 @@ x *Two* eggs. | Three / Five / Ten | 2️⃣ | 1つずつ かぞえて みよう
 x *I'm* blue. | It's / You're / Can | 🔵 | たまごの ことは It's ～.
 x It's *soccer*. | blue / Monday / ten | ⚽ | 「色」を きいて いるよ
 ? Do you like chocolate? | チョコレートは すき？ | Yes, I do. / No, I don't.
-x Yes, I *am*. | do / can / like | 🍫 | 「わたしは チョコです」みたい！
+x Yes, I *am*. | do / can / like | 🍫 | Do you ～? には do で こたえるよ
 x Yes, I *chocolate*. | do / am / go | 🍫 | Yes, I do. と こたえるよ
 ? Can you find the egg? | たまごを 見つけられる？ | Yes, I can.
 x Yes, I *egg*. | can / am / do | 🥚 | Can you ～? には can で こたえるよ

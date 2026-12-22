@@ -3,7 +3,7 @@ import {execFileSync} from 'child_process';import {readFileSync} from 'fs';
 execFileSync('node_modules/.bin/esbuild',['src/data.js','--bundle','--format=esm','--loader:.txt=text','--outfile=build/data.mjs','--log-level=error']);
 const {GRADES,DAYS,EVENTS,parse,plain,fixed}=await import('../build/data.mjs');
 let n=0,bad=0;const no=(D,...a)=>{bad++;console.log('✗',D.book,D.unit,...a)};const uniq=a=>new Set(a.map(x=>x.toLowerCase())).size===a.length;
-const words=s=>parse(s).map(t=>t.t);const okay=s=>/[.?!]$/.test(s);
+const words=s=>parse(s.replace('{n}','Name')).map(t=>t.t);const okay=s=>/[.?!]$/.test(s);
 for(const D of[...DAYS,...EVENTS]){
   const badSent=(s,c,where)=>{n++;const m=s.match(/\*[^*]+\*/g)||[];if(m.length!==1||/ /.test(m[0]))no(D,where,'one *mistake* only, joined with _:',s);if(c.length!==3||!uniq(c))no(D,where,'needs 3 different cards:',s,c);if(c.some(x=>x.toLowerCase()===plain(m[0]||'').toLowerCase()))no(D,where,'card repeats the mistake:',s);if(!okay(s))no(D,where,'no end mark:',s)};
   for(const q of D.ask){if(q.wrong.length<2)no(D,'question needs 2 wrong answers:',q.q);if(!okay(q.q)&&!/[】)）\p{Emoji}\ufe0f]$/u.test(q.q))no(D,'question end mark:',q.q);

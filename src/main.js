@@ -13,7 +13,7 @@ const $=s=>document.querySelector(s),ui=$('#ui'),fx=$('#fx');
 const ADDR=location.search+location.hash,TEACH=/teacher/.test(ADDR),OPEN=TEACH||/open/.test(ADDR);
 let J,EX,SK,KL,EV,ART,W,sess=0,followers=[],slow=false,cam3=null;
 const store={get(){try{return JSON.parse(localStorage.getItem('eigo-sensei-sim'))||{}}catch{return{}}},set(o){try{localStorage.setItem('eigo-sensei-sim',JSON.stringify(o))}catch{}}};
-const save=Object.assign({teacher:0,yen:0,stars:{},plays:{},mute:false,visits:{},cards:{},own:[],off:[],outfit:'',taught:0,ended:false,seals:{},book:{},habit:{},facts:{},me:{},art:[],done:0},store.get());
+const save=Object.assign({teacher:0,yen:0,stars:{},plays:{},mute:false,visits:{},cards:{},own:[],off:[],outfit:'',taught:0,ended:false,seals:{},book:{},habit:{},facts:{},me:{},art:[],done:0,cls:0,post:[],ev:{}},store.get());
 for(const k of['stars','plays'])for(const[a,b]of[['lt1-5','g3-5'],['nh5-3','g5-3']])if(save[k][a]!==undefined){save[k][b]=save[k][a];delete save[k][a]} // saves from the first sample
 const el=(cls,html='',p=ui,tag='div')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;p.appendChild(e);return e};
 const never=new Promise(()=>{});
@@ -78,7 +78,7 @@ async function day(D){
   run=newRun(D);const T=D.tasks||(D.visit?['ask','hall','board','pen']:jobs(D));EV.dress(D.event);music(false);W.setGrade(D.grade);W.parents(!!D.visit);if(D.visit)EX.crowd();clear();seat();W.tdesk.visible=true;W.teachers.forEach(t=>t.g.visible=false);W.views.cls(.9);sfx.bell();
   const b=el('intro',`<small>${D.book}　${D.unit}</small><h2 class="${D.visit?'':'en'}">${D.title}</h2>${D.visit?'<p style="font-size:1.3rem;margin:.2rem 0">おうちの 人と 校長先生が 見に 来たよ！</p>':''}<ol>${T.map(t=>`<li>${SPECIAL[t]||TASKS[t].ja}</li>`).join('')}</ol><br>`);
   await once([el('big','じゅぎょう スタート',b,'button')]);sfx.tap();
-  if(!D.visit)await ART.deliver();
+  if(!D.visit&&!(D.no%3===0&&D.no<9&&!save.stars[D.id]&&await ART.mail()))await ART.deliver();
   for(let i=0;i<T.length;i++){if(i){if(!await comeback()&&!run.review&&!D.visit&&!D.event)await review(D);if(i===2&&!D.visit&&!D.event)await rest(D);await title2(i,T[i])}await(SPECIAL[T[i]]?EV[T[i]](D):TASKS[T[i]].go(D))}
   if(run.missed.length)await extra();const first=!save.stars[D.id];save.plays[D.id]=(save.plays[D.id]||0)+1;save.done++;await result(D);W.parents(false);await EX.after(D,first);menu();
 }
@@ -248,10 +248,10 @@ async function extra(){
 }
 
 async function result(D,single){
-  clear();const T=W.teachers[save.teacher],pc=Math.round(100*run.got/Math.max(1,run.total)),stars=pc>=90?3:pc>=70?2:1,pay=(single?0:1000)+run.got*100+run.bonus+(stars===3&&!single?1000:0);
-  if(!single)save.stars[D.id]=Math.max(save.stars[D.id]||0,stars);save.yen+=pay;save.taught+=run.fixed.length;store.set(save);
+  clear();const T=W.teachers[save.teacher],pc=Math.round(100*run.got/Math.max(1,run.total)),stars=pc>=90?3:pc>=70?2:1,again=single||(D.event?EX.evDone(D):!!save.stars[D.id]),pay=again?0:1000+run.got*100+run.bonus+(stars===3?1000:0);
+  if(!single)save.stars[D.id]=Math.max(save.stars[D.id]||0,stars);if(D.event)save.ev[EX.evKey(D)]=1;save.yen+=pay;save.taught+=run.fixed.length;store.set(save);
   W.tdesk.visible=true;W.board('Good job!','きょうも おつかれさま');W.teachers.forEach(t=>t.g.visible=false);T.g.visible=true;T.g.position.set(-2.45,.14,3.55);T.setPose(stars>1?'cheer':'wave');T.face(stars>1?'happy':'normal');W.views.result(.01);sfx.fan();
-  const r=el('res',`<h2>${D.visit?'じゅぎょうさんかん おわり！':'じゅぎょう おわり！'}<span><i>${'★'.repeat(stars)}</i>${'★'.repeat(3-stars)}</span></h2><div style="font-size:1.25rem;margin-top:.4rem">クラスの りかい　${pc}%</div><div class="meter"><i></i></div>${run.fixed.length?`<div style="font-size:1.25rem">きょうの 英語</div><ul class="en">${run.fixed.slice(0,6).map(s=>`<li>${s}</li>`).join('')}</ul>`:''}<div class="pay"><span>きゅうりょう</span><b>¥${pay.toLocaleString()}</b>${SK.any()?'<button class="btn seal">🌟 シールを あげる</button>':''}<button class="big">つぎへ</button></div>`);
+  const r=el('res',`<h2>${D.visit?'じゅぎょうさんかん おわり！':'じゅぎょう おわり！'}<span><i>${'★'.repeat(stars)}</i>${'★'.repeat(3-stars)}</span></h2><div style="font-size:1.25rem;margin-top:.4rem">クラスの りかい　${pc}%</div><div class="meter"><i></i></div>${run.fixed.length?`<div style="font-size:1.25rem">きょうの 英語</div><ul class="en">${run.fixed.slice(0,6).map(s=>`<li>${s}</li>`).join('')}</ul>`:''}<div class="pay"><span>きゅうりょう</span><b>${again?'れんしゅう':'¥'+pay.toLocaleString()}</b>${SK.any()?'<button class="btn seal">🌟 シールを あげる</button>':''}<button class="big">つぎへ</button></div>`);
   await wait(60);r.querySelector('.meter i').style.width=pc+'%';setTimeout(()=>sfx.coin(),900);if(stars===3)burst(['🌸','⭐','✨','🎉'],innerWidth*.75,innerHeight*.45,24);
   const bs=[...r.querySelectorAll('button')],i=await once(bs);sfx.tap();if(i<bs.length-1){T.g.visible=false;await SK.reward()}
 }
@@ -265,7 +265,7 @@ $('#full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():doc
 $('#home').onclick=()=>{sess++;music(false);slow=false;fx.innerHTML='';W.tdesk.visible=true;W.hide([]);title()};
 (async()=>{
   try{await Promise.all([document.fonts.load('40px Pook','A'),document.fonts.load("700 40px 'Zen Maru'",'友'),document.fonts.load("900 40px 'Zen Maru'",'海')])}catch{}
-  W=build($('#c'));const X={get W(){return W},get run(){return run},get SK(){return SK},el,ui,fx,once,wait,live,sfx,babble,music,shuffle,pickN,follow,clear,seat,burst,fit,save,store,rem,now:()=>OPEN?6:EX.now()};ART=makeArt(X);KL=makeClass(X);SK=makeStickers({get W(){return W},el,fx,once,wait,live,sfx,babble,music,follow,clear,seat,burst,fit,save,store,rem});SK.wear();EV=makeEvents({KL,note,cheer,progress,badge:hosBadge,...Object.fromEntries(Object.entries(Object.getOwnPropertyDescriptors(X)).filter(([,d])=>!d.get).map(([k,d])=>[k,d.value])),get W(){return W},get run(){return run}});EX=makeExtras({ART,testable:D=>J.testable(D),SK,KL,EV,get W(){return W},get run(){return run},el,ui,fx,once,wait,live,sfx,babble,music,shuffle,pickN,follow,clear,seat,burst,fit,save,store,choose,day,one,TASKS,TEACH,OPEN,set fast(v){slow=v}});
+  W=build($('#c'),save.cls);const X={get W(){return W},get run(){return run},get SK(){return SK},el,ui,fx,once,wait,live,sfx,babble,music,shuffle,pickN,follow,clear,seat,burst,fit,save,store,rem,now:()=>OPEN?6:EX.now()};ART=makeArt(X);KL=makeClass(X);SK=makeStickers({get W(){return W},el,fx,once,wait,live,sfx,babble,music,follow,clear,seat,burst,fit,save,store,rem});SK.wear();EV=makeEvents({KL,note,cheer,progress,badge:hosBadge,...Object.fromEntries(Object.entries(Object.getOwnPropertyDescriptors(X)).filter(([,d])=>!d.get).map(([k,d])=>[k,d.value])),get W(){return W},get run(){return run}});EX=makeExtras({ART,testable:D=>J.testable(D),SK,KL,EV,get W(){return W},get run(){return run},el,ui,fx,once,wait,live,sfx,babble,music,shuffle,pickN,follow,clear,seat,burst,fit,save,store,choose,day,one,TASKS,TEACH,OPEN,set fast(v){slow=v}});
   save.own.forEach(id=>DECOR.some(d=>d.id===id)&&!save.off.includes(id)&&W.decorate(id,true));if(save.outfit)W.dress(save.teacher,save.outfit);ART.pin();
   window.__EX=EX;EX.__one=(u,t)=>{sess++;fx.innerHTML='';slow=false;W.field(false);W.hunt(false);W.setStage(false);W.hide([]);EV.dress(null);seat();const D=DAYS.find(d=>d.id===u)||{...EVENTS.find(d=>d.id===u),grade:5};run=newRun(D);if(D.event)EV.dress(D.event);if(SPECIAL[t])return EV[t](D);return t==='review'?review(D):TASKS[t].go(D)};window.__SK=SK;window.__KL=KL;window.__ART=ART;window.__EV=EV;window.__EVENTS=EVENTS;window.__save=save;J=makeJobs({KL,ART,fx,save,store,fit,cheer,get W(){return W},get run(){return run},el,ui,once,wait,live,sfx,babble,shuffle,pickN,follow,clear,seat,burst,progress,badge:hosBadge,rem,note});setMute(save.mute);$('#mute').textContent=save.mute?'🔇':'🔊';window.__W=W;window.__run=()=>run;window.__classify=classify;window.__DAYS=DAYS;
   let last=performance.now(),acc=0,cnt=0,lvl=0,t=0,skip=0,warm=0;

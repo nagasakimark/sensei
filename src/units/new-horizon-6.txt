@@ -170,7 +170,7 @@ x It's *for* Australia. | from / to / on | 🥩 | 「～から」は from
 x It's from *cow*. | Australia / milk / farmer | 🐄 | 「国」を きいて いるよ
 ? Where are the bananas from? 🇵🇭 | この バナナは どこから？ | They're from the Philippines.
 x *It's* from the Philippines. | They're / I'm / He's | 🍌 | 2つ いじょうは They're
-x They're from the *monkey*. | Philippines / banana / zookeeper | 🐵 | 「国」を きいて いるよ
+x They're from the *lemon*. | Philippines / banana / zookeeper | 🍋 | 「国」を きいて いるよ
 ? What do you usually eat for breakfast? | 朝食に たいてい なにを 食べる？ | I usually eat rice and miso soup. / I usually eat bread.
 x I usually eat *mouse_soup*. | miso_soup / shoes / homework | 🐭 | ネズミの スープ！？
 x I usually *drink* bread. | eat / wear / read | 🍞 | パンは 食べる = eat
@@ -189,7 +189,7 @@ x It's a *festival*. | vegetable / family / violin | 🎆 | やさい = vegetabl
 = 🥕 | It's a vegetable. | It's a *table*. > vegetable / fruit / violin
 = 🍞 [朝食] | I eat bread for breakfast. | I *drink* bread for breakfast. > eat / wear / sleep
 = 🧦🇨🇳 | These socks are from China. | These *snacks* are from China. > socks / sacks / soup
-= 🍫 | q: Where is the chocolate from? | It's from Ghana. | *I'm* from Ghana. > It's / They're / You're
+= 🧀 | q: Where is the cheese from? | It's from France. | *I'm* from France. > It's / They're / You're
 h | Where is the salmon from? | この サケは どこから？ | It's from Norway. / It's for Norway. / It's a fish. | ～から = from
 h | What's 「ぶた肉」 in English? | 「ぶた肉」は 英語で なに？ | Pork. / Pig meat. / Fork. | ぶた肉 = pork、 牛肉 = beef
 h | What's 「とり肉」 in English? | 「とり肉」は 英語で なに？ | Chicken. / Kitchen. / Bird. | とり肉 = chicken、 kitchen は 台所

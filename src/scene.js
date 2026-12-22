@@ -1,6 +1,6 @@
 import * as T from 'three';
-import {paint,merge,rbox,VMAT,makeChar} from './char.js';
-import {STUDENTS,TEACHERS,PARENTS,PRINCIPAL} from './students.js';
+import {paint,merge,rbox,VMAT,makeChar,faceGeo} from './char.js';
+import {roster,TEACHERS,PARENTS,PRINCIPAL} from './students.js';
 import {decor,OUTFITS} from './decor.js';
 import {buildHall,HX} from './hall.js';
 export const V=(x,y,z)=>new T.Vector3(x,y,z);
@@ -22,7 +22,8 @@ function harbour(g,w,h){
   for(const x of[A,B]){g.lineWidth=8;g.beginPath();g.moveTo(x-13,h*.62);g.lineTo(x-4,h*.26);g.moveTo(x+13,h*.62);g.lineTo(x+4,h*.26);g.stroke();g.lineWidth=1.6;for(let k=1;k<10;k++)for(const d of[-1,1]){g.beginPath();g.moveTo(x,h*.27+k*3);g.lineTo(x+d*k*w*.0162,dy);g.stroke()}}
   g.fillStyle='#fff';g.beginPath();g.moveTo(w*.44,h*.68);g.lineTo(w*.58,h*.68);g.lineTo(w*.565,h*.715);g.lineTo(w*.45,h*.715);g.fill();g.fillRect(w*.47,h*.645,w*.07,h*.036);g.fillStyle='#e4573d';g.fillRect(w*.5,h*.615,w*.018,h*.032);
 }
-export function build(canvas){
+export function build(canvas,cls=0){
+  let duty=roster(cls);
   const R=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
   R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;
   const S=new T.Scene();S.background=new T.Color('#bfe6fa');const cam=new T.PerspectiveCamera(46,2,.1,60);
@@ -75,7 +76,7 @@ export function build(canvas){
   S.add(plane(4.98,1.4,boardT,0,1.74,F-.095,Math.PI));
   function board(a,b,extra){const g=boardC.getContext('2d'),w=1280,h=360;g.fillStyle='#2d6f56';g.fillRect(0,0,w,h);g.globalAlpha=.07;g.fillStyle='#fff';for(let i=0;i<9;i++){g.beginPath();g.ellipse((i*397)%w,(i*173)%h,190,26,-.2,0,7);g.fill()}g.globalAlpha=1;
     g.fillStyle='#fffdf2';g.textAlign='center';g.font='96px Pook,sans-serif';let z=96;while(g.measureText(a).width>820&&z>40)g.font=(z-=4)+'px Pook,sans-serif';g.fillText(a,w/2,165);g.font=`700 44px ${JP}`;g.fillStyle='#ffe37a';g.fillText(b||'',w/2,250);
-    g.fillStyle='#ff9db4';g.font=`700 30px ${JP}`;g.textAlign='right';g.fillText('日直　Mochi・Tofu',w-34,330);boardT.needsUpdate=true}
+    g.fillStyle='#ff9db4';g.font=`700 30px ${JP}`;g.textAlign='right';g.fillText(`日直　${duty[0].n}・${duty[1].n}`,w-34,330);boardT.needsUpdate=true}
   board('Hello!','');
   // chalk doodles that can be rubbed off: returns a wipe(x,y) that says how much is clean (0-1)
   function doodles(){const clean=document.createElement('canvas');clean.width=1280;clean.height=360;board('','');const cx=clean.getContext('2d');cx.drawImage(boardC,0,0);const g=boardC.getContext('2d');g.lineCap='round';g.lineJoin='round';
@@ -89,7 +90,7 @@ export function build(canvas){
     return(x,y)=>{g.save();g.beginPath();g.ellipse(x,y,84,58,0,0,7);g.clip();g.drawImage(clean,0,0);g.restore();boardT.needsUpdate=true;for(let i=0;i<32;i++)for(let j=0;j<9;j++)if(!n[j*32+i]&&((i*40+20-x)/92)**2+((j*40+20-y)/66)**2<1){n[j*32+i]=1;done++}return done/n.length}}
   const ray=new T.Raycaster(),bpl=new T.Plane(new T.Vector3(0,0,1),-(F-.095)),bhit=new T.Vector3();
   const boardXY=(px,py)=>{ray.setFromCamera({x:px/innerWidth*2-1,y:1-py/innerHeight*2},cam);if(!ray.ray.intersectPlane(bpl,bhit))return null;return[(.5-bhit.x/4.98)*1280,(.5-(bhit.y-1.74)/1.4)*360]};
-  const students=STUDENTS.map((s,i)=>{const c=makeChar(s);c.i=i;c.home=seats[i];c.g.position.set(seats[i][0],0,seats[i][1]);S.add(c.g);return c});
+  const students=roster(cls).map((s,i)=>{const c=makeChar(s);c.i=i;c.home=seats[i];c.g.position.set(seats[i][0],0,seats[i][1]);S.add(c.g);return c});
   const teachers=TEACHERS.map((s,i)=>{const c=makeChar(s);c.g.rotation.y=Math.PI;c.g.visible=false;S.add(c.g);return c});
   // parents and the principal, for open class days
   let guests=null,stage=false,scale=1;
@@ -143,10 +144,12 @@ export function build(canvas){
   function frame(t,dt,dry){size();if(k<1){k=Math.min(1,k+dt/dur);const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cur.p.lerpVectors(from.p,to.p,e);cur.l.lerpVectors(from.l,to.l,e)}
     cam.position.copy(cur.p);cam.lookAt(cur.l);const front=cur.l.z>3&&cur.l.x>-20&&!stage;
     for(const c of students){c.g.visible=!front&&!hideFor.includes(c);if(c.g.visible)c.update(t,dt)}students.forEach((c,i)=>{const h=shades[i],on=Math.abs(c.g.position.x)>20;h.visible=on;if(on)h.position.set(c.g.position.x,.02,c.g.position.z)});for(const c of teachers)if(c.g.visible)c.update(t,dt);if(guests&&guests[0].g.visible&&!front)for(const c of guests)c.update(t,dt);cam.updateMatrixWorld();if(!dry)R.render(S,cam)}
+  // graduation day has passed: twelve new students take the seats
+  function newClass(n){duty=roster(n);duty.forEach((s,i)=>{const o=students[i];S.remove(o.g);o.g.traverse(m=>m.geometry&&m.geometry.dispose&&m.geometry!==faceGeo&&m.geometry.dispose());const c=makeChar(s);c.i=i;c.home=seats[i];c.g.position.set(seats[i][0],0,seats[i][1]);c.g.scale.setScalar(scale);S.add(c.g);students[i]=c});for(const k in photos)delete photos[k];hideFor=[];R.shadowMap.needsUpdate=true}
   // a little photo of one student, for thank-you cards
   const photos={};function photo(i){if(photos[i])return photos[i];const c=students[i],m=c.mood,p=c.pose,vis=students.map(o=>o.g.visible),pos=c.g.position.clone(),A=cam.aspect;students.forEach(o=>o.g.visible=o===c);if(guests)guests.forEach(o=>o.g.visible=false);
     c.g.position.set(c.home[0],0,c.home[1]);c.setPose('stand');c.face('happy');c.head.rotation.set(0,.12,.06);const y=1.18*scale;cam.position.set(c.home[0]+.1,y+.12,c.home[1]+1.25);cam.lookAt(c.home[0],y,c.home[1]);cam.updateMatrixWorld();R.render(S,cam);
     const e=document.createElement('canvas');e.width=e.height=220;const w=R.domElement.width,h=R.domElement.height,s=Math.min(w,h);e.getContext('2d').drawImage(R.domElement,(w-s)/2,(h-s)/2,s,s,0,0,220,220);students.forEach((o,k)=>o.g.visible=vis[k]);c.setPose(p);c.face(m);c.g.position.copy(pos);return photos[i]=e.toDataURL('image/jpeg',.85)}
   R.shadowMap.needsUpdate=true;
-  return{pin,field,props,track,hunt,SPOTS,project,parents,decorate,dress,setGrade,photo,setStage:v=>{stage=v},R,S,cam,students,teachers,views,frame,headPos,hide:l=>{hideFor=l},board,doodles,boardXY,quality,shadows:v=>{R.shadowMap.enabled=v;sun.castShadow=v;S.traverse(o=>{if(o.material)o.material.needsUpdate=true})},tdesk};
+  return{newClass,pin,field,props,track,hunt,SPOTS,project,parents,decorate,dress,setGrade,photo,setStage:v=>{stage=v},R,S,cam,students,teachers,views,frame,headPos,hide:l=>{hideFor=l},board,doodles,boardXY,quality,shadows:v=>{R.shadowMap.enabled=v;sun.castShadow=v;S.traverse(o=>{if(o.material)o.material.needsUpdate=true})},tdesk};
 }

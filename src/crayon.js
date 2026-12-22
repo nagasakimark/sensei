@@ -41,7 +41,7 @@ export function artist(cv,seed,i=0,w=W,h=H){
     if(st.bg==='rainbow'){['#e2473c','#ff9a2e','#ffd23f','#5cbf5a','#3a86d8','#8d5bd0'].forEach((c,n)=>{const p=[];for(let a=0;a<=16;a++){const t=Math.PI+a/16*Math.PI;p.push(w/2+Math.cos(t)*(205-n*12),138+Math.sin(t)*(124-n*11))}line(p,c,10)})}
     else for(let n=0;n<5;n++){const x=X(n*142+J(20)),y=62+J(26);({hearts:()=>heart(x,y,1+R()*.4,['#ff6f91','#ff9db4','#e2473c'][n%3]),stars:()=>star(x,y,.9+R()*.4,['#ffc928','#ff9a2e','#8fd0f0'][n%3]),clouds:()=>n%2||cloud(x+20,y+8,1.2),flowers:()=>n%2?heart(x,y,.8):cloud(x,y,1),birds:()=>{const b=box(x,y,1);b.l([-20,-6,-8,-14,0,0,8,-14,20,-6],INK,.9)}})[st.bg]()}
   }
-  function ground(night){const y=h-112,p=[0,y];for(let x=0;x<=w;x+=30)p.push(x,y+Math.sin(x/90+seed)*7+J(4));scrib([...p,w,h-62,0,h-62],night?'#9b7ad0':'#7cc65a',10,11,.05);for(let n=0;n<16;n++){const x=n*58+J(20);line([x,y+4,x+J(6),y-16],night?'#7f5cc0':'#4fa544',6)}if(st.bg==='flowers'||seed%3===0)for(const x of[70,w-60])flower(x+J(20),y+14,1.05,['#ff8fb1','#8d5bd0','#ff9a2e'][seed%3])}
+  function ground(night,w=cv.width){const y=h-112,p=[0,y];for(let x=0;x<=w;x+=30)p.push(x,y+Math.sin(x/90+seed)*7+J(4));scrib([...p,w,h-62,0,h-62],night?'#9b7ad0':'#7cc65a',10,11,.05);for(let n=0;n*58<w-20;n++){const x=n*58+J(20);line([x,y+4,x+J(6),y-16],night?'#7f5cc0':'#4fa544',6)}if(st.bg==='flowers'||seed%3===0)for(const x of[70,w-60])flower(x+J(20),y+14,1.05,['#ff8fb1','#8d5bd0','#ff9a2e'][seed%3])}
   function done(){g.globalAlpha=1;g.globalCompositeOperation='destination-out';g.fillStyle=g.createPattern(noise(),'repeat');g.fillRect(0,0,w,h);const o=cv.getContext('2d');o.fillStyle='#fffdf6';o.fillRect(0,0,w,h);o.fillStyle='#e9e2cf';for(let n=0;n<500;n++)o.fillRect(R()*w,R()*h,1.4,1.4);o.drawImage(L,0,0);return cv}
   return{box,line,scrib,ring,text,person,heart,star,flower,cloud,sky,ground,done,R,J,st,w,h};
 }
@@ -81,7 +81,6 @@ export const THINGS={
  bear:m=>{m.e(-26,-28,12,12,B);m.e(26,-28,12,12,B);m.e(0,0,35,32,B);eyes(m,0,-6,13);m.e(0,10,14,11,n);m.e(0,5,5,4,K);grin(m,0,9,6)},
  bird:m=>{m.e(-4,4,34,24,s);m.e(24,-20,16,15,s);m.p([38,-22,54,-17,38,-12],o);m.e(27,-23,2.6,3,K);m.e(-10,2,18,11,b,K,.3);m.p([-36,2,-58,-10,-54,12],b);m.l([-8,28,-10,44],o,1.2);m.l([6,28,6,44],o,1.2)},
  elephant:m=>{m.e(-12,4,38,28,gy);m.e(24,-14,24,22,gy);m.e(12,-12,14,19,'#c3ccd6');m.l([44,-10,54,14,46,34,54,38],gy,3.4);m.e(32,-18,2.6,3.4,K);for(const d of[-34,-14,8])m.p([d-7,28,d+7,28,d+7,50,d-7,50],gy);m.l([-50,0,-60,18],K)},
- monkey:m=>{m.e(-36,0,12,13,n);m.e(36,0,12,13,n);m.e(0,-2,34,33,B);m.e(0,6,25,23,n);eyes(m,0,-2,9);m.e(0,8,2,2,K);grin(m,0,12,11)},
  penguin:m=>{m.e(0,6,30,42,K);m.e(0,14,20,30,w0);m.e(-30,10,8,24,K,K,.35);m.e(30,10,8,24,K,K,-.35);m.e(-9,-18,6,7,w0);m.e(9,-18,6,7,w0);m.e(-8,-17,2,3,K);m.e(8,-17,2,3,K);m.p([-7,-9,7,-9,0,0],o);m.e(-12,50,11,5,o);m.e(12,50,11,5,o)},
  koala:m=>{m.e(-32,-20,18,17,gy);m.e(32,-20,18,17,gy);m.e(-32,-18,9,8,p,null);m.e(32,-18,9,8,p,null);m.e(0,2,33,30,gy);eyes(m,0,-4,14);m.e(0,4,7,12,K);grin(m,0,18,6)},
  panda:m=>{m.e(-26,-28,12,12,K);m.e(26,-28,12,12,K);m.e(0,0,36,32,null);m.e(-14,-4,9,11,K,K,.4);m.e(14,-4,9,11,K,K,-.4);m.e(-13,-4,2.5,3,w0,w0);m.e(13,-4,2.5,3,w0,w0);m.e(0,9,5,4,K);grin(m,0,12,7);m.l([44,44,48,-30],G,2);m.e(56,-24,10,4,G,G,-.5);m.e(40,-8,9,4,G,G,.5)},

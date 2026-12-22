@@ -1,7 +1,7 @@
 // The six special days: school events and holidays. Each has one game of its own; the English is in units/special-days.txt.
 import {SHEETS,sheetView} from './stickers.js';
 export const COSTUME={sports:['red'],trip:[],festival:['party','cat','flower','wizard','frog','crown'],halloween:['witch','ghost','pumpkin','cat','wizard','dragon'],christmas:['santa','deer'],easter:['bunny','chick','flower']};
-const NAME={witch:'a witch',ghost:'a ghost',pumpkin:'a pumpkin',cat:'a black cat',wizard:'a wizard',dragon:'a dragon'};
+const NAME={witch:'a witch',ghost:'a ghost',pumpkin:'a pumpkin',cat:'a cat',wizard:'a wizard',dragon:'a dragon'};
 const NUM=['zero','one','two','three','four','five'],cap=s=>s[0].toUpperCase()+s.slice(1);
 export function makeEvents(h){
   const {el,ui,fx,once,wait,live,sfx,babble,shuffle,pickN,follow,clear,seat,burst,progress,badge,fit,cheer,save,store}=h,W=()=>h.W;

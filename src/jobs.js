@@ -71,11 +71,11 @@ export function makeJobs(h){
   // The class quiz: no clues, only what the player has found out by talking.
   async function friends(){
     const W=h.W,K=h.KL,know=c=>FACTS.filter(f=>K.known(c).includes(f.k)),ks=shuffle(W.students.filter(c=>know(c).length>1));if(ks.length<3)return false;
-    const val=(f,c)=>own(f,c.i)[1];let pick=null;for(const c of ks){const fs=pickN(know(c),2),kids=[c,...ks.filter(o=>o!==c&&fs.some(f=>val(f,o)!==val(f,c)))].slice(0,4);if(kids.length>2){pick={c,fs,kids:shuffle(kids)};break}}if(!pick)return false;
+    const val=(f,c)=>own(f,c.s)[1];let pick=null;for(const c of ks){const fs=pickN(know(c),2),kids=[c,...ks.filter(o=>o!==c&&fs.some(f=>val(f,o)!==val(f,c)))].slice(0,4);if(kids.length>2){pick={c,fs,kids:shuffle(kids)};break}}if(!pick)return false;
     const{c,fs,kids}=pick;W.views.lineup(.5);W.hide(W.students.filter(s=>!kids.includes(s)));kids.forEach((k,i)=>{k.setPose('stand');k.g.position.set((i-(kids.length-1)/2)*1.14,0,2);k.hop=1});
     const P=el('slip',`<div>なまえ <u>？</u></div><p class="en">${fs.map(f=>`<span>${says(f,val(f,c))}</span>`).join('')}<b>Who am I?</b></p>`);fit(P,.94);sfx.paper();const tip=el('tip top','ヒントなし！ みんなと 話した ことを 思い出そう');
     const bs=kids.map(k=>{const b=el('think',`<div class="nm en">${k.s.n}</div>`,ui,'button');follow(b,k,.4,9);return b});let miss=0;h.run.total++;const w=window.__t=kids.indexOf(c);
-    await live(new Promise(r=>bs.forEach((b,i)=>b.onclick=()=>{if(b.classList.contains('no'))return;if(i===w)return r();miss++;sfx.bad();b.classList.add('no');kids[i].shake=.6;bs.forEach((b,j)=>b.innerHTML='<div>'+fs.map(f=>{const o=own(f,kids[j].i),k=K.known(kids[j]).includes(f.k);return`<span class="chip y s"><i>${k?o[0].length>4?f.icon:o[0]:'？'}</i>${k?o[1].split(' ').slice(-1)[0]:''}</span>`}).join('')+'</div>');tip.textContent='ノートを 見て みよう'})));
+    await live(new Promise(r=>bs.forEach((b,i)=>b.onclick=()=>{if(b.classList.contains('no'))return;if(i===w)return r();miss++;sfx.bad();b.classList.add('no');kids[i].shake=.6;bs.forEach((b,j)=>b.innerHTML='<div>'+fs.map(f=>{const o=own(f,kids[j].s),k=K.known(kids[j]).includes(f.k);return`<span class="chip y s"><i>${k?o[0].length>4?f.icon:o[0]:'？'}</i>${k?o[1].split(' ').slice(-1)[0]:''}</span>`}).join('')+'</div>');tip.textContent='ノートを 見て みよう'})));
     if(!miss){h.run.got++;h.run.bonus+=300;cheer()}tip.remove();P.querySelector('u').innerHTML=`<em class="en">${c.s.n}</em>`;bs.forEach(b=>b.remove());c.setPose('cheer');c.face('happy');c.hop=1;sfx.good();const p=W.headPos(c,0);burst(['💛','✨'],p.x,p.y,14);const t=el('bubble en','You know me!');follow(t,c,.4,7);babble('you know me',c.s.pit);await wait(1900);t.remove();return true;
   }
 
@@ -104,7 +104,7 @@ export function makeJobs(h){
     W.board('','');sfx.good();burst(['✨'],innerWidth/2,innerHeight/2,14);pad.remove();er.remove();tip.remove();await wait(600);
     const list=[...pickN(D.board.filter(b=>!b.extra),1),...pickN(D.board.filter(b=>b.extra),2)];
     for(let n=0;n<3;n++){
-      W.board('','');const S=list[n],tk=parse(S.s),end=tk.at(-1).post,words=tk.map(t=>t.t);clear();el('prog',progress('こくばん',4,n+1));badge();
+      W.board('','');const L0=list[n],who=W.students[n].s.n,S={...L0,s:named(L0.s,who),ja:named(L0.ja,who)},tk=parse(S.s),end=tk.at(-1).post,words=tk.map(t=>t.t);clear();el('prog',progress('こくばん',4,n+1));badge();
       const B=el('chalk',`<small>${S.ja}</small><div class="slots en">${words.map(()=>'<span></span>').join('')}<b>${end}</b></div>`),sl=[...B.querySelectorAll('span')];
       const miss=await order(B,sl,words,S.extra,n===0);
       if(!miss){h.run.got++;cheer()}else h.note(S.s);B.remove();W.board(S.s,S.ja);sfx.good();burst(['✨','⭐'],innerWidth/2,innerHeight*.45,12);[.8,1,1.25].forEach(p=>babble(S.s,p));const t=el('tip','みんなで よもう！');await wait(2300);t.remove();
@@ -118,11 +118,11 @@ export function makeJobs(h){
   const testable=D=>D.ask.filter(askable);
   const line=(w,x)=>w.s.replace(/\*[^*]+\*/,x).replace(/_/g,' ');
   async function makeTest(D){
-    const W=h.W,qs=pickN(testable(D),2),made=[],P=k=>{el('prog',progress('テストづくり',4,k));badge()},nm=t=>named(t,'Mochi');
+    const W=h.W,qs=pickN(testable(D),2),made=[],P=k=>{el('prog',progress('テストづくり',4,k));badge()},nm=t=>named(t,W.students[0].s.n);
     clear();seat();W.tdesk.visible=false;W.board('','');W.views.wall(.8);
     const e=el('intro',`<small>テストづくり</small><h2>きみが テストを つくる！</h2><p>① しつもんを つくる　② 正しい 答えを えらぶ<br>③ <b style="color:var(--ok)">ひっかけの 答え</b>を つくる</p>`);await once([el('big','つくる！',e,'button')]);sfx.tap();
     for(let n=0;n<qs.length;n++){
-      const Q=qs[n],w=shuffle(Q.wrong)[0],right=nm(line(w,w.cards[0])),tk=parse(Q.q),words=tk.map(t=>t.t);clear();P(n*2);
+      const Q=qs[n],w=shuffle(Q.wrong)[0],right=nm(line(w,w.cards[0])),tk=parse(Q.q),words=tk.map(t=>t.t);clear();W.board('','');P(n*2);
       // 1. the question
       const decoy=['is','do','what','you','like','can','are'].find(x=>!words.some(v=>v.toLowerCase()===x)),B=el('chalk',`<small>${Q.ja.replace(/[？?]$/,'')}？</small><div class="slots en">${words.map(()=>'<span></span>').join('')}<b>?</b></div>`);
       let miss=await order(B,[...B.querySelectorAll('span')],words,words.length<7?decoy:null,n===0);if(!miss)h.run.got++;B.remove();W.board(Q.q,Q.ja);sfx.good();babble(Q.q,.8);await wait(900);
@@ -169,13 +169,13 @@ export function makeJobs(h){
     for(let n=0;n<2;n++){
       const ch=[...news,...olds].slice(0,3),p=el('panel',`<p>${c.s.n} さんに 聞いて みよう　${n+1}/2</p>`),qb=ch.map(f=>el('ask1',`<i>${f.icon}</i><span><b class="en">${f.q}</b><small>${f.ja}</small></span>`,p,'button')),f=ch[await once(qb)];sfx.tap();p.remove();last=f;
       const mine=fit(el('mine en',f.q),.5);babble(f.q,.8);c.face('think');await wait(1300);mine.remove();
-      const o=own(f,c.i),t=says(f,o[1]),b=fit(el('bubble en',t),.6);follow(b,c,.36,5);c.face('talk');await wait(babble(t,c.s.pit)+200);c.face('normal');
+      const o=own(f,c.s),t=says(f,o[1]),b=fit(el('bubble en',t),.6);follow(b,c,.36,5);c.face('talk');await wait(babble(t,c.s.pit)+200);c.face('normal');
       const p2=el('panel',`<p>📒 ノートに メモしよう。 どれかな？</p><div class="pics"></div>`),opt=shuffle([o,...pickN(f.all.filter(x=>x!==o),3)]),pb=opt.map(x=>el('pic1'+(x[0].length>3&&/\d/.test(x[0])?' num':''),x[0],p2.lastChild,'button'));let miss=0;h.run.total++;window.__t=o[0];
       await live(new Promise(r=>pb.forEach((e,i)=>e.onclick=()=>{if(opt[i]===o)return r();miss++;sfx.bad();e.classList.add('no');c.shake=.5;babble(t,c.s.pit)})));if(!miss)h.run.got++;
       const fresh=K.learnFact(c,f);sfx.pen();c.face('happy');c.hop=1;b.remove();p2.innerHTML=`<p>📒 ${fresh?'あたらしい ことが わかった！':'おぼえて いたね！'}</p><div class="memo"><i>${o[0]}</i><b class="en">${o[1]}</b></div>`;burst(fresh?['📒','✨']:['✨'],innerWidth*.72,innerHeight*.6,8);const i=news.indexOf(f);if(i>=0)news.splice(i,1);else olds.splice(olds.indexOf(f),1);await wait(1500);p2.remove();
     }
     // now the student asks, and any answer is right. The class remembers it.
-    const nw=h.ART.open(D.grade);if(nw.length&&!nw.includes(last))last=shuffle(nw)[0];const b=el('bubble en',last.q);follow(b,c,.36,5);c.face('talk');babble(last.q,c.s.pit);await wait(700);c.face('normal');const mineO=own(last,c.i),opt=shuffle([mineO,...pickN(last.all.filter(x=>x!==mineO),3)]),p=el('panel',`<p>こんどは きみの 番！ 自由に こたえよう</p>`),ab=opt.map(x=>el('ask1',`<i class="${/^[\d:/]+$/.test(x[0])?'num':''}">${x[0]}</i><span><b class="en">${says(last,x[1])}</b></span>`,p,'button')),x=opt[await once(ab)];sfx.tap();p.remove();b.remove();
+    const nw=h.ART.open(D.grade);if(nw.length&&!nw.includes(last))last=shuffle(nw)[0];const b=el('bubble en',last.q);follow(b,c,.36,5);c.face('talk');babble(last.q,c.s.pit);await wait(700);c.face('normal');const mineO=own(last,c.s),opt=shuffle([mineO,...pickN(last.all.filter(x=>x!==mineO),3)]),p=el('panel',`<p>こんどは きみの 番！ 自由に こたえよう</p>`),ab=opt.map(x=>el('ask1',`<i class="${/^[\d:/]+$/.test(x[0])?'num':''}">${x[0]}</i><span><b class="en">${says(last,x[1])}</b></span>`,p,'button')),x=opt[await once(ab)];sfx.tap();p.remove();b.remove();
     const me=fit(el('mine en',says(last,x[1])),.5);babble(says(last,x[1]),.8);h.ART.tell(last,x,c);await wait(1100);const same=x===mineO,r=el('bubble en',same?'Really? Me, too!':['Oh, nice!','That\'s cool!','Good!'][Math.random()*3|0]);follow(r,c,.36,5);c.face('happy');c.setPose('cheer');c.hop=1;babble(same?'me too':'nice',c.s.pit);sfx.good();if(same)burst(['💛','✨'],innerWidth*.4,innerHeight*.45,12);await wait(1700);me.remove();r.remove();h.run.bonus+=200;
   }
 

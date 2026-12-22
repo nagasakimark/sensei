@@ -32,7 +32,7 @@ export function makeStickers(h){
   // hand one over: stock goes down, the student's book fills up, and the student answers in English
   function give(c,s,k){
     save.seals[s.id][k]--;const b=book(c);b.n++;b.l.push([s.id,k]);if(b.l.length>18)b.l.shift();store.set(save);
-    const f=sheet(FAVE[c.i]),love=s===f||s.gold||s.ev;c.badge(s.d[k][0],s.c);c.face('happy');c.hop=1;c.setPose(love?'cheer':'wave');sfx.stamp();if(love)sfx.fan();else sfx.good();
+    const f=sheet(FAVE[(c.s.p+c.s.cls)%12]),love=s===f||s.gold||s.ev;c.badge(s.d[k][0],s.c);c.face('happy');c.hop=1;c.setPose(love?'cheer':'wave');sfx.stamp();if(love)sfx.fan();else sfx.good();
     const t=s.gold||s.ev?'Wow! Thank you, Sensei!':love?`Wow! I love ${f.like}!`:`Thank you! I like ${f.like}.`;babble(t,c.s.pit);return{t,love};
   }
   // the tray: sheets along the top, four stickers below. pick(s,k,event) runs on pointer down

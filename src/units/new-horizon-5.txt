@@ -30,7 +30,7 @@ h | What's 「図工」 in English? | 「図工」は 英語で なに？ | Arts
 h | How do you spell 'blue'? | blue は どう つづる？ | B-L-U-E. / B-R-U-E. / B-L-O-O. | blue は L だよ
 h | What's 「社会」 in English? | 「社会」は 英語で なに？ | Social studies. / Science. / Calligraphy. | 社会 = social studies、 science は 理科
 w I like {w}. | I don't like {w}. | すき | にがて | ➗ math, 🎵 music, 🧪 science, 🎨 arts_and_crafts, 🍝 spaghetti, 🥦 broccoli, 🏓 table_tennis, 🏐 volleyball, 🍦 ice_cream, 🟣 purple
-b My name is Mochi. | わたしの 名前は Mochi です。
+b My name is {n}. | わたしの 名前は {n} です。
 b How do you spell your name? | あなたの 名前は どう つづりますか。 | is
 b What subject do you like? | あなたは どんな 教科が すきですか。 | food
 b I don't like carrots. | わたしは にんじんが すきでは ありません。 | not

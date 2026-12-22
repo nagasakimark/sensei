@@ -40,9 +40,12 @@ function drawFace(kind){
   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return new T.MeshLambertMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
 }
 export const faceMat=k=>faceMats[k]||(faceMats[k]=drawFace(k));
-const faceGeo=(()=>{const g=new T.SphereGeometry(.303,18,14,Math.PI/2-.95,1.9,Math.PI/2-.72,1.62);g.scale(1,.95,.96);return g})();
+export const faceGeo=(()=>{const g=new T.SphereGeometry(.303,18,14,Math.PI/2-.95,1.9,Math.PI/2-.72,1.62);g.scale(1,.95,.96);return g})();
 
-function hairGeo(s){
+// Where each hat's edge sits on the head: height, then how far it tips back. Hair above that line is pressed flat under the hat.
+const FIT={red:[.02,.45],white:[.02,.45],cat:null,santa:[.1,.18],chef:[.16,.1],happi:[.07,.12],wizard:[.13,.12],witch:[.13,.12],dragon:[.02,.45],space:[.04,.4],crown:[.2,.12],ghost:[-.02,.5],pumpkin:[.13,0],deer:[.075,.2],bunny:[.075,.2],chick:[.02,.45],flower:[.12,.05],party:[.2,.1],frog:[.02,.45]};
+function tuck(geo,id){const f=FIT[id];if(!f)return geo;const p=geo.attributes.position,c=Math.cos(f[1]),q=Math.sin(f[1]);for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(y*c-z*q>f[0]){const d=Math.hypot(x,y,z);if(d>.312)p.setXYZ(i,x*.312/d,y*.312/d,z*.312/d)}}p.needsUpdate=true;return geo}
+function hairGeo(s,low){
   const h=s.hair,o=[];const shell=(len,tilt,r=.326,sy=1)=>o.push(paint(new T.SphereGeometry(r,22,12,0,Math.PI*2,0,len),h,0,.015,-.012,-tilt,0,0,1,sy,1));
   const bang=(n,w,y,drop,len=.12)=>{for(let i=0;i<n;i++){const a=(i/(n-1)-.5)*w;o.push(paint(sph(.075,8,7),h,Math.sin(a)*.275,y-Math.abs(a)*drop,Math.cos(a)*.262,-.35,a,0,1.05,len/.075,.62))}};
   switch(s.style){
@@ -50,10 +53,10 @@ function hairGeo(s){
    case'bowl':shell(1.66,.36,.336);bang(7,1.9,.205,.0,.085);break;
    case'spiky':shell(1.5,.52);for(let i=0;i<5;i++){const a=(i/4-.5)*1.5;o.push(paint(new T.ConeGeometry(.07,.17,6),h,Math.sin(a)*.25,.19,Math.cos(a)*.25,Math.PI-.35,0,a*.5))}for(let i=0;i<13;i++){const a=i*2.4,r=.06+.17*Math.sqrt(i/13);o.push(paint(new T.ConeGeometry(.075,.2,6),h,Math.cos(a)*r,.3-r*.35,Math.sin(a)*r-.05,Math.sin(a)*r*3.2,0,-Math.cos(a)*r*3.2))}break;
    case'bob':shell(1.66,.4,.338);bang(6,1.7,.21,.01,.085);for(const x of[-1,1])o.push(paint(sph(.12,10,8),h,x*.27,-.09,-.03,0,0,x*.12,.75,1.6,1.35));o.push(paint(sph(.26,14,10),h,0,-.08,-.14,0,0,0,1.1,1.0,.8));break;
-   case'long':shell(1.66,.4,.336);bang(6,1.7,.21,.01,.085);for(const x of[-1,1])o.push(paint(cap(.075,.34),h,x*.27,-.2,-.0,0,0,x*.05,1,1,1.2));o.push(paint(rbox(.5,.62,.2,.1),h,0,-.22,-.2));o.push(paint(rbox(.15,.07,.05,.02),s.acc,.23,.22,.12,0,.9,-.5));break;
-   case'pony':shell(1.55,.48);for(const d of[-1,1])o.push(paint(sph(.15,10,8),h,d*.13,.215,.17,-.5,d*.5,d*-.55,1.15,.5,.75));o.push(paint(new T.TorusGeometry(.06,.025,6,10),s.acc,0,.2,-.29,.7,0,0));o.push(paint(sph(.13,12,10),h,0,.07,-.42,.5,0,0,.85,1.75,.85));break;
-   case'twin':shell(1.55,.46);bang(4,1.0,.205,.0,.085);for(const x of[-1,1]){o.push(paint(new T.TorusGeometry(.05,.024,6,10),s.acc,x*.3,.1,-.08,0,Math.PI/2,0));o.push(paint(sph(.11,12,10),h,x*.4,-.04,-.08,0,0,x*.4,.85,1.7,.85))}break;
-   case'bun':shell(1.66,.38);bang(5,1.6,.205,.01,.08);for(const x of[-1,1]){o.push(paint(sph(.12,12,10),h,x*.2,.29,-.06));o.push(paint(new T.TorusGeometry(.075,.02,6,12),s.acc,x*.165,.24,-.05,1.2,x*.7,0))}break;
+   case'long':shell(1.66,.4,.336);bang(6,1.7,.21,.01,.085);for(const x of[-1,1])o.push(paint(cap(.075,.34),h,x*.27,-.2,-.0,0,0,x*.05,1,1,1.2));o.push(paint(rbox(.5,.62,.2,.1),h,0,-.22,-.2));o.push(paint(rbox(.15,.07,.05,.02),s.acc,low?.3:.23,low?.0:.22,.12,0,.9,-.5));break;
+   case'pony':shell(1.55,.48);for(const d of[-1,1])o.push(paint(sph(.15,10,8),h,d*.13,.215,.17,-.5,d*.5,d*-.55,1.15,.5,.75));o.push(paint(new T.TorusGeometry(.06,.025,6,10),s.acc,0,low?-.08:.2,low?-.31:-.29,.7,0,0));o.push(paint(sph(.13,12,10),h,0,low?-.22:.07,-.42,.5,0,0,.85,1.75,.85));break;
+   case'twin':shell(1.55,.46);bang(4,1.0,.205,.0,.085);for(const x of[-1,1]){o.push(paint(new T.TorusGeometry(.05,.024,6,10),s.acc,x*.3,low?-.02:.1,-.08,0,Math.PI/2,0));o.push(paint(sph(.11,12,10),h,x*.4,low?-.16:-.04,-.08,0,0,x*.4,.85,1.7,.85))}break;
+   case'bun':shell(1.66,.38);bang(5,1.6,.205,.01,.08);for(const x of[-1,1]){o.push(paint(sph(.12,12,10),h,x*(low?.27:.2),low?-.12:.29,low?-.17:-.06));o.push(paint(new T.TorusGeometry(.075,.02,6,12),s.acc,x*(low?.25:.165),low?-.09:.24,low?-.14:-.05,1.2,x*.7,0))}break;
    case'curly':for(let i=0;i<34;i++){const y=1-(i/33)*1.05,r=Math.sqrt(Math.max(0,1-y*y)),a=i*2.39996,x=Math.cos(a)*r,z=Math.sin(a)*r;if(z>.45&&y<.52)continue;o.push(paint(sph(.105,8,7),h,x*.28,y*.28+.03,z*.27-.02))}shell(1.6,.42,.31);break;
   }
   if(s.capc){o.push(paint(new T.SphereGeometry(.345,20,10,0,Math.PI*2,0,1.35),s.capc,0,.05,-.01,-.2,0,0));o.push(paint(new T.CylinderGeometry(.21,.21,.03,18),s.capc,0,.17,.27,.12,0,0,1,1,.85));o.push(paint(sph(.035,8,6),'#ffffff',0,.39,-.07))}
@@ -80,19 +83,19 @@ export function makeChar(s){
     const m=mk([paint(cap(.052,.09),s.top,0,-.05,0),paint(cap(.042,al),A?s.top:s.skin,0,-.07-al/2,0),paint(sph(.06,10,8),s.skin,0,-.12-al,0)]);p.add(m);body.add(p);return p};
   const aL=arm(1),aR=arm(-1);
   const head=new T.Group();head.position.set(0,th+.36,0);body.add(head);
-  const hp=[paint(sph(.3,26,20),s.skin,0,0,0,0,0,0,1,.95,.96)];
-  for(const x of[-1,1])hp.push(paint(sph(.06,10,8),s.skin,x*.295,-.03,0,0,0,0,.6,1,.9));
-  hp.push(paint(sph(.022,8,6),s.skin,0,-.045,.298),...hairGeo(s));
-  if(s.glasses)for(const x of[-1,1]){hp.push(paint(new T.TorusGeometry(.083,.013,6,20),s.glasses,x*.112,-.005,.292,0,x*.36,0));hp.push(paint(cap(.01,.16),s.glasses,x*.262,.01,.13,Math.PI/2,0,0))}
-  if(s.glasses)hp.push(paint(cap(.01,.04),s.glasses,0,0,.312,0,0,Math.PI/2));
-  if(s.hat)hat(s.hat,(g,c,...a)=>hp.push(paint(g,c,...a)));
-  const hm=new T.Mesh(merge(hp),VMAT);hm.castShadow=true;head.add(hm);
+  const headGeo=id=>{const skin=[paint(sph(.3,26,20),s.skin,0,0,0,0,0,0,1,.95,.96),paint(sph(.022,8,6),s.skin,0,-.045,.298)];for(const x of[-1,1])skin.push(paint(sph(.06,10,8),s.skin,x*.295,-.03,0,0,0,0,.6,1,.9));
+    const hp=[...skin,...hairGeo(id?{...s,capc:null}:s,id&&FIT[id]).map(g=>id?tuck(g,id):g)];
+    if(s.glasses)for(const x of[-1,1]){hp.push(paint(new T.TorusGeometry(.083,.013,6,20),s.glasses,x*.112,-.005,.292,0,x*.36,0));hp.push(paint(cap(.01,.16),s.glasses,x*.262,.01,.13,Math.PI/2,0,0))}
+    if(s.glasses)hp.push(paint(cap(.01,.04),s.glasses,0,0,.312,0,0,Math.PI/2));
+    if(id){const l=[];hat(id,(g,c,...a)=>l.push(paint(g,c,...a)));const m=new T.Matrix4().makeScale(1.05,1.05,1.05);l.forEach(g=>hp.push(g.applyMatrix4(m)))}
+    return merge(hp)};
+  const hm=new T.Mesh(headGeo(s.hat),VMAT);hm.castShadow=true;head.add(hm);let plain=null;
   const face=new T.Mesh(faceGeo,faceMat('normal'));face.renderOrder=2;head.add(face);
   // the newest sticker, worn on the shirt
   let bm=null;function badge(em,col){const cv=document.createElement('canvas');cv.width=cv.height=96;const x=cv.getContext('2d');x.fillStyle='#fff';x.beginPath();x.arc(48,48,46,0,7);x.fill();x.lineWidth=6;x.strokeStyle=col;x.beginPath();x.arc(48,48,39,0,7);x.stroke();x.font='50px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(em,48,52);
     const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;if(!bm){bm=new T.Mesh(new T.PlaneGeometry(.15,.15),new T.MeshLambertMaterial({transparent:true}));bm.position.set(.05,th-.075,bw*.8);bm.rotation.set(-.12,.3,0);body.add(bm)}bm.material.map?.dispose();bm.material.map=t;bm.material.needsUpdate=true}
   const st={g,body,head,aL,aR,s,mood:'normal',pose:'sit',ph:Math.random()*9,blink:Math.random()*4,hop:0,shake:0,badge,hat:null,
-    wear(id){if(st.hat===id)return;st.hat=id;if(st.hm){head.remove(st.hm);st.hm.geometry.dispose();st.hm=null}if(!id)return;const l=[];hat(id,(g,c,...a)=>l.push(paint(g,c,...a)));st.hm=new T.Mesh(merge(l),VMAT);st.hm.scale.setScalar(1.075);st.hm.position.y=.005;st.hm.castShadow=true;head.add(st.hm)},
+    wear(id){if(st.hat===id)return;st.hat=id;if(!plain)plain=hm.geometry;if(hm.geometry!==plain)hm.geometry.dispose();hm.geometry=id?headGeo(id):plain},
     face(k){st.mood=k;face.material=faceMat(k)},
     setPose(p){st.pose=p;sit.visible=p==='sit'||p==='raise'||p==='write';stand.visible=!sit.visible;body.position.y=sit.visible?.46:LL+.09},
     update(t,dt){

@@ -30,12 +30,12 @@ export function makeExtras(h){
         g.units.forEach(u=>{const b=el('unit',`<small>${u.unit}</small><b class="en">${u.title}</b><em>${u.ja}</em><span class="st">${stars(u.id)}</span>`,gr,'button');bs.push(b);acts.push(()=>TEACH?pickJob(u):day(u))});
         const ok=openVisit(g),v=el('unit visit'+(ok?'':' lock'),`<small>${ok?'おうちの 人が 来る！':`あと ${NEED-count(g)}つで ひらく`}</small><b>じゅぎょう<br>さんかん</b><span class="st">${stars('visit'+g.grade)}</span>`,gr,'button');bs.push(v);acts.push(()=>ok?day(visitDay(g)):null);
       }
-      const ft=el('foot','',sh),n=Object.keys(save.cards).length,f=[['🛍️ おみせ',shop],[`💌 てがみ ${n}/${DAYS.length}`,letters],['👧 クラスの みんな',()=>h.KL.chart(menu,()=>shop(2))],['🧑‍🏫 先生を かえる',async()=>{await choose();return menu()}]];if(save.ended)f.push(['🎓 そつぎょうしき',ending]);
+      const ft=el('foot','',sh),n=Object.keys(save.cards).length,f=[['🛍️ おみせ',shop],[`💌 てがみと 絵 ${n+save.art.length}`,letters],['👧 クラスの みんな',()=>h.KL.chart(menu,()=>shop(2))],['🧑‍🏫 先生を かえる',async()=>{await choose();return menu()}]];if(save.ended)f.push(['🎓 そつぎょうしき',ending]);
       const fb=f.map(([t])=>el('btn',t,ft,'button'));
       const i=await once([...tb,...bs,...fb]);sfx.tap();
       if(i<5){tab=i+3;continue}
       if(i<5+bs.length){const a=acts[i-5];if(a){const v=bs[i-5];if(v.classList.contains('lock')){sfx.bad();continue}music(false);return a()}}
-      else return f[i-5-bs.length][1]();
+      else {const go=f[i-5-bs.length][1];return go()}
     }
   }
   const W=()=>h.W;
@@ -71,9 +71,13 @@ export function makeExtras(h){
     const s=el('over');const c=el('letter',html(u),s);c.style.setProperty('--c',u.color);if(fresh){el('head','てがみが とどいたよ！',s);sfx.pop();burst(['💌','💛','✨'],innerWidth/2,innerHeight/2,14);babble(u.card,W().students[sender(u)].s.pit)}
     await wait(fresh?700:50);await once([el('big',fresh?'たいせつに しまう':'とじる',s,'button')]);sfx.tap();s.remove();
   }
-  async function letters(){
-    clear();music(true);const sh=el('sheet mailbox'),hd=el('','<h2>みんなからの てがみ</h2>',sh),gr=el('mail','',sh),bs=DAYS.map(u=>{const on=save.cards[u.id],b=el('env'+(on?'':' lock'),on?`<img alt="" src="${W().photo(sender(u))}"><small>${u.grade}年 ${u.unit}</small>`:`<b>？</b><small>${u.grade}年 ${u.unit}</small>`,gr,'button');b.style.setProperty('--c',u.color);return b});
-    const back=el('btn','← もどる',sh,'button');for(;;){const i=await once([...bs,back]);sfx.tap();if(i===bs.length)return menu();if(save.cards[DAYS[i].id])await letter(DAYS[i],false)}
+  async function letters(t=0){
+    for(;;){
+      clear();music(true);const art=save.art,sh=el('sheet mailbox'),tb=['💌 てがみ','🖍️ もらった 絵'].map((n,i)=>el('btn'+(i===t?' hot':''),n+` ${i?art.length:Object.keys(save.cards).length+'/'+DAYS.length}`,sh.querySelector('.tabs2')||el('tabs2','',sh),'button'));let bs=[];
+      if(!t){const gr=el('mail','',sh);bs=DAYS.map(u=>{const on=save.cards[u.id],b=el('env'+(on?'':' lock'),on?`<img alt="" src="${W().photo(sender(u))}"><small>${u.grade}年 ${u.unit}</small>`:`<b>？</b><small>${u.grade}年 ${u.unit}</small>`,gr,'button');b.style.setProperty('--c',u.color);return b})}
+      else{const gr=el('gallery','',sh);if(!art.length)el('none2','みんなの しつもんに こたえると、<br>いつか すてきな 絵が とどくかも…',gr);bs=art.map((a,i)=>{const b=el('thumb','',gr,'button');b.style.rotate=(i%3-1)*1.3+'deg';setTimeout(()=>b.isConnected&&(b.innerHTML=`<img alt="" src="${h.ART.url(a,360)}">`),30+i*60);return b})}
+      const back=el('btn','← もどる',sh,'button'),i=await once([...tb,...bs,back]);sfx.tap();if(i<2){t=i;continue}if(i===2+bs.length)return menu();if(t)await h.ART.show(art[i-2]);else if(save.cards[DAYS[i-2].id])await letter(DAYS[i-2],false);
+    }
   }
 
   // ---------- shop ----------
@@ -107,6 +111,7 @@ export function makeExtras(h){
     const h1=el('head','そつぎょう おめでとう！');await wait(1800);
     for(const[i,t]of[[1,'I like English!'],[4,'I can speak English!'],[8,'We had fun!'],[10,'My hero is you!']]){const c=w.students[i],b=el('bubble en',t);h.follow(b,c,.42,6);c.setPose('wave');c.hop=1;babble(t,c.s.pit);await wait(1900);b.remove();c.setPose('stand')}
     T.g.visible=true;T.g.position.set(0,0,2.55);T.g.rotation.y=Math.PI*.12;T.setPose('stand');T.face('happy');w.students.forEach((c,i)=>{c.setPose('cheer');c.hop=1});sfx.fan();sfx.clap();const y=fit(el('right low','<b class="en">Thank you, Sensei!</b>'),.8);['thank you sensei','thank you sensei','thank you sensei'].forEach((t,i)=>babble(t,.9+i*.3));burst(['🌸','🎉','💐','✨'],innerWidth/2,innerHeight/2,40);await wait(3400);y.remove();h1.remove();
+    if(!save.art.some(a=>a.k==='class'))save.art.push({k:'class',v:0,by:0,t:save.teacher});store.set(save);await h.ART.show(save.art.find(a=>a.k==='class'),true);h.ART.pin();
     const st=Object.values(save.stars).reduce((a,b)=>a+b,0),e=el('intro end',`<small>Eigo Sensei Simulator</small><h2>きみは さいこうの 先生！</h2><p>おしえた 英語　<b>${save.taught}</b>　　あつめた ★　<b>${st}</b>　　てがみ　<b>${Object.keys(save.cards).length}</b></p><p class="en" style="font-size:2rem">Thank you for playing!</p>`);music(true);
     await once([el('big','おしまい',e,'button')]);sfx.tap();w.setStage(false);seat();T.g.rotation.y=Math.PI;T.g.visible=false;w.tdesk.visible=true;fx.innerHTML='';w.views.cls(.6);return menu();
   }

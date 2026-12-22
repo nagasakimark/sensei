@@ -2,6 +2,7 @@
 import {HX} from './hall.js';
 import {parse,named,plain} from './data.js';
 import {FACTS,own,says} from './facts.js';
+import {recall} from './pictures.js';
 import {kindOf} from './habits.js';
 export function makeJobs(h){
   const {el,ui,once,wait,live,sfx,babble,shuffle,pickN,follow,clear,seat,burst,progress,badge,fit,cheer}=h;
@@ -25,6 +26,14 @@ export function makeJobs(h){
       const mine=fit(el('right low',`<b class="en">${Q.cards[0]}</b><small>${Q.why}</small>`),.85);babble(Q.cards[0],.8);sfx.good();c.face('happy');c.setPose('cheer');c.hop=1;await wait(700);
       const t=el('bubble en','Thank you!');follow(t,c,.36,9.6);babble('thank you',c.s.pit);await wait(1250);t.remove();mine.remove();
     }
+    if(!D.visit)await aboutYou(D);
+  }
+
+  // Somebody wants to know about the teacher. Any answer is right, and the class remembers it.
+  async function aboutYou(D){
+    const f=shuffle(h.ART.open(D.grade))[0];if(!f)return;const W=h.W,c=shuffle(W.students)[0];clear();seat();badge();W.views.hall(.01);c.setPose('wave');c.face('happy');c.g.position.set(HX+.05,0,-3.4);for(let k=0;k<=22;k++){c.g.position.z=-3.4+3.75*k/22;if(k%5===0)c.hop=.8;await wait(38)}
+    c.setPose('stand');const b=el('bubble en ask',`${f.q}<small>${f.ja}</small>`);fit(b,.8);follow(b,c,.36,9.6);await wait(babble(f.q,c.s.pit)+80);const tip=el('tip top','きみの ことを 教えて！ どれでも いいよ'),box=el('reply free'),o=pickN(f.all,4),bs=o.map(x=>el('card',`<i class="${/^[\d:/]+$/.test(x[0])?'num':''}">${x[0]}</i>${x[1]}`,box,'button'));fit(box,.94);window.__t=bs[0].textContent;
+    const x=o[await once(bs)];sfx.good();tip.remove();box.remove();b.remove();h.ART.tell(f,x,c);const m=fit(el('right low',`<b class="en">${says(f,x[1])}</b><small>${c.s.n} さんは おぼえて おくよ！</small>`),.85);babble(says(f,x[1]),.8);c.face('happy');c.setPose('cheer');c.hop=1;await wait(800);const t=el('bubble en','Oh, nice! Thank you!');follow(t,c,.36,9.6);babble('oh nice thank you',c.s.pit);await wait(1600);t.remove();m.remove();
   }
 
   // ---------- Who Is It? ----------
@@ -144,10 +153,18 @@ export function makeJobs(h){
   }
 
   // ---------- Talk at break time ----------
+  // "You like pizza, right?" Answer with the right short answer; saying no means they will ask again.
+  async function remember(c,k){
+    const m=h.save.me[k],R=recall(k,m.v),b=fit(el('bubble en',R.q),.6);follow(b,c,.36,5);c.face('talk');await wait(babble(R.q,c.s.pit)+150);c.face('happy');
+    const p=el('panel',`<p>${c.s.n} さん、先生の ことを おぼえて いたよ！</p>`),o=shuffle([R.yes,R.bad,R.no]),bs=o.map(t=>el('ask1',`<span><b class="en">${t}</b></span>`,p,'button'));let miss=0;h.run.total++;let a;
+    await live(new Promise(r=>bs.forEach((e,i)=>e.onclick=()=>{if(o[i]===R.bad){miss++;sfx.bad();e.classList.add('no');p.querySelector('p').textContent='しつもんの ことばに あわせて こたえよう';return}a=o[i];r()})));if(!miss)h.run.got++;p.remove();
+    const no=a===R.no,me=el('mine en',a);babble(a,.8);sfx.good();await wait(900);b.innerHTML=no?'Oh, sorry!':'I knew it!';babble(b.textContent,c.s.pit);c.hop=1;if(no)delete h.save.me[k];else burst(['💛','✨'],innerWidth*.4,innerHeight*.45,10);h.store.set(h.save);await wait(1300);me.remove();b.remove();
+  }
   async function chat(D){
     const W=h.W,K=h.KL,F=FACTS.filter(f=>f.g<=Math.max(3,D.grade));clear();seat();W.tdesk.visible=true;W.views.cls(.7);
     el('head','だれと 話す？');const bs=W.students.map(c=>{const n=F.filter(f=>K.known(c).includes(f.k)).length,b=el('kid',`<span class="en">${c.s.n}<small>${n>=F.length?'★':n+'/'+F.length}</small></span>`,ui,'button');follow(b,c,-.36);return b}),c=W.students[await once(bs)];sfx.tap();
     clear();c.setPose('stand');c.face('happy');W.views.gift(c,.7);await wait(650);let hi=el('bubble en','Hello, Sensei!');follow(hi,c,.36,5);babble('hello sensei',c.s.pit);c.setPose('wave');await wait(1100);hi.remove();c.setPose('stand');
+    const mk=h.ART.memory();if(mk&&Math.random()<.7)await remember(c,mk);
     const news=shuffle(F.filter(f=>!K.known(c).includes(f.k))),olds=shuffle(F.filter(f=>K.known(c).includes(f.k)));let last=null;
     for(let n=0;n<2;n++){
       const ch=[...news,...olds].slice(0,3),p=el('panel',`<p>${c.s.n} さんに 聞いて みよう　${n+1}/2</p>`),qb=ch.map(f=>el('ask1',`<i>${f.icon}</i><span><b class="en">${f.q}</b><small>${f.ja}</small></span>`,p,'button')),f=ch[await once(qb)];sfx.tap();p.remove();last=f;
@@ -157,9 +174,9 @@ export function makeJobs(h){
       await live(new Promise(r=>pb.forEach((e,i)=>e.onclick=()=>{if(opt[i]===o)return r();miss++;sfx.bad();e.classList.add('no');c.shake=.5;babble(t,c.s.pit)})));if(!miss)h.run.got++;
       const fresh=K.learnFact(c,f);sfx.pen();c.face('happy');c.hop=1;b.remove();p2.innerHTML=`<p>📒 ${fresh?'あたらしい ことが わかった！':'おぼえて いたね！'}</p><div class="memo"><i>${o[0]}</i><b class="en">${o[1]}</b></div>`;burst(fresh?['📒','✨']:['✨'],innerWidth*.72,innerHeight*.6,8);const i=news.indexOf(f);if(i>=0)news.splice(i,1);else olds.splice(olds.indexOf(f),1);await wait(1500);p2.remove();
     }
-    // now the student asks, and any answer is right
-    const b=el('bubble en',last.q);follow(b,c,.36,5);c.face('talk');babble(last.q,c.s.pit);await wait(700);c.face('normal');const mineO=own(last,c.i),opt=shuffle([mineO,...pickN(last.all.filter(x=>x!==mineO),3)]),p=el('panel',`<p>こんどは きみの 番！ 自由に こたえよう</p>`),ab=opt.map(x=>el('ask1',`<i class="${/^[\d:/]+$/.test(x[0])?'num':''}">${x[0]}</i><span><b class="en">${says(last,x[1])}</b></span>`,p,'button')),x=opt[await once(ab)];sfx.tap();p.remove();b.remove();
-    const me=fit(el('mine en',says(last,x[1])),.5);babble(says(last,x[1]),.8);await wait(1100);const same=x===mineO,r=el('bubble en',same?'Really? Me, too!':['Oh, nice!','That\'s cool!','Good!'][Math.random()*3|0]);follow(r,c,.36,5);c.face('happy');c.setPose('cheer');c.hop=1;babble(same?'me too':'nice',c.s.pit);sfx.good();if(same)burst(['💛','✨'],innerWidth*.4,innerHeight*.45,12);await wait(1700);me.remove();r.remove();h.run.bonus+=200;
+    // now the student asks, and any answer is right. The class remembers it.
+    const nw=h.ART.open(D.grade);if(nw.length&&!nw.includes(last))last=shuffle(nw)[0];const b=el('bubble en',last.q);follow(b,c,.36,5);c.face('talk');babble(last.q,c.s.pit);await wait(700);c.face('normal');const mineO=own(last,c.i),opt=shuffle([mineO,...pickN(last.all.filter(x=>x!==mineO),3)]),p=el('panel',`<p>こんどは きみの 番！ 自由に こたえよう</p>`),ab=opt.map(x=>el('ask1',`<i class="${/^[\d:/]+$/.test(x[0])?'num':''}">${x[0]}</i><span><b class="en">${says(last,x[1])}</b></span>`,p,'button')),x=opt[await once(ab)];sfx.tap();p.remove();b.remove();
+    const me=fit(el('mine en',says(last,x[1])),.5);babble(says(last,x[1]),.8);h.ART.tell(last,x,c);await wait(1100);const same=x===mineO,r=el('bubble en',same?'Really? Me, too!':['Oh, nice!','That\'s cool!','Good!'][Math.random()*3|0]);follow(r,c,.36,5);c.face('happy');c.setPose('cheer');c.hop=1;babble(same?'me too':'nice',c.s.pit);sfx.good();if(same)burst(['💛','✨'],innerWidth*.4,innerHeight*.45,12);await wait(1700);me.remove();r.remove();h.run.bonus+=200;
   }
 
   // ---------- pencil break: no English, just a rest ----------

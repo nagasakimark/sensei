@@ -104,6 +104,8 @@ export function build(canvas){
       ground=new T.Mesh(merge(l),VMAT);S.add(ground)}if(ground)ground.visible=on;if(!on)props([])}
   function props(l){marks.forEach(m=>S.remove(m));marks=l.map(([e,x])=>{const m=emo[e]||(emo[e]=new T.SpriteMaterial({map:tex(128,128,g=>{g.font='96px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(e,64,70)})}));const p=new T.Sprite(m);p.scale.setScalar(.95);p.position.set(x+.15,.5,1.05);S.add(p);return p})}
   const track=x=>{hideFor=[];cur.p.set(x,1.75,6.1);cur.l.set(x,1.0,0);to.p.copy(cur.p);to.l.copy(cur.l);k=1};
+  // the newest drawings go up between the two doors
+  let pins=[];function pin(l){pins.forEach(m=>{S.remove(m);m.material.map.dispose();m.geometry.dispose()});pins=l.map((c,i)=>{const t=tex(512,358,(g,w,h)=>g.drawImage(c,0,0,w,h)),m=plane(1.12,.784,t,-W+.05,1.95+(i%2?.06:-.04),1.75-i*1.28,Math.PI/2);m.rotation.z=(i%2?1:-1)*.03;S.add(m);return m})}
   const hunt=on=>decorate('hunt',on);
   const SPOTS={box_in:V(-1.6,.5,2.1),box_by:V(-.82,.16,2.2),chair_on:V(0,.7,2.15),chair_under:V(0,.24,2.2),chair_by:V(.66,.16,2.2),table_on:V(1.6,.8,2.1),table_under:V(1.6,.28,2.2),table_by:V(2.5,.16,2.1),window:V(4.1,1.3,.1),door:V(-4.1,.5,-3.6),fish:V(1.7,1.3,-4.8)};
   const project=p=>{const v=p.clone().project(cam);return{x:(v.x*.5+.5)*innerWidth,y:(.5-v.y*.5)*innerHeight}};
@@ -146,5 +148,5 @@ export function build(canvas){
     c.g.position.set(c.home[0],0,c.home[1]);c.setPose('stand');c.face('happy');c.head.rotation.set(0,.12,.06);const y=1.18*scale;cam.position.set(c.home[0]+.1,y+.12,c.home[1]+1.25);cam.lookAt(c.home[0],y,c.home[1]);cam.updateMatrixWorld();R.render(S,cam);
     const e=document.createElement('canvas');e.width=e.height=220;const w=R.domElement.width,h=R.domElement.height,s=Math.min(w,h);e.getContext('2d').drawImage(R.domElement,(w-s)/2,(h-s)/2,s,s,0,0,220,220);students.forEach((o,k)=>o.g.visible=vis[k]);c.setPose(p);c.face(m);c.g.position.copy(pos);return photos[i]=e.toDataURL('image/jpeg',.85)}
   R.shadowMap.needsUpdate=true;
-  return{field,props,track,hunt,SPOTS,project,parents,decorate,dress,setGrade,photo,setStage:v=>{stage=v},R,S,cam,students,teachers,views,frame,headPos,hide:l=>{hideFor=l},board,doodles,boardXY,quality,shadows:v=>{R.shadowMap.enabled=v;sun.castShadow=v;S.traverse(o=>{if(o.material)o.material.needsUpdate=true})},tdesk};
+  return{pin,field,props,track,hunt,SPOTS,project,parents,decorate,dress,setGrade,photo,setStage:v=>{stage=v},R,S,cam,students,teachers,views,frame,headPos,hide:l=>{hideFor=l},board,doodles,boardXY,quality,shadows:v=>{R.shadowMap.enabled=v;sun.castShadow=v;S.traverse(o=>{if(o.material)o.material.needsUpdate=true})},tdesk};
 }

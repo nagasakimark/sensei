@@ -5,14 +5,15 @@ import {makeExtras} from './extras.js';
 import {makeStickers} from './stickers.js';
 import {kind} from './habits.js';
 import {makeEvents} from './events.js';
+import {makeArt} from './pictures.js';
 import {makeClass} from './klass.js';
 import {makeJobs} from './jobs.js';
 import {unlock,setMute,sfx,babble,music} from './audio.js';
 const $=s=>document.querySelector(s),ui=$('#ui'),fx=$('#fx');
 const ADDR=location.search+location.hash,TEACH=/teacher/.test(ADDR),OPEN=TEACH||/open/.test(ADDR);
-let J,EX,SK,KL,EV,W,sess=0,followers=[],slow=false,cam3=null;
+let J,EX,SK,KL,EV,ART,W,sess=0,followers=[],slow=false,cam3=null;
 const store={get(){try{return JSON.parse(localStorage.getItem('eigo-sensei-sim'))||{}}catch{return{}}},set(o){try{localStorage.setItem('eigo-sensei-sim',JSON.stringify(o))}catch{}}};
-const save=Object.assign({teacher:0,yen:0,stars:{},plays:{},mute:false,visits:{},cards:{},own:[],off:[],outfit:'',taught:0,ended:false,seals:{},book:{},habit:{},facts:{}},store.get());
+const save=Object.assign({teacher:0,yen:0,stars:{},plays:{},mute:false,visits:{},cards:{},own:[],off:[],outfit:'',taught:0,ended:false,seals:{},book:{},habit:{},facts:{},me:{},art:[],done:0},store.get());
 for(const k of['stars','plays'])for(const[a,b]of[['lt1-5','g3-5'],['nh5-3','g5-3']])if(save[k][a]!==undefined){save[k][b]=save[k][a];delete save[k][a]} // saves from the first sample
 const el=(cls,html='',p=ui,tag='div')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;p.appendChild(e);return e};
 const never=new Promise(()=>{});
@@ -77,8 +78,9 @@ async function day(D){
   run=newRun(D);const T=D.tasks||(D.visit?['ask','hall','board','pen']:jobs(D));EV.dress(D.event);music(false);W.setGrade(D.grade);W.parents(!!D.visit);if(D.visit)EX.crowd();clear();seat();W.tdesk.visible=true;W.teachers.forEach(t=>t.g.visible=false);W.views.cls(.9);sfx.bell();
   const b=el('intro',`<small>${D.book}　${D.unit}</small><h2 class="${D.visit?'':'en'}">${D.title}</h2>${D.visit?'<p style="font-size:1.3rem;margin:.2rem 0">おうちの 人と 校長先生が 見に 来たよ！</p>':''}<ol>${T.map(t=>`<li>${SPECIAL[t]||TASKS[t].ja}</li>`).join('')}</ol><br>`);
   await once([el('big','じゅぎょう スタート',b,'button')]);sfx.tap();
+  if(!D.visit)await ART.deliver();
   for(let i=0;i<T.length;i++){if(i){if(!await comeback()&&!run.review&&!D.visit&&!D.event)await review(D);if(i===2&&!D.visit&&!D.event)await rest(D);await title2(i,T[i])}await(SPECIAL[T[i]]?EV[T[i]](D):TASKS[T[i]].go(D))}
-  if(run.missed.length)await extra();const first=!save.stars[D.id];save.plays[D.id]=(save.plays[D.id]||0)+1;await result(D);W.parents(false);await EX.after(D,first);menu();
+  if(run.missed.length)await extra();const first=!save.stars[D.id];save.plays[D.id]=(save.plays[D.id]||0)+1;save.done++;await result(D);W.parents(false);await EX.after(D,first);menu();
 }
 async function title2(i,t){if(t==='pen')return;clear();const e=el('intro',`<small>${i+1}じかんめ</small><h2 style="margin:.4rem 0">${SPECIAL[t]||TASKS[t].ja}</h2>`);sfx.bell2();await wait(1500);e.remove()}
 async function one(D,t){run=newRun(D);music(false);W.setGrade(D.grade);clear();seat();W.tdesk.visible=true;await TASKS[t].go(D);if(run.missed.length)await extra();if(run.total)await result(D,true);menu()}
@@ -263,9 +265,9 @@ $('#full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():doc
 $('#home').onclick=()=>{sess++;music(false);slow=false;fx.innerHTML='';W.tdesk.visible=true;W.hide([]);title()};
 (async()=>{
   try{await Promise.all([document.fonts.load('40px Pook','A'),document.fonts.load("700 40px 'Zen Maru'",'友'),document.fonts.load("900 40px 'Zen Maru'",'海')])}catch{}
-  W=build($('#c'));const X={get W(){return W},get run(){return run},get SK(){return SK},el,ui,fx,once,wait,live,sfx,babble,music,shuffle,pickN,follow,clear,seat,burst,fit,save,store,rem,now:()=>OPEN?6:EX.now()};KL=makeClass(X);SK=makeStickers({get W(){return W},el,fx,once,wait,live,sfx,babble,music,follow,clear,seat,burst,fit,save,store,rem});SK.wear();EV=makeEvents({KL,note,cheer,progress,badge:hosBadge,...Object.fromEntries(Object.entries(Object.getOwnPropertyDescriptors(X)).filter(([,d])=>!d.get).map(([k,d])=>[k,d.value])),get W(){return W},get run(){return run}});EX=makeExtras({testable:D=>J.testable(D),SK,KL,EV,get W(){return W},get run(){return run},el,ui,fx,once,wait,live,sfx,babble,music,shuffle,pickN,follow,clear,seat,burst,fit,save,store,choose,day,one,TASKS,TEACH,OPEN,set fast(v){slow=v}});
-  save.own.forEach(id=>DECOR.some(d=>d.id===id)&&!save.off.includes(id)&&W.decorate(id,true));if(save.outfit)W.dress(save.teacher,save.outfit);
-  window.__EX=EX;EX.__one=(u,t)=>{sess++;fx.innerHTML='';slow=false;W.field(false);W.hunt(false);W.setStage(false);W.hide([]);EV.dress(null);seat();const D=DAYS.find(d=>d.id===u)||{...EVENTS.find(d=>d.id===u),grade:5};run=newRun(D);if(D.event)EV.dress(D.event);if(SPECIAL[t])return EV[t](D);return t==='review'?review(D):TASKS[t].go(D)};window.__SK=SK;window.__KL=KL;window.__EV=EV;window.__EVENTS=EVENTS;window.__save=save;J=makeJobs({KL,fx,save,store,fit,cheer,get W(){return W},get run(){return run},el,ui,once,wait,live,sfx,babble,shuffle,pickN,follow,clear,seat,burst,progress,badge:hosBadge,rem,note});setMute(save.mute);$('#mute').textContent=save.mute?'🔇':'🔊';window.__W=W;window.__run=()=>run;window.__classify=classify;window.__DAYS=DAYS;
+  W=build($('#c'));const X={get W(){return W},get run(){return run},get SK(){return SK},el,ui,fx,once,wait,live,sfx,babble,music,shuffle,pickN,follow,clear,seat,burst,fit,save,store,rem,now:()=>OPEN?6:EX.now()};ART=makeArt(X);KL=makeClass(X);SK=makeStickers({get W(){return W},el,fx,once,wait,live,sfx,babble,music,follow,clear,seat,burst,fit,save,store,rem});SK.wear();EV=makeEvents({KL,note,cheer,progress,badge:hosBadge,...Object.fromEntries(Object.entries(Object.getOwnPropertyDescriptors(X)).filter(([,d])=>!d.get).map(([k,d])=>[k,d.value])),get W(){return W},get run(){return run}});EX=makeExtras({ART,testable:D=>J.testable(D),SK,KL,EV,get W(){return W},get run(){return run},el,ui,fx,once,wait,live,sfx,babble,music,shuffle,pickN,follow,clear,seat,burst,fit,save,store,choose,day,one,TASKS,TEACH,OPEN,set fast(v){slow=v}});
+  save.own.forEach(id=>DECOR.some(d=>d.id===id)&&!save.off.includes(id)&&W.decorate(id,true));if(save.outfit)W.dress(save.teacher,save.outfit);ART.pin();
+  window.__EX=EX;EX.__one=(u,t)=>{sess++;fx.innerHTML='';slow=false;W.field(false);W.hunt(false);W.setStage(false);W.hide([]);EV.dress(null);seat();const D=DAYS.find(d=>d.id===u)||{...EVENTS.find(d=>d.id===u),grade:5};run=newRun(D);if(D.event)EV.dress(D.event);if(SPECIAL[t])return EV[t](D);return t==='review'?review(D):TASKS[t].go(D)};window.__SK=SK;window.__KL=KL;window.__ART=ART;window.__EV=EV;window.__EVENTS=EVENTS;window.__save=save;J=makeJobs({KL,ART,fx,save,store,fit,cheer,get W(){return W},get run(){return run},el,ui,once,wait,live,sfx,babble,shuffle,pickN,follow,clear,seat,burst,progress,badge:hosBadge,rem,note});setMute(save.mute);$('#mute').textContent=save.mute?'🔇':'🔊';window.__W=W;window.__run=()=>run;window.__classify=classify;window.__DAYS=DAYS;
   let last=performance.now(),acc=0,cnt=0,lvl=0,t=0,skip=0,warm=0;
   function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000;if(slow&&++skip%3){return}last=now;const dt=Math.min(.05,raw);t+=dt;W.frame(t,dt);followers=followers.filter(f=>f.e.isConnected);followers.forEach(place);
     if(!slow&&raw<.5&&!document.hidden){if(++warm<30)return;acc+=raw;if(++cnt===60){const ms=acc/60*1000;acc=cnt=0;if(ms>30&&lvl<3){lvl++;if(lvl===1)W.quality(.75);if(lvl===2)W.shadows(false);if(lvl===3)W.quality(.55)}}}}
